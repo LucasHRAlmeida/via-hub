@@ -1,0 +1,152 @@
+/* FAQ flutuante da Escala Móvel de Evidência.
+   Usa as variáveis de cor da página (:root em index.html), com fallbacks. */
+
+.faq-launcher{
+  position:fixed;right:16px;bottom:16px;z-index:50;
+  max-width:calc(100vw - 32px);
+  padding:10px 16px;
+  font:600 13px/1.3 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--carta,#FFFFFF);
+  background:var(--regua-txt,#0E6E88);
+  border:1px solid var(--regua-txt,#0E6E88);
+  border-radius:999px;
+  box-shadow:0 4px 14px rgba(11,46,74,.22);
+  text-decoration:none;
+  cursor:pointer;
+  white-space:normal;text-align:center;
+}
+.faq-launcher:hover{background:var(--tinta,#0B2E4A);border-color:var(--tinta,#0B2E4A)}
+.faq-launcher:focus-visible,
+.faq-dialog :focus-visible{outline:3px solid var(--regua,#19A6C9);outline-offset:2px}
+
+.faq-dialog{
+  width:min(560px,calc(100vw - 24px));
+  max-width:calc(100vw - 24px);
+  max-height:min(720px,calc(100vh - 24px));
+  max-height:min(720px,calc(100dvh - 24px));
+  margin:auto;padding:0;
+  color:var(--tinta,#0B2E4A);
+  background:var(--carta,#FFFFFF);
+  border:1px solid var(--linha,#D3DCE5);
+  border-radius:calc(var(--r,4px) * 2);
+  box-shadow:0 12px 40px rgba(11,46,74,.25);
+  overflow:hidden;
+}
+.faq-dialog::backdrop{background:rgba(11,46,74,.35)}
+.faq-dialog[open]{display:flex}
+
+.faq-panel{
+  display:flex;flex-direction:column;gap:12px;
+  width:100%;min-width:0;max-height:inherit;
+  padding:16px;
+  overflow:hidden;
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.faq-panel *{box-sizing:border-box;min-width:0}
+
+.faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq-title{font:600 20px/1.2 Spectral,Georgia,serif;margin:0}
+.faq-close{
+  flex:none;padding:6px 12px;
+  font-family:inherit;font-size:13px;font-weight:500;line-height:1.2;
+  color:var(--tinta,#0B2E4A);background:var(--papel,#EDF1F5);
+  border:1px solid var(--linha,#D3DCE5);border-radius:var(--r,4px);cursor:pointer;
+}
+.faq-desc,.faq-foot{margin:0;font-size:12.5px;color:var(--tinta-2,#3A5570)}
+
+.faq-log{
+  display:flex;flex-direction:column;gap:14px;
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding-right:2px;
+}
+.faq-head,.faq-desc,.faq-form,.faq-topics,.faq-foot{flex:none}
+.faq-topics[open]{max-height:30vh;overflow-y:auto}
+.faq-entry{display:flex;flex-direction:column;gap:8px}
+.faq-question{
+  align-self:flex-end;max-width:85%;margin:0;
+  padding:6px 12px;
+  background:var(--papel,#EDF1F5);
+  border:1px solid var(--linha,#D3DCE5);border-radius:12px 12px 2px 12px;
+}
+.faq-answer > p{margin:0 0 8px}
+.faq-card{
+  padding:12px;margin:0 0 8px;
+  background:var(--carta,#FFFFFF);
+  border:1px solid var(--linha,#D3DCE5);
+  border-left:3px solid var(--regua,#19A6C9);
+  border-radius:var(--r,4px);
+}
+.faq-card-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:6px}
+.faq-card-title{margin:0;font:600 16px/1.3 Spectral,Georgia,serif}
+.faq-status{
+  font:500 10.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--regua-txt,#0E6E88);
+  padding:1px 6px;border:1px solid currentColor;border-radius:999px;
+}
+.faq-summary{margin:0}
+.faq-more{margin-top:8px}
+.faq-more > summary,.faq-topics > summary{
+  cursor:pointer;font-weight:600;color:var(--regua-txt,#0E6E88);
+}
+.faq-more > p{margin:8px 0 0}
+.faq-formula,.faq-example{
+  margin-top:10px;padding:8px 10px;
+  background:var(--papel,#EDF1F5);border-radius:var(--r,4px);
+}
+.faq-formula code{
+  display:block;white-space:pre-wrap;
+  font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--tinta,#0B2E4A);
+}
+.faq-example p{margin:0}
+.faq-kicker{
+  display:block;margin-bottom:4px;
+  font:500 10.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--tinta-2,#3A5570);
+}
+.faq-meta,.faq-related{margin-top:10px}
+.faq-sources{margin:0 0 6px;padding-left:18px;font-size:13px}
+.faq-dialog a{color:var(--regua-txt,#0E6E88)}
+.faq-section-link{font-size:13px;font-weight:600}
+
+.faq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.faq-chip{
+  max-width:100%;padding:5px 10px;
+  font-family:inherit;font-size:13px;font-weight:500;line-height:1.3;text-align:left;
+  color:var(--tinta,#0B2E4A);background:var(--carta,#FFFFFF);
+  border:1px solid var(--linha,#D3DCE5);border-radius:999px;cursor:pointer;
+}
+.faq-chip:hover{border-color:var(--regua,#19A6C9);background:var(--papel,#EDF1F5)}
+.faq-topics .faq-chips{margin-top:8px}
+
+.faq-form{display:flex;flex-direction:column;gap:4px;padding-top:4px;border-top:1px solid var(--linha,#D3DCE5)}
+.faq-label{font-size:12.5px;font-weight:600;color:var(--tinta-2,#3A5570)}
+.faq-row{display:flex;gap:8px}
+.faq-input{
+  flex:1 1 auto;width:100%;padding:9px 10px;
+  font-family:inherit;font-size:16px;line-height:1.3; /* 16px evita zoom no iOS */
+  color:var(--tinta,#0B2E4A);background:var(--carta,#FFFFFF);
+  border:1px solid var(--linha,#D3DCE5);border-radius:var(--r,4px);
+}
+.faq-send{
+  flex:none;padding:9px 14px;
+  font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;
+  color:var(--carta,#FFFFFF);background:var(--regua-txt,#0E6E88);
+  border:1px solid var(--regua-txt,#0E6E88);border-radius:var(--r,4px);cursor:pointer;
+}
+
+@media (max-width:480px){
+  .faq-launcher{right:12px;bottom:12px;max-width:calc(100vw - 24px)}
+  .faq-dialog{
+    width:100vw;max-width:100vw;
+    max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);
+    margin:auto 0 0;border-radius:12px 12px 0 0;border-bottom:0;
+  }
+  .faq-panel{padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .faq-launcher,.faq-chip{transition:background-color .15s,border-color .15s}
+}
+@media print{.faq-launcher,.faq-dialog{display:none !important}}
