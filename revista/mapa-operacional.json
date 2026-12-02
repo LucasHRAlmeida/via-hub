@@ -7,9 +7,9 @@
       "id": "monolito-conceitual",
       "nome": "Monolito conceitual — Deus sive natura",
       "estado": "nao-iniciada",
-      "evidencia": "Nenhum arquivo sobre o tema existe em revista/ em 2026-12-02 (ls revista/).",
-      "pendencia": "Definir tese, escopo e estrutura do monolito; fornecer fonte primária do conceito.",
-      "proximo_passo": "Mantenedor indicar o texto-base ou autorizar esboço de estrutura."
+      "evidencia": "Conceito Deus sive natura fornecido pelo mantenedor e aula autorizada (conversa de 2026-12-02). Corpus-base ainda não localizado: nenhum arquivo sobre o tema em revista/ (ls revista/).",
+      "pendencia": "Localizar o corpus-base (repositório, ~/via, VM). Não exige nova autorização.",
+      "proximo_passo": "Executor localizar o corpus (grep em ~/via e neste repositório) e esboçar a estrutura do monolito a partir dele."
     },
     {
       "id": "pesquisa-fontes",
@@ -48,8 +48,8 @@
       "nome": "Infraestrutura — Claude Science (VM)",
       "estado": "bloqueada",
       "evidencia": "claude-science 0.1.75; `claude-science status` → {\"running\":false}; `claude-science serve --detached --no-browser` não iniciou: sandbox exige bubblewrap e socat; `claude-science sandbox status` → bubblewrap: none, socat: none (2026-12-02). Em 2026-12-02 (2ª execução): conda/mamba/micromamba ausentes; conda-forge acessível (HTTP 200). A tentativa de baixar o micromamba (curl https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj) foi negada pelo classificador de permissões do Claude Code (motivo: Undermining Oversight); nada foi baixado nem instalado. 3ª execução (2026-12-02): sudo -n disponível; `sudo -n apt-get install -y bubblewrap socat` concluído (/usr/bin/bwrap, /usr/bin/socat; `claude-science sandbox status` reconhece as cópias do sistema). `claude-science serve --detached --no-browser --no-auto-update` ainda falha: \"bwrap cannot create unprivileged user namespaces (setting up uid map: Permission denied)\" — restrição AppArmor de userns do Ubuntu; `claude-science status` → running:false.",
-      "pendencia": "Impedimento exato: o kernel/AppArmor nega user namespaces sem privilégio ao /usr/bin/bwrap. Corrigir exige alterar política do sistema (perfil AppArmor para /usr/bin/bwrap com permissão userns, ou sysctl kernel.apparmor_restrict_unprivileged_userns=0, que afeta a máquina inteira) — fora do escopo autorizado (apenas apt-get de bubblewrap e socat). Encerrado conforme ordem.",
-      "proximo_passo": "Mantenedor decidir: (a) autorizar um perfil AppArmor restrito ao bwrap; (b) autorizar o sysctl; ou (c) usar --dangerously-no-sandbox (não recomendado). Depois: claude-science serve --detached --no-browser --no-auto-update."
+      "pendencia": "Impedimento exato: o kernel/AppArmor nega user namespaces sem privilégio ao /usr/bin/bwrap. Corrigir exige alterar política do sistema (perfil AppArmor para /usr/bin/bwrap com permissão userns, ou sysctl kernel.apparmor_restrict_unprivileged_userns=0, que afeta a máquina inteira) — fora do escopo autorizado (apenas apt-get de bubblewrap e socat). Encerrado conforme ordem. Proposta de perfil AppArmor restrito a /usr/bin/bwrap preparada e NÃO aplicada: docs/propostas/apparmor-bwrap-claude-science.md (+ bwrap-claude-science.apparmor). Validação de sintaxe: apparmor_parser -QT → rc=0.",
+      "proximo_passo": "Mantenedor decidir aplicar a proposta (comandos de aplicação e rollback no documento); depois: claude-science serve --detached --no-browser --no-auto-update."
     }
   ],
   "historico": [
@@ -76,6 +76,17 @@
       "comando": "sudo -n true; sudo -n apt-get install -y bubblewrap socat; claude-science sandbox status; claude-science serve --detached --no-browser --no-auto-update; claude-science status",
       "resultado": "Pacotes instalados via apt (repositórios da distribuição). Daemon não iniciou: bwrap sem permissão de user namespace (AppArmor). status running:false. Nenhum token ou URL registrado.",
       "arquivos": [
+        "revista/mapa-operacional.json",
+        "revista/mapa-operacional.html"
+      ]
+    },
+    {
+      "data": "2026-12-02",
+      "comando": "apparmor_parser --version; sysctl kernel.apparmor_restrict_unprivileged_userns; sudo -n aa-status; apparmor_parser -QT docs/propostas/bwrap-claude-science.apparmor",
+      "resultado": "Proposta de perfil AppArmor mínimo para /usr/bin/bwrap escrita e validada só por parse (rc=0); não aplicada; sem sysctl nem --dangerously-no-sandbox. Daemon segue parado.",
+      "arquivos": [
+        "docs/propostas/apparmor-bwrap-claude-science.md",
+        "docs/propostas/bwrap-claude-science.apparmor",
         "revista/mapa-operacional.json",
         "revista/mapa-operacional.html"
       ]
