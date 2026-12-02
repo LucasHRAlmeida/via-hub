@@ -42,11 +42,11 @@ const wiringIndex = source.indexOf(wiringMarker);
 assert.ok(wiringIndex > 0, "marcador da inicialização ausente");
 
 const testableSource = source.slice(0, wiringIndex) + `
-  globalThis.__escalaTest = { calcular, nivel, analisarCredal };
+  globalThis.__escalaTest = { calcular, nivel, analisarCredal, envelopesNaoLineares };
 })();`;
 vm.runInThisContext(testableSource, { filename: "escala-movel-inline.js" });
 
-const { calcular, analisarCredal } = globalThis.__escalaTest;
+const { calcular, analisarCredal, envelopesNaoLineares } = globalThis.__escalaTest;
 const base = {
   danoDoenca: 70,
   irrevDoenca: 1.5,
@@ -90,6 +90,23 @@ assert.ok(credalFronteira.virar.max > 0);
 const abaixo = { ...base, prob: 1 };
 const credalAbaixo = analisarCredal(abaixo, calcular(abaixo));
 assert.equal(credalAbaixo.dominancia, "não tratar");
+
+// Dois vértices dão EVPPI=0,2; a mistura que zera E[delta] dá 0,5.
+// H2 também atinge 1 no interior, não em q=0,2 nem em q=0,8.
+const interiores = envelopesNaoLineares([
+  {pTratar:0.2, mediaDelta:-0.6, evppi:0.2},
+  {pTratar:0.8, mediaDelta:0.6, evppi:0.2}
+]);
+assert.ok(quaseIgual(interiores.evppi.min,0.2));
+assert.ok(quaseIgual(interiores.evppi.max,0.5));
+assert.ok(quaseIgual(interiores.entropia.max,1));
+assert.ok(quaseIgual(interiores.entropia.min,0.7219280948873623));
+const mesmoLado = envelopesNaoLineares([
+  {pTratar:0.8,mediaDelta:0.6,evppi:0.2},
+  {pTratar:0.9,mediaDelta:0.8,evppi:0.1}
+]);
+assert.ok(quaseIgual(mesmoLado.evppi.max,0.2));
+assert.ok(quaseIgual(mesmoLado.entropia.max,0.7219280948873623));
 
 console.log(JSON.stringify({
   status: "ESCALA_CREDAL_OK",
