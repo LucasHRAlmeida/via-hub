@@ -47,9 +47,9 @@
       "id": "infra-claude-science",
       "nome": "Infraestrutura — Claude Science (VM)",
       "estado": "bloqueada",
-      "evidencia": "claude-science 0.1.75; `claude-science status` → {\"running\":false}; `claude-science serve --detached --no-browser` não iniciou: sandbox exige bubblewrap e socat; `claude-science sandbox status` → bubblewrap: none, socat: none (2026-12-02). Em 2026-12-02 (2ª execução): conda/mamba/micromamba ausentes; conda-forge acessível (HTTP 200). A tentativa de baixar o micromamba (curl https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj) foi negada pelo classificador de permissões do Claude Code (motivo: Undermining Oversight); nada foi baixado nem instalado.",
-      "pendencia": "Impedimento exato: bloqueio de permissão do Claude Code ao download e extração do micromamba; sem instalador conda, bubblewrap e socat não podem ser obtidos de conda-forge. Daemon segue parado.",
-      "proximo_passo": "Liberar regra de permissão Bash para baixar o micromamba (ou instalar bubblewrap e socat por outro meio autorizado); então: micromamba create -p ~/cs-helpers -c conda-forge bubblewrap socat; claude-science sandbox approve --bwrap ~/cs-helpers/bin/bwrap --socat ~/cs-helpers/bin/socat --yes; claude-science serve --detached --no-browser --no-auto-update."
+      "evidencia": "claude-science 0.1.75; `claude-science status` → {\"running\":false}; `claude-science serve --detached --no-browser` não iniciou: sandbox exige bubblewrap e socat; `claude-science sandbox status` → bubblewrap: none, socat: none (2026-12-02). Em 2026-12-02 (2ª execução): conda/mamba/micromamba ausentes; conda-forge acessível (HTTP 200). A tentativa de baixar o micromamba (curl https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj) foi negada pelo classificador de permissões do Claude Code (motivo: Undermining Oversight); nada foi baixado nem instalado. 3ª execução (2026-12-02): sudo -n disponível; `sudo -n apt-get install -y bubblewrap socat` concluído (/usr/bin/bwrap, /usr/bin/socat; `claude-science sandbox status` reconhece as cópias do sistema). `claude-science serve --detached --no-browser --no-auto-update` ainda falha: \"bwrap cannot create unprivileged user namespaces (setting up uid map: Permission denied)\" — restrição AppArmor de userns do Ubuntu; `claude-science status` → running:false.",
+      "pendencia": "Impedimento exato: o kernel/AppArmor nega user namespaces sem privilégio ao /usr/bin/bwrap. Corrigir exige alterar política do sistema (perfil AppArmor para /usr/bin/bwrap com permissão userns, ou sysctl kernel.apparmor_restrict_unprivileged_userns=0, que afeta a máquina inteira) — fora do escopo autorizado (apenas apt-get de bubblewrap e socat). Encerrado conforme ordem.",
+      "proximo_passo": "Mantenedor decidir: (a) autorizar um perfil AppArmor restrito ao bwrap; (b) autorizar o sysctl; ou (c) usar --dangerously-no-sandbox (não recomendado). Depois: claude-science serve --detached --no-browser --no-auto-update."
     }
   ],
   "historico": [
@@ -66,6 +66,15 @@
       "data": "2026-12-02",
       "comando": "git branch -m worktree-revista-mapa-operacional; which conda mamba micromamba; curl -sI conda-forge; download do micromamba (negado)",
       "resultado": "Branch restaurado ao nome real do worktree (a 1ª execução o havia renomeado). Sem conda; instalação bloqueada por permissão. Daemon não iniciado (status running:false). Nenhum token ou URL registrado.",
+      "arquivos": [
+        "revista/mapa-operacional.json",
+        "revista/mapa-operacional.html"
+      ]
+    },
+    {
+      "data": "2026-12-02",
+      "comando": "sudo -n true; sudo -n apt-get install -y bubblewrap socat; claude-science sandbox status; claude-science serve --detached --no-browser --no-auto-update; claude-science status",
+      "resultado": "Pacotes instalados via apt (repositórios da distribuição). Daemon não iniciou: bwrap sem permissão de user namespace (AppArmor). status running:false. Nenhum token ou URL registrado.",
       "arquivos": [
         "revista/mapa-operacional.json",
         "revista/mapa-operacional.html"
