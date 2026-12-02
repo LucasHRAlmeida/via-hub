@@ -1,0 +1,63 @@
+{
+  "projeto": "Experimento X — nova revista/aula",
+  "atualizado_em": "2026-12-02",
+  "regra": "Registrar somente estado evidenciado: data, arquivo/comando, pendência, próximo passo. Cada execução acrescenta uma entrada em historico e atualiza a frente afetada.",
+  "frentes": [
+    {
+      "id": "monolito-conceitual",
+      "nome": "Monolito conceitual — Deus sive natura",
+      "estado": "nao-iniciada",
+      "evidencia": "Nenhum arquivo sobre o tema existe em revista/ em 2026-12-02 (ls revista/).",
+      "pendencia": "Definir tese, escopo e estrutura do monolito; fornecer fonte primária do conceito.",
+      "proximo_passo": "Mantenedor indicar o texto-base ou autorizar esboço de estrutura."
+    },
+    {
+      "id": "pesquisa-fontes",
+      "nome": "Pesquisa e fontes",
+      "estado": "nao-iniciada",
+      "evidencia": "Nenhuma pesquisa executada nesta sessão; pesquisa ampla excluída do escopo da tarefa.",
+      "pendencia": "Lista de fontes primárias e registro de cada alegação com sua fonte.",
+      "proximo_passo": "Executar pesquisa via Claude Science depois que o daemon subir e houver ordem para pesquisar."
+    },
+    {
+      "id": "producao-editorial",
+      "nome": "Produção editorial",
+      "estado": "nao-iniciada",
+      "evidencia": "Fluxo reutilizável existente: scripts/revista/render_pdf.py e scripts/revista/promote.mjs; modelo em revista/edicao-AAAA-MM-DD.md (revista/README.md).",
+      "pendencia": "Decidir formato (edição semanal, especial HTML ou aula) antes de produzir.",
+      "proximo_passo": "Escolher o modelo existente a reutilizar (edição .md ou especial .html)."
+    },
+    {
+      "id": "revisao-humana",
+      "nome": "Revisão humana",
+      "estado": "nao-iniciada",
+      "evidencia": "Sem rascunho a revisar. revista/README.md: autoria por agente não equivale a revisão independente.",
+      "pendencia": "Designar revisor e critérios.",
+      "proximo_passo": "Após rascunho, registrar revisão em arquivo próprio (modelo: revista/revisao-especial-2026-10-09.md)."
+    },
+    {
+      "id": "versionamento-publicacao",
+      "nome": "Versionamento e publicação",
+      "estado": "parcial",
+      "evidencia": "Branch claude/revista-mapa-operacional-experimento-x criado a partir de main; sem push. /revista/ está com publicação suspensa (REVISTA_PUBLICATION_PAUSED em revista/index.html).",
+      "pendencia": "PR e decisão de merge/publicação cabem ao mantenedor; sem build/deploy nesta tarefa.",
+      "proximo_passo": "Abrir draft PR quando houver conteúdo; publicar só sob ordem expressa."
+    },
+    {
+      "id": "infra-claude-science",
+      "nome": "Infraestrutura — Claude Science (VM)",
+      "estado": "bloqueada",
+      "evidencia": "claude-science 0.1.75; `claude-science status` → {\"running\":false}; `claude-science serve --detached --no-browser` não iniciou: sandbox exige bubblewrap e socat; `claude-science sandbox status` → bubblewrap: none, socat: none (2026-12-02).",
+      "pendencia": "Instalar bubblewrap e socat (ex.: conda, conforme a mensagem da CLI) ou aprovar cópias existentes. Não foi usado --dangerously-no-sandbox (daria ao agente acesso total a $HOME e rede).",
+      "proximo_passo": "Mantenedor autorizar a instalação ou o uso sem sandbox; depois: claude-science serve --detached --no-browser --no-auto-update."
+    }
+  ],
+  "historico": [
+    {
+      "data": "2026-12-02",
+      "comando": "claude-science status; claude-science serve --detached --no-browser --no-auto-update; claude-science sandbox status",
+      "resultado": "Daemon parado e não iniciado (sandbox sem bubblewrap/socat). Nenhum token ou URL de login registrado.",
+      "arquivos": ["revista/mapa-operacional.html", "revista/mapa-operacional.json"]
+    }
+  ]
+}
