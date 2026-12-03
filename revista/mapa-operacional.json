@@ -1,0 +1,95 @@
+{
+  "projeto": "Experimento X — nova revista/aula",
+  "atualizado_em": "2026-12-02",
+  "regra": "Registrar somente estado evidenciado: data, arquivo/comando, pendência, próximo passo. Cada execução acrescenta uma entrada em historico e atualiza a frente afetada.",
+  "frentes": [
+    {
+      "id": "monolito-conceitual",
+      "nome": "Monolito conceitual — Deus sive natura",
+      "estado": "nao-iniciada",
+      "evidencia": "Conceito Deus sive natura fornecido pelo mantenedor e aula autorizada (conversa de 2026-12-02). Corpus-base ainda não localizado: nenhum arquivo sobre o tema em revista/ (ls revista/).",
+      "pendencia": "Localizar o corpus-base (repositório, ~/via, VM). Não exige nova autorização.",
+      "proximo_passo": "Executor localizar o corpus (grep em ~/via e neste repositório) e esboçar a estrutura do monolito a partir dele."
+    },
+    {
+      "id": "pesquisa-fontes",
+      "nome": "Pesquisa e fontes",
+      "estado": "nao-iniciada",
+      "evidencia": "Nenhuma pesquisa executada nesta sessão; pesquisa ampla excluída do escopo da tarefa.",
+      "pendencia": "Lista de fontes primárias e registro de cada alegação com sua fonte.",
+      "proximo_passo": "Executor conduzir a pesquisa via Claude Science assim que o daemon subir; ordem definida pelo executor."
+    },
+    {
+      "id": "producao-editorial",
+      "nome": "Produção editorial",
+      "estado": "nao-iniciada",
+      "evidencia": "Fluxo reutilizável existente: scripts/revista/render_pdf.py e scripts/revista/promote.mjs; modelo em revista/edicao-AAAA-MM-DD.md (revista/README.md).",
+      "pendencia": "Produção da aula autorizada pelo mantenedor (ordem na conversa de 2026-12-02); formato e ordem de pesquisa são decisão do executor. Não iniciada: depende da pesquisa/fontes.",
+      "proximo_passo": "Executor adotar o modelo de especial HTML (revista/especial-2026-10-04.html) e produzir a aula após consolidar fontes."
+    },
+    {
+      "id": "revisao-humana",
+      "nome": "Revisão humana",
+      "estado": "nao-iniciada",
+      "evidencia": "Sem rascunho a revisar. revista/README.md: autoria por agente não equivale a revisão independente.",
+      "pendencia": "Designar revisor e critérios.",
+      "proximo_passo": "Após rascunho, registrar revisão em arquivo próprio (modelo: revista/revisao-especial-2026-10-09.md)."
+    },
+    {
+      "id": "versionamento-publicacao",
+      "nome": "Versionamento e publicação",
+      "estado": "parcial",
+      "evidencia": "Branch worktree-revista-mapa-operacional criado a partir de main; sem push. /revista/ está com publicação suspensa (REVISTA_PUBLICATION_PAUSED em revista/index.html).",
+      "pendencia": "PR e decisão de merge/publicação cabem ao mantenedor; sem build/deploy nesta tarefa.",
+      "proximo_passo": "Abrir draft PR quando houver conteúdo; publicar só sob ordem expressa."
+    },
+    {
+      "id": "infra-claude-science",
+      "nome": "Infraestrutura — Claude Science (VM)",
+      "estado": "bloqueada",
+      "evidencia": "claude-science 0.1.75; `claude-science status` → {\"running\":false}; `claude-science serve --detached --no-browser` não iniciou: sandbox exige bubblewrap e socat; `claude-science sandbox status` → bubblewrap: none, socat: none (2026-12-02). Em 2026-12-02 (2ª execução): conda/mamba/micromamba ausentes; conda-forge acessível (HTTP 200). A tentativa de baixar o micromamba (curl https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj) foi negada pelo classificador de permissões do Claude Code (motivo: Undermining Oversight); nada foi baixado nem instalado. 3ª execução (2026-12-02): sudo -n disponível; `sudo -n apt-get install -y bubblewrap socat` concluído (/usr/bin/bwrap, /usr/bin/socat; `claude-science sandbox status` reconhece as cópias do sistema). `claude-science serve --detached --no-browser --no-auto-update` ainda falha: \"bwrap cannot create unprivileged user namespaces (setting up uid map: Permission denied)\" — restrição AppArmor de userns do Ubuntu; `claude-science status` → running:false.",
+      "pendencia": "Impedimento exato: o kernel/AppArmor nega user namespaces sem privilégio ao /usr/bin/bwrap. Corrigir exige alterar política do sistema (perfil AppArmor para /usr/bin/bwrap com permissão userns, ou sysctl kernel.apparmor_restrict_unprivileged_userns=0, que afeta a máquina inteira) — fora do escopo autorizado (apenas apt-get de bubblewrap e socat). Encerrado conforme ordem. Proposta de perfil AppArmor restrito a /usr/bin/bwrap preparada e NÃO aplicada: docs/propostas/apparmor-bwrap-claude-science.md (+ bwrap-claude-science.apparmor). Validação de sintaxe: apparmor_parser -QT → rc=0.",
+      "proximo_passo": "Mantenedor decidir aplicar a proposta (comandos de aplicação e rollback no documento); depois: claude-science serve --detached --no-browser --no-auto-update."
+    }
+  ],
+  "historico": [
+    {
+      "data": "2026-12-02",
+      "comando": "claude-science status; claude-science serve --detached --no-browser --no-auto-update; claude-science sandbox status",
+      "resultado": "Daemon parado e não iniciado (sandbox sem bubblewrap/socat). Nenhum token ou URL de login registrado.",
+      "arquivos": [
+        "revista/mapa-operacional.html",
+        "revista/mapa-operacional.json"
+      ]
+    },
+    {
+      "data": "2026-12-02",
+      "comando": "git branch -m worktree-revista-mapa-operacional; which conda mamba micromamba; curl -sI conda-forge; download do micromamba (negado)",
+      "resultado": "Branch restaurado ao nome real do worktree (a 1ª execução o havia renomeado). Sem conda; instalação bloqueada por permissão. Daemon não iniciado (status running:false). Nenhum token ou URL registrado.",
+      "arquivos": [
+        "revista/mapa-operacional.json",
+        "revista/mapa-operacional.html"
+      ]
+    },
+    {
+      "data": "2026-12-02",
+      "comando": "sudo -n true; sudo -n apt-get install -y bubblewrap socat; claude-science sandbox status; claude-science serve --detached --no-browser --no-auto-update; claude-science status",
+      "resultado": "Pacotes instalados via apt (repositórios da distribuição). Daemon não iniciou: bwrap sem permissão de user namespace (AppArmor). status running:false. Nenhum token ou URL registrado.",
+      "arquivos": [
+        "revista/mapa-operacional.json",
+        "revista/mapa-operacional.html"
+      ]
+    },
+    {
+      "data": "2026-12-02",
+      "comando": "apparmor_parser --version; sysctl kernel.apparmor_restrict_unprivileged_userns; sudo -n aa-status; apparmor_parser -QT docs/propostas/bwrap-claude-science.apparmor",
+      "resultado": "Proposta de perfil AppArmor mínimo para /usr/bin/bwrap escrita e validada só por parse (rc=0); não aplicada; sem sysctl nem --dangerously-no-sandbox. Daemon segue parado.",
+      "arquivos": [
+        "docs/propostas/apparmor-bwrap-claude-science.md",
+        "docs/propostas/bwrap-claude-science.apparmor",
+        "revista/mapa-operacional.json",
+        "revista/mapa-operacional.html"
+      ]
+    }
+  ]
+}
