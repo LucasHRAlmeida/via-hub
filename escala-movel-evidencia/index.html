@@ -265,6 +265,10 @@
   }
 </style>
 <link rel="stylesheet" href="../assets/via-return.css">
+<link rel="stylesheet" href="faq-widget.css">
+<script src="faq-content.js" defer></script>
+<script src="faq-engine.js" defer></script>
+<script src="faq-widget.js" defer></script>
 </head>
 <body>
 <nav class="via-hub-return-nav" aria-label="Navegação institucional"><a href="https://iniciativa-via.com/via-hub/" aria-label="Voltar ao VIA Hub"><span aria-hidden="true">←</span> Voltar ao VIA Hub</a></nav>
@@ -275,7 +279,7 @@
   <p class="lede">O limiar não é uma propriedade da evidência. É uma propriedade da decisão que a evidência serve.</p>
 
   <!-- ============ EIXO DE DECISÃO ============ -->
-  <div class="eixo">
+  <div class="eixo" id="eixo-decisao">
     <div class="eixo-cab">
       <span class="eixo-tit">Eixo de decisão</span>
       <span class="conduta" id="conduta">—</span>
@@ -300,7 +304,7 @@
   </div>
 
   <!-- ============ BARRA DE EVIDÊNCIA ============ -->
-  <div class="barra">
+  <div class="barra" id="barra-evidencia">
     <p class="barra-rot">Robustez de evidência exigida</p>
     <p class="barra-val" id="barraVal">—</p>
     <p class="barra-txt" id="barraTxt">Preencha os eixos abaixo.</p>
@@ -310,7 +314,7 @@
   <!-- ============ EIXO 1 ============ -->
   <section>
     <p class="num">Eixo 1</p>
-    <h2>Dano evitável</h2>
+    <h2 id="dano-evitavel">Dano evitável</h2>
     <p class="glosa">O que se deixa de perder quando se trata quem de fato tem a condição.</p>
 
     <div class="campo">
@@ -342,7 +346,7 @@
   <!-- ============ EIXO 2 ============ -->
   <section>
     <p class="num">Eixo 2</p>
-    <h2>Dano causado</h2>
+    <h2 id="dano-causado">Dano causado</h2>
     <p class="glosa">O que se impõe a quem <em>não</em> tem a condição e recebe a conduta assim mesmo.</p>
 
     <div class="campo">
@@ -374,7 +378,7 @@
   <!-- ============ EIXO 3 ============ -->
   <section>
     <p class="num">Eixo 3</p>
-    <h2>Posição e janela</h2>
+    <h2 id="posicao-janela">Posição e janela</h2>
     <p class="glosa">Onde este paciente está em relação ao limiar, e quanto tempo resta para melhorar a informação.</p>
 
     <div class="campo">
@@ -434,8 +438,8 @@
   <!-- ============ SENSIBILIDADE DETERMINÍSTICA SECUNDÁRIA ============ -->
   <section>
     <p class="num">Diagnóstico secundário</p>
-    <h2>Varredura determinística univariada</h2>
-    <p class="glosa">Cada fator é varrido em sua amplitude com os demais fixos. Isso localiza limiares e serve para depuração, mas não representa a incerteza conjunta nem mede o valor da informação.</p>
+    <h2 id="varredura">Varredura determinística univariada</h2>
+    <p class="glosa">Cada fator é testado em uma grade de três ou cinco valores, com os demais fixos. Isso serve para depuração, mas não percorre todos os valores, não representa a incerteza conjunta nem mede o valor da informação.</p>
     <ul class="sens" id="sens"></ul>
   </section>
 
@@ -443,7 +447,7 @@
   <section aria-labelledby="credalTitulo">
     <p class="num">Valor da informação</p>
     <h2 id="credalTitulo">Incerteza estocástica e envelope credal</h2>
-    <p class="glosa">Os multiplicadores são variáveis incertas, não constantes conhecidas. A simulação propaga a incerteza conjunta; o envelope credal repete a análise sob uma família de distribuições admissíveis, evitando esconder a ignorância dentro de um único prior.</p>
+    <p class="glosa">Os multiplicadores são variáveis incertas, não constantes conhecidas. A enumeração propaga a incerteza conjunta; o envelope credal repete a análise sob uma família de distribuições admissíveis, evitando esconder a ignorância dentro de um único prior.</p>
     <div class="calib-veredito" id="credalVeredito" role="status" aria-live="polite">Preparando extensão credal…</div>
     <div class="credal-grade" aria-label="Resumo probabilístico da calibração">
       <div class="credal-metrica"><span>Dominância credal</span><b id="credalAcao">—</b></div>
@@ -454,13 +458,13 @@
       <div class="credal-metrica"><span>Entropia de decisão H₂</span><b id="credalEntropia">—</b></div>
     </div>
     <ul class="sens" id="credalSens"></ul>
-    <p class="dica calib-nota">Modelo exploratório: 81 vértices credais × 81 estados conjuntos, integrados exatamente. As distribuições locais e seus suportes são hipóteses transparentes de calibração — não dados observacionais. Assume independência forte entre os quatro nós incertos; correlações clínicas ainda não foram estimadas. O EVPPI é um teto de valor sob informação perfeita, não EVSI de um exame real.</p>
+    <p class="dica calib-nota">Modelo exploratório: 81 configurações extremas × 81 estados conjuntos, integrados exatamente. Máximos interiores de entropia e EVPPI também são calculados no fecho convexo. As distribuições e suportes são hipóteses de calibração, não dados observacionais. A extensão forte é o fecho convexo de produtos independentes dos quatro nós; misturas podem ser dependentes. O EVPPI refere-se à revelação conjunta dos parâmetros de calibração, não ao EVSI de um exame real.</p>
   </section>
 
   <!-- ============ PROCEDÊNCIA ============ -->
   <section>
     <p class="num">Procedência</p>
-    <h2>De onde vêm os números</h2>
+    <h2 id="procedencia">De onde vêm os números</h2>
     <details open>
       <summary>Modelo do limiar</summary>
       <p>O limiar de ação segue o modelo de <a href="https://pubmed.ncbi.nlm.nih.gov/7366635/" target="_blank" rel="noopener">Pauker &amp; Kassirer</a> (<em>N Engl J Med</em> 1980;302:1109-17): <code>Pt = C / (C + B)</code>, onde <code>B</code> é o benefício líquido de tratar quem tem a condição e <code>C</code> é o custo líquido de tratar quem não tem. Aqui, <code>B = dano evitável × irreversibilidade da doença × eficácia</code> e <code>C = dano iatrogênico × irreversibilidade iatrogênica × frequência do dano</code>. A probabilidade pré-teste <strong>não entra no cálculo do limiar</strong>: ela é a grandeza que se compara a ele. Confundir as duas é o erro que este instrumento existe para não cometer.</p>
@@ -484,6 +488,8 @@
   </section>
 
   <footer>
+    <p><a href="explicacoes.html">Entender os cálculos — explicação completa e perguntas frequentes</a></p>
+    <noscript><p>O FAQ pode ser lido integralmente no link acima, sem JavaScript.</p></noscript>
     Escala Móvel de Evidência · v0.3.0 · rascunho · 2026-08-25<br>
     Base canônica: v0.2.1 no Oráculo (Google Drive). Revisão v0.3.0: incerteza estocástica, valor da informação e envelope credal explícitos.
 
@@ -660,15 +666,39 @@
       }
 
     var fDelta = faixa(resultados.map(function(r){return r.mediaDelta;}));
+    var envelopes = envelopesNaoLineares(resultados);
     return {
       resultados:resultados,
       delta:fDelta,
       dominancia:fDelta.min > 0 ? "tratar" : (fDelta.max < 0 ? "não tratar" : "indeterminada"),
       tratar:faixa(resultados.map(function(r){return r.pTratar;})),
       virar:faixa(resultados.map(function(r){return r.pVirar;})),
-      evppi:faixa(resultados.map(function(r){return r.evppi;})),
+      evppi:envelopes.evppi,
       alta:faixa(resultados.map(function(r){return r.pAlta;})),
-      entropia:faixa(resultados.map(function(r){return r.entropia;}))
+      entropia:envelopes.entropia
+    };
+  }
+
+  // H2 e EVPPI são côncavos na distribuição: o máximo pode estar no interior.
+  // Para duas ações, EVPPI = min(E[delta+], E[(-delta)+]). Em cada lado
+  // de E[delta]=0 é linear. Basta testar vértices e misturas de pares
+  // com médias opostas que interceptam esse hiperplano.
+  function envelopesNaoLineares(resultados){
+    var probabilidades = faixa(resultados.map(function(r){return r.pTratar;}));
+    var entropias = [entropiaBinaria(probabilidades.min),entropiaBinaria(probabilidades.max)];
+    var valores = resultados.map(function(r){return r.evppi;});
+    var maior = Math.max.apply(null,valores);
+    for (var x=0;x<resultados.length;x++) for (var y=x+1;y<resultados.length;y++){
+      var a=resultados[x], b=resultados[y];
+      if (!((a.mediaDelta<0 && b.mediaDelta>0)||(a.mediaDelta>0 && b.mediaDelta<0))) continue;
+      var peso=-b.mediaDelta/(a.mediaDelta-b.mediaDelta);
+      var perfeitaA=a.evppi+Math.max(0,a.mediaDelta);
+      var perfeitaB=b.evppi+Math.max(0,b.mediaDelta);
+      maior=Math.max(maior,peso*perfeitaA+(1-peso)*perfeitaB);
+    }
+    return {
+      evppi:{min:Math.min.apply(null,valores),max:maior},
+      entropia:{min:Math.min.apply(null,entropias),max:probabilidades.min<=0.5 && probabilidades.max>=0.5 ? 1 : Math.max.apply(null,entropias)}
     };
   }
 
@@ -712,7 +742,7 @@
     } else {
       rotAcao = "Indeterminada";
       veredito.className = "calib-veredito sensivel";
-      veredito.textContent = "Indeterminação credal: há distribuições admissíveis em que tratar tem maior utilidade esperada e outras em que não tratar vence. Se a janela permitir, procure informação sobre o nó mais influente.";
+      veredito.textContent = "Sem dominância estrita no conjunto credal: a preferência depende da distribuição admissível ou há empate em alguma delas. A lista de influência abaixo é descritiva; não calcula o valor da informação por nó.";
     }
 
     el("credalAcao").textContent = rotAcao;
@@ -841,7 +871,7 @@
         ? "varrer este fator inverte a conduta — é ele que decide."
         : (f.barra
             ? "não inverte a conduta, mas altera a evidência exigida."
-            : "em toda a amplitude, nada muda. Risco irrelevante aqui.");
+            : "nenhum ponto desta grade alterou as saídas. Isso não exclui efeitos entre pontos ou interações.");
       return '<li><span class="tag '+tag+'">'+tag+'</span><span>'+
              '<strong>'+f.rot+'</strong> — '+txt+'</span></li>';
     }).join("");

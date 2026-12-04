@@ -17,6 +17,10 @@ jobs:
         run: node tests/hub-return.test.cjs
       - name: Contrato da Escala Movel
         run: node tests/escala-movel.test.cjs
+      - name: FAQ local e explicações da Escala Móvel
+        run: |
+          node tests/escala-faq.test.cjs
+          node scripts/build-escala-faq.cjs --check
       - name: Tema claro/escuro
         run: node tests/theme-toggle.test.cjs
       - name: Limite da prévia privada
