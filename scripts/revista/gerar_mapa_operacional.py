@@ -31,7 +31,7 @@ page = f'''<!DOCTYPE html>
 </style>
 </head>
 <body>
-<nav aria-label="Navegação"><a href="./">← Revista</a></nav>
+<nav aria-label="Navegação"><a href="../">← Voltar ao hub</a> · <a href="./">Revista</a></nav>
 <main id="conteudo">
 <h1>Mapa operacional — {e(d["projeto"])}</h1>
 <p>Atualizado em {e(d["atualizado_em"])}. Fonte de dados: <a href="mapa-operacional.json"><code>mapa-operacional.json</code></a>. {e(d["regra"])}</p>
