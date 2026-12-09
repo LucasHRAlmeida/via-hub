@@ -34,12 +34,46 @@ const matchOne = (text, expressions, valueGroup = 1, transform = clean) => {
   return null;
 };
 
-// "agora", "atual" e "no momento" nomeiam a leitura vigente. "na admissão",
-// "basal" e equivalentes nomeiam a anterior. Sem outro candidato, a anterior
-// permanece: é o único número do campo.
-const CURRENT_MARKER = /\b(?:agora|no\s+momento|atua(?:l|is))\b/iu;
-const CURRENT_BEFORE = /(?:agora|no\s+momento)\s*,?\s*$/iu;
-const HISTORICAL_READING = /^\s*(?:mmhg|bpm|irpm|rpm|%|°\s*c|mmol\s*\/?\s*l|mg\s*\/?\s*dl|\/\s*mm[³3]|mil|k|ng\s*\/?\s*m?l)?\s*(?:(?:na|de|da)\s+(?:admiss[aã]o|entrada|triagem|chegada|cena)|basal|pr[eé]vi[oa]|inicial|habitual)\b/iu;
+// Leitura vigente x leitura anterior.
+//
+// Marcadores de leitura vigente: "agora", "atual/atuais", "atualmente",
+// "no/neste momento", "está em", "é". Podem vir entre o rótulo e o número
+// ("PA atual, 80/50"), antes do rótulo ("Atual: PA 80/50", "Sinais vitais
+// atuais: PA ..."), logo depois do valor ("PA 80/50 agora") ou no cabeçalho da
+// frase.
+//
+// Marcadores de leitura anterior: "na admissão", "à entrada", "na triagem",
+// "basal", "de base", "ontem", "na origem" etc. Valem depois do número, com
+// unidade e pontuação opcionais ("PA 180/110 mm Hg, na admissão"), ou no
+// cabeçalho da frase ("Na admissão, PA 180/110. PA 80/50"). Sem outro
+// candidato, a leitura anterior permanece: é o único número do campo.
+const CURRENT_WORD = String.raw`agora|neste\s+momento|no\s+momento|atualmente|atua(?:l|is)`;
+const VITAL_LABEL = String.raw`press[aã]o\s+arterial(?:\s+m[eé]dia)?|frequ[eê]ncia\s+card[ií]aca|frequ[eê]ncia\s+respirat[oó]ria|sat(?:ura[cç][aã]o)?(?:\s+de\s+o2)?|temperatura|glasgow|ecgla|plaquetas?|bilirrubina(?:\s+total)?|creatinina|spo2|pao2|fio2|nihss|pam|pas|pad|tax|gcs|lactato|plaq|inr|ph|bt|pa|fc|fr|lac|cr`;
+const CURRENT_MARKER = new RegExp(String.raw`(?:\b(?:${CURRENT_WORD}|em)\b|(?:é|está|esta)(?!\p{L}))`, "iu");
+const CURRENT_BEFORE = new RegExp(String.raw`(?:${CURRENT_WORD})\s*[:,-]?\s*$`, "iu");
+const CURRENT_HEADER = new RegExp(String.raw`\b(?:${CURRENT_WORD})\s*[:\u2013\u2014-]\s*$`, "iu");
+const CURRENT_LEAD = new RegExp(String.raw`^\s*(?:${CURRENT_WORD})\s*[:,\u2013\u2014-]?\s*$`, "iu");
+const CURRENT_LIST = new RegExp(String.raw`\b(?:${CURRENT_WORD})\s*[:\u2013\u2014-]\s*(?:${VITAL_LABEL})\b`, "iu");
+const HISTORICAL_UNIT = String.raw`mm\s*hg|bpm|irpm|rpm|%|°\s*c|mmol\s*\/?\s*l|mg\s*\/?\s*dl|\/\s*mm[³3]|mil|k|ng\s*\/?\s*m?l`;
+const HISTORICAL_PLACE = String.raw`(?:na|de|da|à|a)\s+(?:admiss[aã]o|entrada|triagem|chegada|cena)`;
+const HISTORICAL_ORIGIN = String.raw`(?:na|no|da|de)\s+(?:(?:hospital|unidade|ps|upa)\s+de\s+)?origem`;
+const HISTORICAL_PRIOR = String.raw`basal|pr[eé]vi[oa]|inicial|habitual|de\s+base|(?:de\s+)?(?:ontem|anteontem)|${HISTORICAL_ORIGIN}`;
+const HISTORICAL_READING = new RegExp(
+  String.raw`^\s*(?:${HISTORICAL_UNIT})?\s*[,;:()\u2013\u2014-]*\s*(?:${HISTORICAL_PLACE}|${HISTORICAL_PRIOR})\b`,
+  "iu",
+);
+// Cabeçalho da frase, não um qualificador colado ao número anterior
+// ("FR 16 basal, FR 36" continua com o 36).
+const HISTORICAL_HEADER = new RegExp(
+  String.raw`^\s*(?:(?:sinais(?:\s+vitais)?|sv|svv)\s*[:,;\u2013\u2014-]?\s*)?(?:(?:(?:na|de|da|à|a)\s+)?(?:admiss[aã]o|entrada|triagem|chegada|cena)|basal|pr[eé]vi[oa]|inicial|habitual|ontem|anteontem|de\s+base|${HISTORICAL_ORIGIN})\b`,
+  "iu",
+);
+// Imediatamente depois do valor, com unidade opcional: "PA 80/50 agora".
+const CURRENT_AFTER = new RegExp(String.raw`^\s*(?:${HISTORICAL_UNIT})?\s*,?\s*(?:${CURRENT_WORD})\b`, "iu");
+// "hoje" ou "agora" no meio da frase devolve a leitura ao valor vigente
+// ("Ontem PA 180 e hoje PA 80").
+const CURRENT_IN_SENTENCE = new RegExp(String.raw`\b(?:hoje|${CURRENT_WORD})\b`, "iu");
+
 // Leitura marcada como atual ("agora", "no momento", "atual") foi observada no
 // instante da extração. Sem esse marcador, o TTL segue a heurística de
 // reconhecimento em enrichFieldFreshness.
@@ -50,9 +84,22 @@ const publishReading = (hit) => ({
   ...(hit.current ? { observedAt: stampRecorded() } : {}),
 });
 
-const isCurrentReading = (text, match) => {
+const sentenceBefore = (text, index, window = 180) =>
+  text.slice(Math.max(0, index - window), index).split(/\n|\.(?=\s)/).pop() ?? "";
+
+const isHistoricalReading = (text, match, after) => {
+  if (HISTORICAL_READING.test(after)) return true;
+  const sentence = sentenceBefore(text, match.index);
+  if (!HISTORICAL_HEADER.test(sentence)) return false;
+  return !CURRENT_IN_SENTENCE.test(sentence);
+};
+
+const isCurrentReading = (text, match, after) => {
+  if (CURRENT_MARKER.test(match[0])) return true;
   const before = text.slice(Math.max(0, match.index - 24), match.index);
-  return CURRENT_MARKER.test(match[0]) || CURRENT_BEFORE.test(before);
+  if (CURRENT_BEFORE.test(before) || CURRENT_AFTER.test(after)) return true;
+  const sentence = sentenceBefore(text, match.index);
+  return CURRENT_HEADER.test(sentence) || CURRENT_LEAD.test(sentence) || CURRENT_LIST.test(sentence);
 };
 
 function matchCurrentReading(text, expressions, valueGroup = 1, transform = number) {
@@ -63,12 +110,14 @@ function matchCurrentReading(text, expressions, valueGroup = 1, transform = numb
       const value = transform(match[valueGroup], match);
       if (value === null || value === "") continue;
       const after = text.slice(match.index + match[0].length);
+      const historical = isHistoricalReading(text, match, after);
       found.push({
         value,
         excerpt: excerptAround(text, match.index, match[0].length),
         confidence: "heurística",
-        current: isCurrentReading(text, match),
-        historical: HISTORICAL_READING.test(after),
+        // Uma leitura que nomeia a admissão é anterior mesmo com "atual" na frase.
+        current: isCurrentReading(text, match, after) && !historical,
+        historical,
       });
     }
     return found;
@@ -90,6 +139,16 @@ function matchCurrentReading(text, expressions, valueGroup = 1, transform = numb
 
   return null;
 }
+
+// Expressão de um campo lido por leitura vigente:
+// [agora,] rótulo [marcador[,]] [é|está em] [:=] valor.
+const READING_LEAD = String.raw`(?:(?:agora|no\s+momento)\s*,?\s+)?`;
+const READING_MODIFIER = String.raw`(?:(?:${CURRENT_WORD})\s*,?\s*)?`;
+const READING_VERB = String.raw`(?:(?:é|e|está|esta)(?!\p{L})\s+(?:em\s+)?|\bem\b\s+)?`;
+const reading = (label, value, tail = String.raw`\b`) => new RegExp(
+  String.raw`${READING_LEAD}\b(?:${label})\s*${READING_MODIFIER}${READING_VERB}[:=]?\s*${value}${tail}`,
+  "iu",
+);
 
 const yesNoText = (positive, negative = null) => (text) => {
   const positiveResult = matchOne(text, positive, 0, clean);
@@ -217,6 +276,11 @@ function parseTroponinMention(negation, keyword, tail) {
     "",
   );
   rest = rest.replace(/^(?:\s+de\s+\d+(?:[.,]\d+)?\s*horas?)?/iu, "");
+  // "atualmente", "neste momento", "é/está (em)" ficam entre o nome e o resultado.
+  rest = rest.replace(
+    /^\s*(?:atualmente|neste\s+momento|atual(?:mente)?(?:\s+(?:é|está|esta)(?:\s+em)?)?|(?:é|está|esta)(?:\s+em)?|em)(?!\p{L})\s*/iu,
+    "",
+  );
   const unitOf = (raw) => (/m/i.test(raw) ? "ng/mL" : "ng/L");
   const quantified = rest.match(/^\s*(?:[,:=]|[-–—])?\s*(\d+(?:[.,]\d+)?)\s*(ng\s*\/?\s*m?l)\b/iu);
   const qualitative = rest.match(/^\s*(?:[,:=]|[-–—])?\s*(positiva|negativa|normal|elevada|n[aã]o\s+elevada)\b/iu);
@@ -314,33 +378,38 @@ const EXTRACTORS = Object.freeze({
     /\b(?:há|ha|desde)\s*(\d+(?:[.,]\d+)?)\s*(?:h|horas?)\b/iu,
     /\btempo\s*(?:desde\s+reconhecimento)?\s*[:=]\s*(\d+(?:[.,]\d+)?)\s*(?:h|horas?)?\b/iu,
   ], 1, number),
+  // "80/50mmHg" cola a unidade no número: (?!\d) em vez de \b.
   sbp: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:pa|press[aã]o\s+arterial)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{2,3})\s*[x/]\s*\d{2,3}\b/iu,
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\bpas\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{2,3})\b/iu,
+    reading(String.raw`pa|press[aã]o\s+arterial`, String.raw`(\d{2,3})\s*[x/]\s*\d{2,3}`, String.raw`(?!\d)`),
+    reading("pas", String.raw`(\d{2,3})`, String.raw`(?!\d)`),
   ]),
   dbp: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:pa|press[aã]o\s+arterial)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*\d{2,3}\s*[x/]\s*(\d{2,3})\b/iu,
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\bpad\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{2,3})\b/iu,
+    reading(String.raw`pa|press[aã]o\s+arterial`, String.raw`\d{2,3}\s*[x/]\s*(\d{2,3})`, String.raw`(?!\d)`),
+    reading("pad", String.raw`(\d{2,3})`, String.raw`(?!\d)`),
   ]),
   map: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:pam|press[aã]o\s+arterial\s+m[eé]dia)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{2,3})\b/iu,
+    reading(String.raw`pam|press[aã]o\s+arterial\s+m[eé]dia`, String.raw`(\d{2,3})`, String.raw`(?!\d)`),
   ]),
   heartRate: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:fc|frequ[eê]ncia\s+card[ií]aca)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{2,3})\s*(?:bpm)?\b/iu,
+    reading(String.raw`fc|frequ[eê]ncia\s+card[ií]aca`, String.raw`(\d{2,3})\s*(?:bpm)?`),
   ]),
   respiratoryRate: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:fr|frequ[eê]ncia\s+respirat[oó]ria)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{1,2})\s*(?:irpm|rpm)?\b/iu,
+    reading(String.raw`fr|frequ[eê]ncia\s+respirat[oó]ria`, String.raw`(\d{1,2})\s*(?:irpm|rpm)?`),
   ]),
   spo2: (text) => matchCurrentReading(text, [
     // Fluxo (L, L/min, litros, lpm) não é saturação. (?!\d) evita backtrack
-    // de "10 L/min" para SpO₂=1.
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:spo2|sat(?:ura[cç][aã]o)?(?:\s+de\s+o2)?)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{1,3})(?!\d)(?!\s*l(?:pm|itros?)?\b)\s*%?/iu,
+    // de "10 L/min" para SpO₂=1. SatO2 e SpO₂ são a mesma grandeza.
+    reading(
+      String.raw`spo[2\u2082]|sat(?:ura[cç][aã]o)?(?:\s*(?:de\s+)?o\s*[2\u2082])?`,
+      String.raw`(\d{1,3})(?!\d)(?!\s*l(?:pm|itros?)?\b)\s*%?`,
+      "",
+    ),
   ]),
   temperature: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:temp(?:eratura)?|tax)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{2}(?:[.,]\d)?)\s*(?:°?c)?\b/iu,
+    reading(String.raw`temp(?:eratura)?|tax`, String.raw`(\d{2}(?:[.,]\d)?)\s*(?:°?c)?`),
   ]),
   gcs: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:glasgow|ecgla|gcs)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{1,2})(?:\s*\/\s*15)?\b/iu,
+    reading(String.raw`glasgow|ecgla|gcs`, String.raw`(\d{1,2})(?:\s*\/\s*15)?`),
   ]),
   oxygenSupport: (text) => matchOne(text, [
     new RegExp(`\\b((?:cateter\\s+nasal|m[aá]scara\\s+(?:com\\s+)?reservat[oó]rio|venturi|alto\\s+fluxo|cnaf|vni|cpap|bipap|ventila[cç][aã]o\\s+mec[aâ]nica|i\\.?o\\.?t\\.?)${tailUntilLabel(`${CLINICAL_LABELS}|${VASOPRESSOR_NAMES}`)})`, "iu"),
@@ -349,35 +418,35 @@ const EXTRACTORS = Object.freeze({
     new RegExp(`\\b((?:${VASOPRESSOR_NAMES})${tailUntilLabel(CLINICAL_LABELS)})`, "iu"),
   ]),
   lactate: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:lactato|lac)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:mmol\/?l)?\b/iu,
+    reading(String.raw`lactato|lac`, String.raw`(\d+(?:[.,]\d+)?)\s*(?:mmol\/?l)?`),
   ]),
   creatinine: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:creatinina|cr)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:mg\/?dl)?\b/iu,
+    reading(String.raw`creatinina|cr`, String.raw`(\d+(?:[.,]\d+)?)\s*(?:mg\/?dl)?`),
   ]),
   bilirubin: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:bilirrubina\s+total|bt)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:mg\/?dl)?\b/iu,
+    reading(String.raw`bilirrubina\s+total|bt`, String.raw`(\d+(?:[.,]\d+)?)\s*(?:mg\/?dl)?`),
   ]),
   platelets: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\b(?:plaquetas?|plaq)\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:mil|k|\/mm3|\/mm³)?\b/iu,
+    reading(String.raw`plaquetas?|plaq`, String.raw`(\d+(?:[.,]\d+)?)\s*(?:mil|k|\/mm3|\/mm³)?`),
   ]),
   inr: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\binr\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d+(?:[.,]\d+)?)\b/iu,
+    reading("inr", String.raw`(\d+(?:[.,]\d+)?)`),
   ]),
   troponin: extractTroponin,
   ph: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\bph\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d[.,]\d{1,3})\b/iu,
+    reading("ph", String.raw`(\d[.,]\d{1,3})`),
   ]),
   pao2: (text) => matchCurrentReading(text, [
     // Gasometria usa pO2, PO2 e PaO₂ para a mesma grandeza. Sem o sinônimo,
     // a PaO2 da admissão ocupa o campo e a hipoxemia atual desaparece.
     // pCO2/PaCO2 não casam: o "c" interrompe p(?:a)?o.
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\bp(?:a)?o[2₂]\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{2,3})\s*(?:mmhg)?\b/iu,
+    reading(String.raw`p(?:a)?o[2\u2082]`, String.raw`(\d{2,3})\s*(?:mmhg)?`),
   ]),
   fio2: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\bfio2\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{1,3})\s*%?/iu,
+    reading("fio2", String.raw`(\d{1,3})\s*%?`, ""),
   ]),
   nihss: (text) => matchCurrentReading(text, [
-    /(?:(?:agora|no\s+momento)\s*,?\s+)?\bnihss\s*(?:(?:atua(?:l|is)|agora|no\s+momento)\s*)?[:=]?\s*(\d{1,2})\b/iu,
+    reading("nihss", String.raw`(\d{1,2})`),
   ]),
   pupilExam: (text) => matchOne(text, [
     /\b(pupilas?[^\n.;]{0,90})/iu,
