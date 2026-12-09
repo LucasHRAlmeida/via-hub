@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Revista VIA — prévia</title>
+<style>
+/* VOICE sóbria, editorial, densa. IDEA o muro reconstruído por trechos, com portas. PICTURE muro de pedra com uma porta aberta.
+   COLOUR navy e teal do VIA HUB, papel claro. TYPE Georgia para títulos e texto, system-ui para navegação. LAYOUT coluna de leitura de 68ch. */
+:root{color-scheme:light dark;--navy:#0c3e67;--teal:#19a6c9;--bg:light-dark(#f7f9fb,#0b1a28);--ink:light-dark(#0c3e67,#e6eef5);--soft:light-dark(#4a5a68,#a9b9c7);--rule:light-dark(#d5dee6,#24384b);--warn:light-dark(#8a4b00,#f2b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.22em}a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.status{background:var(--warn);color:light-dark(#fff,#1a1000);font:600 13px/1.4 system-ui,sans-serif;padding:8px max(5vw,16px);text-align:center}
+nav{background:var(--navy);color:#fff;padding:16px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font:15px system-ui,sans-serif}
+nav a{text-decoration:none}.wordmark{letter-spacing:.18em;font-weight:700}.wordmark span{color:var(--teal)}
+nav .sp{flex:1}nav .muted{opacity:.7}
+</style>
+<div class="status">Prévia em RASCUNHO, não publicada. A página no ar continua com o aviso de pausa.</div>
+<nav aria-label="Navegação">
+  <a href="../../">← Voltar ao hub</a>
+  <a class="wordmark" href="../../" aria-label="VIA HUB">VI<span>A</span> HUB</a>
+  <span class="sp"></span>
+  <a href="../">Revista</a>
+  <a href="../metodo.html">Método</a>
+  <a href="../correcoes.html">Correções</a>
+</nav>
+
+<style>
+header.cover{padding:clamp(28px,5vw,72px) max(5vw,16px) 0;max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.kicker{font:600 13px/1.4 system-ui,sans-serif;color:var(--teal)}
+h1{font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:.3em 0 .35em;text-wrap:balance}
+.dek{font-style:italic;color:var(--soft);font-size:19px;max-width:44ch;margin:0}
+.meta{font:14px/1.5 system-ui,sans-serif;color:var(--soft);margin-top:18px}
+.wall{width:100%;height:auto;display:block}
+@media(max-width:600px){header.cover{grid-template-columns:1fr}}
+</style>
+<header class="cover">
+  <div>
+    <div class="kicker">Revista Eletrônica VIA · Edição renovada · Ensaio de abertura</div>
+    <h1>Os muros e a tarefa</h1>
+    <p class="dek">A Revista VIA reabre junto com a reconstrução da sua interface. Este ensaio diz por que a obra vem antes do afeto, e por que o muro, bem feito, não isola: dá forma à cidade.</p>
+    <div class="meta">Dr Lucas HR Almeida · Estatuto: RASCUNHO · Não é matéria factual e não declara resultado ainda não medido.</div>
+  </div>
+  <svg class="wall" viewBox="0 0 480 300" role="img" aria-label="Trecho de muro de pedra em reconstrução, com uma porta em arco aberta ao centro">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19a6c9" stop-opacity=".18"/><stop offset="1" stop-color="#19a6c9" stop-opacity="0"/></linearGradient>
+      <g id="st"><rect width="58" height="26" rx="3" fill="#0c3e67"/><rect width="58" height="5" rx="2" fill="#2b6a9b"/></g>
+      <g id="sn"><rect width="58" height="26" rx="3" fill="#19a6c9"/><rect width="58" height="5" rx="2" fill="#7fd3e8"/></g>
+    </defs>
+    <rect width="480" height="300" fill="url(#sky)"/>
+    <rect x="0" y="284" width="480" height="16" fill="#0c3e67" opacity=".25"/>
+    <g id="rows"></g>
+    <path d="M196 284 V196 a44 44 0 0 1 88 0 V284 Z" fill="#f7f9fb" stroke="#0c3e67" stroke-width="4"/>
+    <path d="M206 284 V200 a34 34 0 0 1 34 -34 V284 Z" fill="#0c3e67" opacity=".12"/>
+  </svg>
+</header>
+
+<style>
+.essay{max-width:68ch;margin:auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.essay h2{font-weight:400;font-size:28px;line-height:1.15;margin:2em 0 .5em;text-wrap:balance}
+.essay p{margin:0 0 1em}
+blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.2em;border-left:3px solid var(--teal);font-style:italic}
+blockquote cite{display:block;font:13px system-ui,sans-serif;font-style:normal;color:var(--soft);margin-top:.4em}
+.map{list-style:none;padding:0;margin:1.2em 0;border-top:1px solid var(--rule)}
+.map li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.map li{border-left:6px solid var(--c);padding-left:14px}
+.map b{font-weight:400;font-style:italic;color:var(--c)}
+.anchor{margin:1.6em 0;padding:1.1em 1.3em;border:2px solid #2e8b57;border-radius:10px;font-size:20px;line-height:1.55;background:light-dark(#f1f8f3,#10261b)}
+@media(max-width:600px){.map li{grid-template-columns:1fr;gap:2px}}
+.close{font-size:21px;margin-top:1.6em}
+</style>
+<main class="essay" id="conteudo">
+<h2>Sem ansiedade, porque há tarefa</h2>
+<p>A tese deste ensaio é uma leitura, não uma citação: quem tem a tarefa definida fica menos pendurado no resultado. Spinoza não diz isso com essas palavras, nem promete paz a quem trabalha. O que ele oferece é a anatomia dos afetos que tornam essa leitura possível, numa frase: não há esperança sem medo, nem medo sem esperança (<i>Ética</i> III, definições dos afetos, 13, explicação).</p>
+<p>Os dois afetos têm a mesma raiz. Esperança é uma alegria inconstante, nascida da imagem de uma coisa futura cujo desfecho não sabemos (def. 12). O medo é a mesma dúvida com o sinal trocado. Quem espera teme, e quem teme ainda espera, porque ambos olham para o mesmo lugar: o desfecho que não está em suas mãos.</p>
+<p>Na Parte IV, Spinoza tira a consequência. Esperança e medo não podem ser bons por si mesmos (prop. 47). No escólio, ele acrescenta que, quanto mais vivemos guiados pela razão, menos dependemos da esperança e mais nos livramos do medo.</p>
+<p>Daqui em diante, a leitura é nossa. A saída que propomos não é a certeza do resultado, que ninguém tem. É mudar o objeto da atenção: do desfecho, que oscila, para o ato, que está ao alcance. Estratégia é o plano. Resultado é o que ainda não houve. Quando a tarefa está nomeada, o próximo passo tende a ocupar o lugar onde antes ficava a dúvida. Não é garantia psicológica; é uma disciplina de atenção.</p>
+<p>Uma narrativa antiga mostra essa disciplina em movimento. Os fatos que o livro de Neemias relata se passam por volta de 445 a.C., mais de dois milênios antes da <i>Ética</i>; a redação do livro é posterior e de datação discutida.</p>
+
+<h2>Neemias vê o muro antes de falar dele</h2>
+<p>Neemias era copeiro do rei Artaxerxes, em Susã. Quando lhe contam que o muro de Jerusalém está derrubado e as portas queimadas, ele chora, jejua e ora por dias (Ne 1). O lamento vem primeiro e não é escondido. Mas não dura: vira pedido. Diante do rei, entre a pergunta e a resposta, ele ora em silêncio e pede licença, cartas e madeira (Ne 2:4–8).</p>
+<p>Em Jerusalém, a primeira coisa que faz é sair de noite, com poucos homens, e dar a volta nos escombros (Ne 2:12–15). Não anuncia nada a ninguém. Antes de convocar, ele vê o estado real. É a anamnese antes da conduta.</p>
+<p>Só então fala, e fala do que viu:</p>
+<blockquote>Bem vedes vós a miséria em que estamos, que Jerusalém está assolada, e que as suas portas têm sido queimadas a fogo; vinde, pois, e reedifiquemos o muro de Jerusalém e não estejamos mais em opróbrio.<cite>Neemias 2:17, Almeida, revisão de 1911</cite></blockquote>
+<p>A resposta do povo é a frase que abre esta edição: “Levantemo-nos e edifiquemos” (Ne 2:18). Ninguém ali promete que vai dar certo. Promete o ato.</p>
+
+<h2>Cada um o seu trecho, uma mão na obra</h2>
+<p>O capítulo 3 de Neemias é uma lista de nomes, e é o capítulo mais operacional do livro. A muralha foi dividida em trechos, e cada família assumiu um, muitas vezes o que ficava defronte da própria casa (Ne 3:10, 23, 28–30). Ninguém era dono da muralha inteira. Todos eram donos de um segmento, e a soma fechou o círculo.</p>
+<p>Vieram os adversários que o livro nomeia, Sambalate, Tobias e Gesém, primeiro com zombaria, depois com ameaça. Neemias não suspendeu a obra para guerrear nem desarmou a obra para seguir construindo. Fez as duas coisas ao mesmo tempo: “cada um com uma das mãos fazia a obra e na outra tinha as armas” (Ne 4:17).</p>
+<p>Depois veio o convite, que é a ameaça mais educada. Quatro vezes o chamaram para conversar no vale de Ono, longe do muro. Quatro vezes ele respondeu a mesma coisa:</p>
+<blockquote>Faço uma grande obra, de modo que não poderei descer.<cite>Neemias 6:3</cite></blockquote>
+<p>O muro ficou pronto em 52 dias, segundo o relato (Ne 6:15). Na leitura deste ensaio, não por pressa: por foco. A tarefa definida não deixou espaço para o medo das ameaças nem para a esperança dos convites.</p>
+
+<h2>O muro é interface, e interface tem portas</h2>
+<p>Um muro sem portas é prisão. Neemias não ergueu só pedra: o capítulo 3 nomeia as portas uma a uma, a das Ovelhas, a do Peixe, a do Vale, a da Fonte, a das Águas. Depois pôs guardas e uma regra: abrir só quando o sol esquentasse, cada morador vigiando defronte da própria casa (Ne 7:3). O muro define quem está dentro. A porta decide quem entra e quando.</p>
+<p>Na VIA, a interface é esse muro. É a superfície onde a Iniciativa encontra quem lê, e é também a fronteira que protege o que é de quem lê. A tradução é direta:</p>
+<ul class="map">
+  <li style="--c:#1597b8"><b>O muro</b><span>a soberania informacional: o que é da VIA fica versionado fora do portão de qualquer fornecedor, e nenhum registro se apaga.</span></li>
+  <li style="--c:#d8701f"><b>As portas</b><span>o Human Gate. Nada entra nem sai sem que alguém decida, e essa decisão tem horário e responsável.</span></li>
+  <li style="--c:#2e8b57"><b>O trecho diante da casa</b><span>a delegação por capacidade instalada. Cada agente e cada frente responde pelo seu segmento, e ninguém é dono do escopo inteiro.</span></li>
+  <li style="--c:#2f5fb3"><b>A outra mão</b><span>a vigilância sobre a própria obra: a revisão cega, o registro de erros, a correção publicada.</span></li>
+  <li style="--c:#b48600"><b>O vale de Ono</b><span>todo convite para descer do muro: a ferramenta nova que promete fazer tudo, a pressa de anunciar antes de medir. Avalia-se de cima, sem largar a obra.</span></li>
+</ul>
+<p>Reconstruir a interface, portanto, não é repintar a fachada. É decidir de novo onde fica a fronteira, onde ficam as portas e quem guarda cada trecho.</p>
+
+<h2>Depois do muro, a leitura</h2>
+<p>Terminado o muro, o povo se reuniu na praça diante da Porta das Águas e pediu que se lesse. Esdras leu da manhã ao meio-dia, de cima de um púlpito de madeira. Ao lado dele, outros iam pelo meio do povo, e “declarando, e explicando o sentido, faziam que, lendo, se entendesse” (Ne 8:8). A festa de dedicação do muro aparece em outro ponto do livro (Ne 12:27–43), cuja ordem de relato não é necessariamente a ordem dos fatos.</p>
+<p class="anchor">É esse o lugar da revista. Não é o muro, que é a interface. Não é a porta, que é a decisão. É a leitura pública que acontece porque o muro está de pé: dizer o que se sabe, o que falta saber e de onde vem cada afirmação, e corrigir à vista quando errar.</p>
+<p>O povo chorou ao ouvir, e foi mandado parar de chorar: aquele era dia de alegria (Ne 8:9–10). Spinoza oferece vocabulário para essa passagem, sem que o texto dele trate dela: quando se remove a causa da dúvida, a esperança vira segurança (<i>Ética</i> III, def. dos afetos 14). Na leitura deste ensaio, a obra feita não garante o futuro, mas tira a dúvida sobre o presente, e isso basta para a alegria deixar de ser inconstante.</p>
+<p class="close">A Revista VIA reabre assim: com o muro em obra, cada trecho com o seu guardião, e uma leitura em voz alta na praça. Estamos fazendo uma grande obra. Não vamos descer.</p>
+</main>
+
+<style>
+footer{border-top:1px solid var(--rule);padding:24px max(5vw,16px) 40px;font:14px/1.6 system-ui,sans-serif;color:var(--soft)}
+footer div{max-width:68ch;margin:auto}
+</style>
+<footer><div>Citações bíblicas: Almeida Revista e Corrigida, edição de 1911, em domínio público. Spinoza, <i>Ética</i>, partes III e IV. Versão RASCUNHO, revisada em 05/12/2026 (leitura ensaística de Spinoza explicitada; datação de Neemias, dedicação do muro e citações conferidas contra a Almeida de 1911 em 06/12/2026). Fontes: <a href="FONTES.md">manifesto de fontes</a>. Histórico: <a href="../correcoes.html">Correções</a>.</div></footer>
+
+<script>
+{
+  const g=document.getElementById('rows');
+  const rows=8,y0=284-26,out=[];
+  for(let r=0;r<rows;r++){
+    const y=y0-r*28,off=r%2?-29:0,n=r<5?9:9-(r-4)*2;
+    for(let i=0;i<n;i++){
+      const x=off+i*60+(r>4?(r-4)*60:0);
+      if(x+58>196&&x<284&&y+26>150)continue;
+      const fresh=(r>=4&&i%3===1)||(r===7);
+      out.push(`<use href="#${fresh?'sn':'st'}" x="${x+2}" y="${y}"/>`);
+    }
+  }
+  g.innerHTML=out.join('');
+}
+</script>
+</body>
+</html>
