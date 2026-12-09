@@ -34,3 +34,12 @@ test('troponina atual leva observedAt e não herda o tempo de reconhecimento', (
   const unmarked = extractNarrative('Síndrome coronariana reconhecida há 20 horas. Troponina 450 ng/L.', coronary);
   assert.equal(unmarked.troponin.freshness, 'expired');
 });
+
+test('marcador vigente seguido de cópula ("atualmente é", "neste momento é") preserva a troponina atual', () => {
+  for (const tail of ['atualmente é 450 ng/L', 'neste momento é 450 ng/L', 'atualmente está em 450 ng/L']) {
+    const text = `Síndrome coronariana reconhecida há 20 horas. Troponina normal na admissão. Troponina ${tail}.`;
+    const fields = extractNarrative(text, coronary);
+    assert.equal(fields.troponin.value, 'Troponina 450 ng/L', tail);
+    assert.equal(fields.troponin.freshness, 'fresh', tail);
+  }
+});

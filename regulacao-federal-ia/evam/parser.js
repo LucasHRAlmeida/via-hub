@@ -288,7 +288,7 @@ function parseTroponinMention(negation, keyword, tail) {
   // "atualmente", "neste momento", "é/está (em)" ficam entre o nome e o resultado.
   const beforeMarker = rest;
   rest = rest.replace(
-    /^\s*(?:atualmente|neste\s+momento|atual(?:mente)?(?:\s+(?:é|está|esta)(?:\s+em)?)?|(?:é|está|esta)(?:\s+em)?|em)(?!\p{L})\s*/iu,
+    /^\s*(?:(?:atual(?:mente)?|neste\s+momento)(?:\s+(?:é|está|esta)(?:\s+em)?)?|(?:é|está|esta)(?:\s+em)?|em)(?!\p{L})\s*/iu,
     "",
   );
   const current = rest !== beforeMarker;
