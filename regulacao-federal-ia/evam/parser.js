@@ -39,16 +39,18 @@ const matchOne = (text, expressions, valueGroup = 1, transform = clean) => {
 // Marcadores de leitura vigente: "agora", "atual/atuais", "atualmente",
 // "no/neste momento", "está em", "é". Podem vir entre o rótulo e o número
 // ("PA atual, 80/50"), antes do rótulo ("Atual: PA 80/50", "Sinais vitais
-// atuais: PA ..."), logo depois do valor ("PA 80/50 agora") ou no cabeçalho da
+// atuais: PA ...") , logo depois do valor ("PA 80/50 agora") ou no cabeçalho da
 // frase.
 //
 // Marcadores de leitura anterior: "na admissão", "à entrada", "na triagem",
 // "basal", "de base", "ontem", "na origem" etc. Valem depois do número, com
-// unidade e pontuação opcionais ("PA 180/110 mm Hg, na admissão"), ou no
-// cabeçalho da frase ("Na admissão, PA 180/110. PA 80/50"). Sem outro
-// candidato, a leitura anterior permanece: é o único número do campo.
+// unidade e pontuação opcionais ("PA 180/110 mm Hg, na admissão"), no
+// cabeçalho da frase ("Na admissão, PA 180/110. PA 80/50") ou no início da
+// oração que precede o valor ("Atual: PA 80/50; na admissão PA 180/110"). Sem
+// outro candidato, a leitura anterior permanece: é o único número do campo.
 const CURRENT_WORD = String.raw`agora|neste\s+momento|no\s+momento|atualmente|atua(?:l|is)`;
-const VITAL_LABEL = String.raw`press[aã]o\s+arterial(?:\s+m[eé]dia)?|frequ[eê]ncia\s+card[ií]aca|frequ[eê]ncia\s+respirat[oó]ria|sat(?:ura[cç][aã]o)?(?:\s+de\s+o2)?|temperatura|glasgow|ecgla|plaquetas?|bilirrubina(?:\s+total)?|creatinina|spo2|pao2|fio2|nihss|pam|pas|pad|tax|gcs|lactato|plaq|inr|ph|bt|pa|fc|fr|lac|cr`;
+// Mesmos rótulos e sinônimos aceitos pelos extratores (Temp, SpO₂, pO₂ etc.).
+const VITAL_LABEL = String.raw`press[aã]o\s+arterial(?:\s+m[eé]dia)?|frequ[eê]ncia\s+card[ií]aca|frequ[eê]ncia\s+respirat[oó]ria|sat(?:ura[cç][aã]o)?(?:\s*(?:de\s+)?o\s*[2\u2082])?|temp(?:eratura)?|glasgow|ecgla|plaquetas?|bilirrubina(?:\s+total)?|creatinina|spo[2\u2082]|p(?:a)?o[2\u2082]|fio2|nihss|pam|pas|pad|tax|gcs|lactato|plaq|inr|ph|bt|pa|fc|fr|lac|cr`;
 const CURRENT_MARKER = new RegExp(String.raw`(?:\b(?:${CURRENT_WORD}|em)\b|(?:é|está|esta)(?!\p{L}))`, "iu");
 const CURRENT_BEFORE = new RegExp(String.raw`(?:${CURRENT_WORD})\s*[:,-]?\s*$`, "iu");
 const CURRENT_HEADER = new RegExp(String.raw`\b(?:${CURRENT_WORD})\s*[:\u2013\u2014-]\s*$`, "iu");
@@ -62,8 +64,8 @@ const HISTORICAL_READING = new RegExp(
   String.raw`^\s*(?:${HISTORICAL_UNIT})?\s*[,;:()\u2013\u2014-]*\s*(?:${HISTORICAL_PLACE}|${HISTORICAL_PRIOR})\b`,
   "iu",
 );
-// Cabeçalho da frase, não um qualificador colado ao número anterior
-// ("FR 16 basal, FR 36" continua com o 36).
+// Cabeçalho da frase (ou da oração), não um qualificador colado ao número
+// anterior ("FR 16 basal, FR 36" continua com o 36).
 const HISTORICAL_HEADER = new RegExp(
   String.raw`^\s*(?:(?:sinais(?:\s+vitais)?|sv|svv)\s*[:,;\u2013\u2014-]?\s*)?(?:(?:(?:na|de|da|à|a)\s+)?(?:admiss[aã]o|entrada|triagem|chegada|cena)|basal|pr[eé]vi[oa]|inicial|habitual|ontem|anteontem|de\s+base|${HISTORICAL_ORIGIN})\b`,
   "iu",
@@ -87,9 +89,14 @@ const publishReading = (hit) => ({
 const sentenceBefore = (text, index, window = 180) =>
   text.slice(Math.max(0, index - window), index).split(/\n|\.(?=\s)/).pop() ?? "";
 
+// Última oração antes do valor. A vírgula decimal ("1,2") não separa orações.
+const clauseOf = (sentence) => sentence.split(/;|(?<!\d),|,(?!\d)/).pop() ?? "";
+
 const isHistoricalReading = (text, match, after) => {
   if (HISTORICAL_READING.test(after)) return true;
   const sentence = sentenceBefore(text, match.index);
+  const clause = clauseOf(sentence);
+  if (clause !== sentence && HISTORICAL_HEADER.test(clause) && !CURRENT_IN_SENTENCE.test(clause)) return true;
   if (!HISTORICAL_HEADER.test(sentence)) return false;
   return !CURRENT_IN_SENTENCE.test(sentence);
 };
@@ -244,7 +251,8 @@ export function enrichFieldFreshness(fields, { now = new Date() } = {}) {
  * resultado elevado. Só lê o valor sintaticamente ligado à menção (não varre
  * outros analitos na mesma oração). O ponto entre dígitos não fecha o trecho.
  * A vírgula pode separar o nome do resultado e permanece na cauda; o valor lido
- * é o do início, não um ng/L posterior (BNP, CK-MB).
+ * é o do início, não um ng/L posterior (BNP, CK-MB). Uma dosagem marcada como
+ * atual ("atualmente", "neste momento") leva observedAt, como as demais leituras.
  */
 function extractTroponin(text) {
   // Cauda: ponto de oração encerra; vírgula e ponto entre dígitos permanecem.
@@ -265,6 +273,7 @@ function extractTroponin(text) {
     value: best.value,
     excerpt: excerptAround(text, best.index, best.length),
     confidence: "heurística",
+    ...(best.current ? { observedAt: stampRecorded() } : {}),
   };
 }
 
@@ -277,10 +286,12 @@ function parseTroponinMention(negation, keyword, tail) {
   );
   rest = rest.replace(/^(?:\s+de\s+\d+(?:[.,]\d+)?\s*horas?)?/iu, "");
   // "atualmente", "neste momento", "é/está (em)" ficam entre o nome e o resultado.
+  const beforeMarker = rest;
   rest = rest.replace(
     /^\s*(?:atualmente|neste\s+momento|atual(?:mente)?(?:\s+(?:é|está|esta)(?:\s+em)?)?|(?:é|está|esta)(?:\s+em)?|em)(?!\p{L})\s*/iu,
     "",
   );
+  const current = rest !== beforeMarker;
   const unitOf = (raw) => (/m/i.test(raw) ? "ng/mL" : "ng/L");
   const quantified = rest.match(/^\s*(?:[,:=]|[-–—])?\s*(\d+(?:[.,]\d+)?)\s*(ng\s*\/?\s*m?l)\b/iu);
   const qualitative = rest.match(/^\s*(?:[,:=]|[-–—])?\s*(positiva|negativa|normal|elevada|n[aã]o\s+elevada)\b/iu);
@@ -288,26 +299,26 @@ function parseTroponinMention(negation, keyword, tail) {
 
   if (negation) {
     if (quantified) {
-      return { rank: 0, value: clean(`${negation} ${keyword} ${quantified[1]} ${unitOf(quantified[2])}`) };
+      return { rank: 0, current, value: clean(`${negation} ${keyword} ${quantified[1]} ${unitOf(quantified[2])}`) };
     }
     if (qualitative) {
-      return { rank: 0, value: clean(`${negation} ${keyword} ${qualitative[1]}`) };
+      return { rank: 0, current, value: clean(`${negation} ${keyword} ${qualitative[1]}`) };
     }
-    return { rank: 0, value: clean(`${negation} ${keyword}`) };
+    return { rank: 0, current, value: clean(`${negation} ${keyword}`) };
   }
 
   if (quantified) {
-    return { rank: 3, value: clean(`${keyword} ${quantified[1]} ${unitOf(quantified[2])}`) };
+    return { rank: 3, current, value: clean(`${keyword} ${quantified[1]} ${unitOf(quantified[2])}`) };
   }
 
   if (qualitative) {
     const token = qualitative[1];
     const rank = /^(positiva|elevada)/iu.test(token) ? 2 : 1;
-    return { rank, value: clean(`${keyword} ${token}`) };
+    return { rank, current, value: clean(`${keyword} ${token}`) };
   }
 
   if (bareNumber) {
-    return { rank: 3, value: clean(`${keyword} ${bareNumber[1]}`) };
+    return { rank: 3, current, value: clean(`${keyword} ${bareNumber[1]}`) };
   }
 
   return null;
