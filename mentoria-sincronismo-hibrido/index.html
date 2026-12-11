@@ -48,7 +48,7 @@
           "@id": "https://iniciativa-via.com/via-hub/#organization"
         },
         "isAccessibleForFree": true,
-        "dateModified": "2026-08-06",
+        "dateModified": "2026-12-11",
         "about": {
           "@type": "Thing",
           "name": "Calibração de juízo clínico"
@@ -258,7 +258,8 @@
     .mentor-list { margin: 1rem 0 0; padding-left: 1.25rem; }
     .mentor-list li { margin-bottom: 0.4rem; }
     .cta-box { margin-top: 2.5rem; padding: 1.5rem; background: #0C3E67; color: #fff; border-radius: 12px; }
-    .cta-box a { color: #19A6C9; font-weight: 600; }
+    .cta-box a:not(.button) { color: #19A6C9; font-weight: 600; }
+    .cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
   </style>
 <link rel="stylesheet" href="../assets/via-return.css">
 </head>
@@ -319,8 +320,12 @@
 
     <div class="cta-box">
       <p style="margin:0 0 0.75rem; font-size:1.05rem;"><strong>Próximo passo</strong></p>
-      <p style="margin:0 0 1rem; opacity:0.9;">Abra uma issue de parceria ou escreva diretamente. Vagas limitadas por densidade de entrega.</p>
-      <a href="https://github.com/LucasHRAlmeida/via-hub/issues/new?template=parceria.yml" target="_blank" rel="noopener">Propor entrada / conversar -></a>
+      <p style="margin:0 0 1rem; opacity:0.9;">Converse pelo WhatsApp Business para marcar a conversa de fit (15-20 min, sem compromisso de compra). Os grupos têm até 6 pessoas, para preservar o tempo de cada participante.</p>
+      <div class="cta-actions">
+        <a class="button button-primary" href="https://wa.me/5535984410983" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp Business <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/LucasHRAlmeida/via-hub/issues/new?template=parceria.yml" target="_blank" rel="noopener">ou abra uma issue no GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <p style="margin:1.25rem 0 0; font-size:0.9rem; opacity:0.85;">Atividade educacional paga, separada das ferramentas gratuitas da Iniciativa VIA. Não há promessa de resultado. Nas sessões entram apenas casos desidentificados ou sintéticos, sem dado que identifique paciente.</p>
     </div>
 
     <p style="margin-top:3rem; font-size:0.9rem; color:#6b7280;">
