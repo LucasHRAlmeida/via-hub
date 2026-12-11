@@ -451,3 +451,121 @@ test("campos textuais encerram antes do próximo rótulo clínico", () => {
   const report = extractNarrative("TC de abdome: dilatação biliar. Coledocolitíase provável.", biliary);
   assert.match(report.imaging.value, /Coledocolitíase provável/);
 });
+
+// Família pressão e carimbo: consolida os casos de #164, #161, #89 e a parte de PA do #76.
+test("PA em dezenas com x não grava a pressão dez vezes menor (#164)", () => {
+  const neuro = getSchema("neurosurgical-emergency.neurosurgery.v1");
+  const trauma = getSchema("polytrauma.trauma-surgery.v1");
+
+  const cushing = extractNarrative("Homem, 58 anos. PA 18x10, FC 54, Glasgow 9.", neuro);
+  assert.equal(cushing.sbp.value, 180);
+  assert.equal(cushing.dbp.value, 100);
+
+  assert.equal(extractNarrative("PA 16x10.", neuro).sbp.value, 160);
+  assert.equal(extractNarrative("PA 16x10.", neuro).dbp.value, 100);
+  assert.equal(extractNarrative("pressão arterial 12 x 8.", neuro).sbp.value, 120);
+  assert.equal(extractNarrative("pressão arterial 12 x 8.", neuro).dbp.value, 80);
+  assert.equal(extractNarrative("PA 12×8.", neuro).sbp.value, 120);
+  assert.equal(extractNarrative("PA 8x5 em choque.", trauma).sbp.value, 80);
+  assert.equal(extractNarrative("PA 8x5 em choque.", trauma).dbp.value, 50);
+
+  const now = extractNarrative("PA 14x9 na admissão. PA 8x5.", trauma);
+  assert.equal(now.sbp.value, 80);
+  assert.equal(now.dbp.value, 50);
+
+  assert.equal(extractNarrative("PA 100 x 70 após analgesia.", neuro).sbp.value, 100);
+  assert.equal(extractNarrative("PA 100 x 70 após analgesia.", neuro).dbp.value, 70);
+  assert.equal(extractNarrative("PA 92/58 mmHg.", neuro).sbp.value, 92);
+  assert.equal(extractNarrative("PA 92/58 mmHg.", neuro).dbp.value, 58);
+  assert.equal(extractNarrative("PA 70/40 em choque.", trauma).sbp.value, 70);
+  assert.equal(extractNarrative("PA 70/40 em choque.", trauma).dbp.value, 40);
+  assert.equal(extractNarrative("PAS 88. PAD 50.", trauma).sbp.value, 88);
+  assert.equal(extractNarrative("PAS 88. PAD 50.", trauma).dbp.value, 50);
+  assert.equal(extractNarrative("PA 2x2.", trauma).sbp.value, "");
+  assert.equal(extractNarrative("PA 2x2.", trauma).dbp.value, "");
+  assert.equal(extractNarrative("PA 120x80.", neuro).sbp.value, 120);
+  assert.equal(extractNarrative("PA 120x80.", neuro).dbp.value, 80);
+});
+
+test("carimbo depois de PAS ou PAD não entra como pressão (#161)", () => {
+  const schema = getSchema("acute-coronary-syndrome.cardiology.v1");
+
+  const dated = extractNarrative("Homem, 62 anos. PAS 03/10: 92 mmHg. PAD 03/10: 58.", schema);
+  assert.equal(dated.sbp.value, 92);
+  assert.equal(dated.dbp.value, 58);
+
+  const withClock = extractNarrative("Homem, 62 anos. PAS 03/10 22h: 92. PAD 14:30: 60.", schema);
+  assert.equal(withClock.sbp.value, 92);
+  assert.equal(withClock.dbp.value, 60);
+
+  const withYear = extractNarrative("Homem, 62 anos. PAS 12/10/2026: 100. PAD 64.", schema);
+  assert.equal(withYear.sbp.value, 100);
+  assert.equal(withYear.dbp.value, 64);
+
+  const stampOnly = extractNarrative("Homem, 62 anos. PAS 03/10. PAD 03/10. Sem nova medida.", schema);
+  assert.equal(stampOnly.sbp.value, "");
+  assert.equal(stampOnly.dbp.value, "");
+
+  const plain = extractNarrative("Homem, 62 anos. PAS 88 mmHg. PAD 52. PA 120/80 na admissão.", schema);
+  assert.equal(plain.sbp.value, 88);
+  assert.equal(plain.dbp.value, 52);
+  assert.equal(extractNarrative("Homem, 62 anos. PAS 80/50.", schema).sbp.value, 80);
+
+  const pair = extractNarrative("Homem, 62 anos. PA 92/58 mmHg. PAS 80/50.", schema);
+  assert.equal(pair.sbp.value, 92);
+  assert.equal(pair.dbp.value, 58);
+
+  const current = extractNarrative("Homem, 62 anos. PA 180/110 na admissão. PAS atual 03/10: 70.", schema);
+  assert.equal(current.sbp.value, 70);
+});
+
+test("data do pronto atendimento não vira pressão arterial média (#89)", () => {
+  const schema = getSchema("sepsis-biliary.emergency-gastro.v1");
+  const dated = extractNarrative(
+    "Mulher, 81 anos. Admitida no PAM 03/10. Sepse biliar. PAM 64 mmHg. Lactato 4,1. BT 12,9.",
+    schema,
+  );
+  assert.equal(dated.map.value, 64);
+
+  const withYear = extractNarrative(
+    "Entrada no PAM 12/10/2026. Pressão arterial média 58 mmHg. Lactato 3,2.",
+    schema,
+  );
+  assert.equal(withYear.map.value, 58);
+
+  const dateOnly = extractNarrative("Veio ao PAM 03/10/2026. Sem registro de pressão arterial média.", schema);
+  assert.equal(dateOnly.map.value, "");
+
+  const spaced = extractNarrative("PAM 03 / 10. PAM 47 mmHg.", schema);
+  assert.equal(spaced.map.value, 47);
+
+  assert.equal(extractNarrative("PAM 40 mmHg em choque.", schema).map.value, 40);
+  assert.equal(extractNarrative("PAM=58.", schema).map.value, 58);
+  assert.equal(extractNarrative("pressão arterial média 72 mmHg.", schema).map.value, 72);
+});
+
+test("data do pronto atendimento não vira pressão arterial (#76, parte PA)", () => {
+  const schema = getSchema("acute-coronary-syndrome.cardiology.v1");
+  const dated = extractNarrative(
+    "Homem, 62 anos. Entrada no PA 03/10. Dor torácica. PA 92/58 mmHg, FC 104, SpO2 94%.",
+    schema,
+  );
+  assert.equal(dated.sbp.value, 92);
+  assert.equal(dated.dbp.value, 58);
+
+  const withYear = extractNarrative("Admitido no PA 12/10/2026. PA 80/45, FC 110.", schema);
+  assert.equal(withYear.sbp.value, 80);
+  assert.equal(withYear.dbp.value, 45);
+
+  const dateOnly = extractNarrative("Veio ao PA 12/10/2026. Sem registro de pressão arterial.", schema);
+  assert.equal(dateOnly.sbp.value, "");
+  assert.equal(dateOnly.dbp.value, "");
+
+  const wide = extractNarrative("pressão arterial 178/96 mmHg. PA 100 x 70 após analgesia.", schema);
+  assert.equal(wide.sbp.value, 178);
+  assert.equal(wide.dbp.value, 96);
+
+  const shock = extractNarrative("PA 70/40 em choque.", schema);
+  assert.equal(shock.sbp.value, 70);
+  assert.equal(shock.dbp.value, 40);
+});
