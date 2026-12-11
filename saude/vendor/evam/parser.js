@@ -159,14 +159,19 @@ const reading = (label, value, tail = String.raw`\b`) => new RegExp(
 
 // Família pressão (#164, #161, #89, #76-PA).
 // Carimbo de data/hora depois de PAS/PAD: "03/10", "12/10/2026", "03/10 22h", "14:30".
+// O fim do carimbo usa (?![\p{L}\d]) e não \b: em JS, \b é ASCII e "92 há" passaria por "92 h".
 // O número seguinte é a pressão; carimbo sem número deixa o campo vazio.
-const PRESSURE_STAMP = String.raw`(?:(?:3[01]|[12]\d|0[1-9]|[1-9])\s*\/\s*(?:1[0-2]|0[1-9]|[1-9])(?:\s*\/\s*\d{2,4})?(?:\s+(?:\d{1,2}:\d{2}|\d{1,2}\s*h))?\b|\d{1,2}:\d{2}\b|\d{1,2}\s*h\b)`;
+const PRESSURE_STAMP = String.raw`(?:(?:3[01]|[12]\d|0[1-9]|[1-9])\s*\/\s*(?:1[0-2]|0[1-9]|[1-9])(?:\s*\/\s*\d{2,4})?(?:\s+(?:\d{1,2}:\d{2}|\d{1,2}\s*h(?![\p{L}\d])))?(?![\p{L}\d])|\d{1,2}:\d{2}(?!\d)|\d{1,2}\s*h(?![\p{L}\d]))`;
 const ISOLATED_PRESSURE = String.raw`(?:(?:${PRESSURE_STAMP})\s*[:=]?\s*|(?!${PRESSURE_STAMP}))(\d{2,3})`;
+// Hora logo depois do número ("03/10 14:30", "03/10 22h", "22h30") é carimbo, não pressão.
+const ISOLATED_PRESSURE_TAIL = String.raw`(?!\d)(?!\s*(?::\d|h(?!\p{L})))`;
 
 // Par de PA lido no fim do trecho casado ("PA 18x10", "PA 92/58").
-// Barra com sistólica < 40 é data ("PA 03/10", "PA 12/10/2026"), não pressão.
+// Barra com forma de data (dia 1–31 / mês 1–12: "PA 03/10", "PA 12/10/2026") não é
+// pressão; fora dessa forma o par vale em mmHg, inclusive hipotensão grave ("35/20").
 // "x" em dezenas é notação de enfermagem: "18x10" é 180/100 e "8x5" é 80/50.
-// Fora de 4–24 / 3–14 nessa escala o par não é pressão ("2x2").
+// Com "x", o par vale em mmHg só com sistólica >= 40; fora disso e fora de
+// 4–24 / 3–14 na escala de dezenas, não é pressão ("2x2", "30x10").
 const BP_PAIR_AT_END = /(\d{1,3})\s*([x×/])\s*(\d{1,3})$/u;
 const bloodPressureScale = (raw, match) => {
   const value = number(raw);
@@ -175,8 +180,11 @@ const bloodPressureScale = (raw, match) => {
   if (!pair) return value;
   const systolic = number(pair[1]);
   const diastolic = number(pair[3]);
-  if (pair[2] === "/") return systolic < 40 ? null : value;
-  if (systolic >= 30 || diastolic >= 30) return value;
+  if (pair[2] === "/") {
+    const dateShaped = systolic >= 1 && systolic <= 31 && diastolic >= 1 && diastolic <= 12;
+    return dateShaped ? null : value;
+  }
+  if (systolic >= 40) return value;
   if (systolic < 4 || systolic > 24 || diastolic < 3 || diastolic > 14) return null;
   return value * 10;
 };
@@ -416,11 +424,11 @@ const EXTRACTORS = Object.freeze({
   // "80/50mmHg" cola a unidade no número: (?!\d) em vez de \b.
   sbp: (text) => matchCurrentReading(text, [
     reading(String.raw`pa|press[aã]o\s+arterial`, String.raw`(\d{1,3})\s*[x×/]\s*\d{1,3}`, String.raw`(?!\d)`),
-    reading("pas", ISOLATED_PRESSURE, String.raw`(?!\d)`),
+    reading("pas", ISOLATED_PRESSURE, ISOLATED_PRESSURE_TAIL),
   ], 1, bloodPressureScale),
   dbp: (text) => matchCurrentReading(text, [
     reading(String.raw`pa|press[aã]o\s+arterial`, String.raw`\d{1,3}\s*[x×/]\s*(\d{1,3})`, String.raw`(?!\d)`),
-    reading("pad", ISOLATED_PRESSURE, String.raw`(?!\d)`),
+    reading("pad", ISOLATED_PRESSURE, ISOLATED_PRESSURE_TAIL),
   ], 1, bloodPressureScale),
   // "PAM 03/10" é pronto atendimento + data: a barra do calendário não é mmHg.
   map: (text) => matchCurrentReading(text, [

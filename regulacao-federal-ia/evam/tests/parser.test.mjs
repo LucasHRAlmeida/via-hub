@@ -569,3 +569,19 @@ test("data do pronto atendimento não vira pressão arterial (#76, parte PA)", (
   assert.equal(shock.sbp.value, 70);
   assert.equal(shock.dbp.value, 40);
 });
+
+test("revisão Graphify do #178: 30x10, hipotensão grave com barra e data seguida de hora", () => {
+  const schema = getSchema("acute-coronary-syndrome.cardiology.v1");
+  assert.equal(extractNarrative("PA 30x10.", schema).sbp.value, "");
+  assert.equal(extractNarrative("PA 30x10.", schema).dbp.value, "");
+  assert.equal(extractNarrative("PA 35/20 em choque refratário.", schema).sbp.value, 35);
+  assert.equal(extractNarrative("PA 35/20 em choque refratário.", schema).dbp.value, 20);
+  assert.equal(extractNarrative("PA 30/10.", schema).sbp.value, "");
+  assert.equal(extractNarrative("PAS 03/10 14:30. Sem nova medida.", schema).sbp.value, "");
+  assert.equal(extractNarrative("PAD 03/10 22h. Sem nova medida.", schema).dbp.value, "");
+  assert.equal(extractNarrative("PAS 03/10 22h30.", schema).sbp.value, "");
+  assert.equal(extractNarrative("PAS 03/10 14:30: 92.", schema).sbp.value, 92);
+  assert.equal(extractNarrative("PA 60x40.", schema).sbp.value, 60);
+  assert.equal(extractNarrative("PAS 92 há 2 h.", schema).sbp.value, 92);
+  assert.equal(extractNarrative("PAD 58 há 1 hora.", schema).dbp.value, 58);
+});
