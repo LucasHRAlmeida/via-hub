@@ -583,5 +583,9 @@ test("revisão Graphify do #178: 30x10, hipotensão grave com barra e data segui
   assert.equal(extractNarrative("PAS 03/10 14:30: 92.", schema).sbp.value, 92);
   assert.equal(extractNarrative("PA 60x40.", schema).sbp.value, 60);
   assert.equal(extractNarrative("PAS 92 há 2 h.", schema).sbp.value, 92);
+  for (const malformed of ["PA 2x80.", "PA 80x2.", "PA 80/2.", "PA 50x120.", "PA 5/40."]) {
+    assert.equal(extractNarrative(malformed, schema).sbp.value, "", malformed);
+    assert.equal(extractNarrative(malformed, schema).dbp.value, "", malformed);
+  }
   assert.equal(extractNarrative("PAD 58 há 1 hora.", schema).dbp.value, 58);
 });

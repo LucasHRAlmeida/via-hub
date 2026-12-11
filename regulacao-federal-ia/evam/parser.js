@@ -180,11 +180,14 @@ const bloodPressureScale = (raw, match) => {
   if (!pair) return value;
   const systolic = number(pair[1]);
   const diastolic = number(pair[3]);
+  // Par em mmHg só com diastólica >= 10 e menor que a sistólica ("80/2", "50x120" não são pressão).
+  const plausibleMmHg = systolic >= 40 && diastolic >= 10 && diastolic < systolic;
   if (pair[2] === "/") {
     const dateShaped = systolic >= 1 && systolic <= 31 && diastolic >= 1 && diastolic <= 12;
-    return dateShaped ? null : value;
+    if (dateShaped) return null;
+    return diastolic >= 10 && diastolic < systolic ? value : null;
   }
-  if (systolic >= 40) return value;
+  if (systolic >= 40) return plausibleMmHg ? value : null;
   if (systolic < 4 || systolic > 24 || diastolic < 3 || diastolic > 14) return null;
   return value * 10;
 };
