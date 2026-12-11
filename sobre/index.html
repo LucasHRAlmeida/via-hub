@@ -313,6 +313,13 @@
     .step span{display:block;margin-bottom:12px;color:var(--green-600);font-size:12px;font-weight:800;letter-spacing:.1em}
     .step h3{margin:0 0 8px;color:var(--navy-950);font-size:18px;letter-spacing:-.02em}
     .step p{margin:0;color:var(--muted);font-size:14px}
+    .instrument{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:16px;padding:30px 32px;border-radius:var(--radius-md);background:var(--navy-950);color:var(--paper)}
+    .instrument-seal{display:flex;align-items:flex-start;gap:10px;line-height:1.5;margin:0 0 12px;color:#c9edf5;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .instrument-seal span{flex:none;width:26px;height:2px;margin-top:.7em;background:var(--green-500)}
+    .instrument h3{margin:0 0 10px;font-size:clamp(1.3rem,2.4vw,1.7rem);letter-spacing:-.03em;line-height:1.15}
+    .instrument blockquote{margin:0 0 10px;color:#c8edf4;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
+    .instrument p{margin:0;max-width:640px;color:rgba(255,255,255,.8);font-size:14.5px}
+    .instrument .version{display:block;margin-top:12px;color:rgba(255,255,255,.6);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
     .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:38px}
     .area{padding:26px;border:1px solid var(--line);border-left:3px solid var(--teal-500);border-radius:var(--radius-sm);background:var(--paper);transition:transform .2s,box-shadow .2s}
     .area:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(6,42,71,.08)}
@@ -342,6 +349,7 @@
       .portrait{max-width:340px}
       .split{grid-template-columns:1fr;gap:26px}
       .steps,.areas{grid-template-columns:1fr}
+      .instrument{grid-template-columns:1fr;gap:20px}
       .header-nav a:not(.cta){display:none}
       .section{padding:64px 0}
     }
@@ -350,6 +358,8 @@
       .brand-copy small{display:none}
       .motto{flex-direction:column;align-items:flex-start}
       .cta-row .button{width:100%}
+      .instrument{padding:26px 22px}
+      .instrument .button{width:100%;justify-content:center}
     }
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
   </style>
@@ -446,6 +456,16 @@
             <p>Construir ferramentas que esclarecem o juízo sem capturar dados, usuário ou autoridade.</p>
           </article>
         </div>
+        <aside class="instrument" aria-labelledby="instrumento-01-titulo">
+          <div>
+            <p class="instrument-seal"><span aria-hidden="true"></span>Instrumento 01 · juízo clínico — o método aplicado</p>
+            <h3 id="instrumento-01-titulo">Escala Móvel de Evidência</h3>
+            <blockquote>O limiar não é uma propriedade da evidência; é uma propriedade da decisão que ela serve.</blockquote>
+            <p>Calcula o limiar de ação, audita o julgamento e propaga a incerteza por valor da informação — sem decidir por quem decide.</p>
+            <small class="version">v0.3.0 · rascunho</small>
+          </div>
+          <a class="button button-primary" href="../escala-movel-evidencia/">Usar o instrumento <span aria-hidden="true">→</span></a>
+        </aside>
       </div>
     </section>
 
