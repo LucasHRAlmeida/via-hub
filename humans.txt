@@ -24,7 +24,7 @@
   Lema: Ciência e Tecnologia a serviço do Cuidado.
   URL: https://iniciativa-via.com/via-hub/
   Código: https://github.com/LucasHRAlmeida/via-hub
-  Última atualização: 2026-09-18
+  Última atualização: 2026-12-11
   Idioma: Português do Brasil
   Padrões: HTML5, CSS3, JavaScript (vanilla), JSON-LD / schema.org
   Componentes: nenhum framework, nenhuma dependência externa, nenhuma etapa de build
