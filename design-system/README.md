@@ -77,10 +77,11 @@ Every path named below is relative to this `design-system/` folder: read `api/to
 
 - `modo-operacional.md`
 
-**Components** (`api/components/<Comp>.md`, 6)
+**Components** (`api/components/<Comp>.md`, 8)
 
 - **Marca**: `BrandMark` — A assinatura da Iniciativa VIA: o V num quadro de cantos alternados (12px/4px) cruzado por dois fios, ao lado de VIA e "Vida Integrada e Autônoma"
 - **Ações**: `Button` — Botão em pílula, 50px de altura, rótulo em 12,5px peso 800: o mesmo do herói e das parcerias do via-hub
 - **Texto**: `Eyebrow` — Kicker em caixa-alta de 11px, tracking 0.15em, precedido por um traço verde de 26×2px
 - **Status**: `StatusBadge` — Pílula de contorno com ponto de 6px que diz o estado de um módulo do portfólio: No ar, Beta ou Reservado
 - **Modo operacional**: `EpistemicLabel` — O rótulo que diz de onde vem uma afirmação: Verificado, Inferido, Proposto, Executado ou Lacuna. É o primeiro componente da VIA que nasce do modo operacional,… · `CostLevel` — O cartão de orçamento antes de gastar: nível 0 a 3, um medidor de quatro degraus e a conduta que o nível exige
+- **Bastidores**: `Destaque` — O grifo dos bastidores: marca um trecho já publicado com uma das quatro camadas de leitura do autor · `GuiaDeLeitura` — A legenda dos bastidores: o que cada grifo significa, com número e forma de cada camada

@@ -6,6 +6,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .via-band { background: var(--navy-950); color: var(--on-navy); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .via-band :focus-visible { outline-color: var(--teal-500); }
+.via-btn-primary:focus-visible, .via-btn-secondary:focus-visible { outline-color: var(--teal-500); } /* variantes feitas para navy: 5,1:1 */
 
 /* BrandMark — .brand / .brand-mark */
 .via-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--heading); }

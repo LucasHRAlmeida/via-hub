@@ -1,11 +1,13 @@
 61cb61b1891d194d308a1157d0f9c1a716f8324172f7cc6e697bc57992cc66f4  ./PROVENIENCIA.md
-8326acc3f94be7020b0b6a464194a0734bd69b5e299af7f906f85e0a73df1143  ./README.md
+5fc9d8c413fdd85ea325ae1a7786a53a3f7501bd5017e813ba483ca74cb978d1  ./README.md
 a292b2b044be886064c3cf7627e4b4fe132a45c85bc0978a702bca88bd78d821  ./api/assets/Logos.md
 15185fff98807a7e01053c92e3b461ac690098ab034be56d2c473229cb8835ca  ./api/components/BrandMark.md
 351fb34d63685e60ea3c6e050be3f46416737f5f68147ac172c2b1e4e383a783  ./api/components/Button.md
 c91f25819de5c3673d8af1a044b98b726983ba233210e13a0534a63c74c350e3  ./api/components/CostLevel.md
+db1b0788a654983a2f5bf50b84014172f78286337d35c610d23be6c64bc8c873  ./api/components/Destaque.md
 3a6d7b5886724659e47b306e5f46f4fcef554284294287fc40081cf18e7a40c5  ./api/components/EpistemicLabel.md
 93ebd106f25be8a4fa590200a40f6640bb7d32b42fb20cefb0a4028cf10143da  ./api/components/Eyebrow.md
+d8854d1d1e1faa5a62c7a116fc7287a35283ba3fb36019910724e5de77908b07  ./api/components/GuiaDeLeitura.md
 f8a9532467e2ed830643e09e908a7888ef1e6a2f82f4bd65ed8455c123b5851c  ./api/components/StatusBadge.md
 f1ee1fe56a219e9ac673e775e8076b181bd149f9613d66664a67261cff1d83c7  ./api/tokens.md
 35b4c5919ba842cd86b10d2d0da3dbc7ce8f54e1b1330bc275d323f8c16529e2  ./assets/Logos/README.md
@@ -31,7 +33,7 @@ b2472e0182d4ed937a694fe059fd9b0333b2a20ee2f0c78df85a901fe375185b  ./components/G
 8a2112319f4a6601243b8142bf23c7c5871e0a1d9020bf0644c2ba65258f366f  ./components/GuiaDeLeitura/preview.html
 70b12f3b3b0810fa8bf7031146fa13e69154732a01ae720709a71b306e38c4ac  ./components/StatusBadge/README.md
 587088fe37ad48fb87f34641fe44f3485bcf1c7c0f7355e0b37e4501be6a02e6  ./components/StatusBadge/preview.html
-9937b400992830d0a58dcbadbfc7b97c1ab4ca22a8235a67349ad4c878c3654a  ./components/bundle.css
+fb026ab75cd3b0ce1bac2897960760eab695df1850c29550de4dc2f9b81c7b1d  ./components/bundle.css
 a8c4cee89c6ab916cd9f2774f89b2a6e61d12c2d90dcc9e5f335547b936e4abb  ./components/bundle.js
 e5cbd6443706de78fcc5df32149e4d9ea38747886d5e05d0239a1615396ae2d4  ./components/index.d.ts
 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85  ./components/lib/LICENSE-react.txt
