@@ -1,0 +1,13 @@
+<!-- @dsCard group="Modo operacional" height=150 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>preview</title><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="../bundle.js"></script></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="position:absolute;top:4px;right:8px;z-index:1;font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root"></div>
+<script>
+  var V = window.VIA, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"via-stage",style:{flexDirection:"column",alignItems:"flex-start",gap:"8px"}}, h(V.EpistemicLabel,{kind:"verificado"},"Gmail 19/11"), h(V.EpistemicLabel,{kind:"inferido"},"pelo histórico do repo"), h(V.EpistemicLabel,{kind:"proposto"}), h(V.EpistemicLabel,{kind:"executado"},"PR #169"), h(V.EpistemicLabel,{kind:"lacuna"},"vencimento do Perplexity")));
+</script>
+</body>
+</html>

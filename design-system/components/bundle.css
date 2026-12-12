@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;760;800&display=swap");
+
+/* Iniciativa VIA — componentes. Valores vêm de tokens.css; medidas exatas do via-hub/styles.css. */
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.68; -webkit-font-smoothing: antialiased; }
+.via-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4); }
+.via-band { background: var(--navy-950); color: var(--on-navy); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.via-band :focus-visible { outline-color: var(--teal-500); }
+.via-btn-primary:focus-visible, .via-btn-secondary:focus-visible { outline-color: var(--teal-500); } /* variantes feitas para navy: 5,1:1 */
+
+/* BrandMark — .brand / .brand-mark */
+.via-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--heading); }
+.via-brand.via-on-navy { color: var(--on-navy); }
+.via-brand-mark { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid currentColor;
+  border-radius: var(--radius-leaf-open) var(--radius-leaf-tight) var(--radius-leaf-open) var(--radius-leaf-tight); overflow: hidden; }
+.via-brand-mark::before, .via-brand-mark::after { content: ""; position: absolute; background: currentColor; opacity: 0.24; }
+.via-brand-mark::before { width: 1px; height: 150%; transform: rotate(35deg); }
+.via-brand-mark::after { width: 150%; height: 1px; transform: rotate(-20deg); }
+.via-brand-mark span { position: relative; z-index: 1; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.08em; }
+.via-brand-copy { display: flex; flex-direction: column; line-height: 1.02; }
+.via-brand-copy strong { font-size: 1rem; letter-spacing: 0.18em; }
+.via-brand-copy small { margin-top: 4px; font-size: 0.6875rem; opacity: 0.72; }
+
+/* Button — .button */
+.via-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 20px;
+  border: 1px solid transparent; border-radius: var(--radius-pill); text-decoration: none; font: inherit; font-size: 0.78125rem;
+  font-weight: 800; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease; }
+.via-btn:hover { transform: translateY(-2px); }
+.via-btn-primary { color: var(--navy-950); background: var(--on-navy); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); }
+.via-btn-primary:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24); }
+.via-btn-secondary { color: var(--on-navy); border-color: rgba(255, 255, 255, 0.36); background: rgba(255, 255, 255, 0.05); }
+.via-btn-secondary:hover { background: rgba(255, 255, 255, 0.11); }
+.via-btn-light { color: var(--on-navy); background: var(--navy-950); box-shadow: var(--shadow-button-light); }
+[data-theme="dark"] .via-btn-light { border-color: var(--line-strong); }
+
+/* Eyebrow — .eyebrow / .section-kicker */
+.via-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--navy-700); font-size: 0.6875rem; font-weight: 800;
+  letter-spacing: 0.15em; text-transform: uppercase; line-height: 1.38; }
+[data-theme="dark"] .via-eyebrow { color: var(--teal-500); }
+.via-eyebrow.via-on-navy { color: var(--ice-100); }
+.via-eyebrow-rule { width: 26px; height: 2px; background: var(--green-500); }
+
+/* StatusBadge — .status-badge */
+.via-status { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid var(--line); border-radius: var(--radius-pill);
+  color: var(--muted); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; }
+.via-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green-500); }
+.via-status.is-beta::before { background: var(--amber-500); }
+.via-status.is-reserved::before { background: var(--teal-500); }
+
+/* EpistemicLabel — acréscimo do modo operacional. Forma + palavra; a cor só reforça. */
+.via-epi { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 8px; border: 1px solid var(--line);
+  border-radius: var(--radius-leaf-tight) var(--radius-leaf-open) var(--radius-leaf-tight) var(--radius-leaf-open);
+  background: var(--paper); color: var(--ink); font-size: 0.6875rem; line-height: 1.3; }
+.via-epi-word { font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.via-epi-note { color: var(--muted); }
+.via-epi-mark { flex: none; width: 10px; height: 10px; box-sizing: border-box; }
+.via-epi.is-verificado .via-epi-mark { border-radius: 50%; background: var(--mark-verificado); }
+.via-epi.is-executado .via-epi-mark { border-radius: 1px; background: var(--mark-executado); }
+.via-epi.is-inferido .via-epi-mark { border-radius: 50%; border: 2px solid var(--mark-inferido);
+  background: linear-gradient(90deg, var(--mark-inferido) 50%, transparent 50%); }
+.via-epi.is-proposto .via-epi-mark { border-radius: 50%; border: 2px solid var(--mark-proposto); }
+.via-epi.is-lacuna { border-style: dashed; border-color: var(--mark-lacuna); }
+.via-epi.is-lacuna .via-epi-mark { border-radius: 50%; border: 2px dashed var(--mark-lacuna); }
+
+/* CostLevel — acréscimo do modo operacional (tabela "Orçar"). */
+.via-cost { display: grid; gap: 4px; min-width: 0; max-width: 280px; padding: var(--s-4); border: 1px solid var(--line);
+  border-radius: var(--radius-leaf-tight) var(--radius-lg) var(--radius-leaf-tight) var(--radius-lg); background: var(--paper); box-shadow: var(--shadow-card); }
+.via-cost-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.via-cost-num { color: var(--heading); font-size: 0.78125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.via-cost-meter { display: inline-flex; gap: 3px; }
+.via-cost-seg { width: 14px; height: 14px; border: 1px solid var(--line-strong);
+  border-radius: var(--radius-leaf-tight) 7px var(--radius-leaf-tight) 7px; background: transparent; }
+.via-cost-seg.is-on { border-color: var(--navy-700); background: var(--navy-700); }
+[data-theme="dark"] .via-cost-seg.is-on { border-color: var(--teal-500); background: var(--teal-500); }
+.via-cost-seg.is-gate.is-on { border-color: var(--gate); background: var(--gate); }
+.via-cost-what { margin: 0; color: var(--ink); font-size: 0.875rem; line-height: 1.38; }
+.via-cost-do { margin: 0; color: var(--muted); font-size: 0.78125rem; line-height: 1.55; }
+.via-cost.is-gate .via-cost-do { justify-self: start; margin-top: 4px; padding: 3px 8px; border-radius: var(--radius-leaf-tight);
+  background: var(--gate); color: var(--gate-ink); font-weight: 800; letter-spacing: 0.04em; }
+
+/* Destaque e GuiaDeLeitura — bastidores da leitura grifada (Escala Móvel de Evidência).
+   Três camadas são grifo (fundo); governança é sublinhado. A forma separa, a cor reforça. */
+.via-dest { color: inherit; padding: 0.05em 0.15em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.via-dest.is-formal { background: color-mix(in srgb, var(--amber-500) 32%, transparent); }
+.via-dest.is-clinica { background: color-mix(in srgb, var(--teal-500) 28%, transparent); }
+.via-dest.is-etica { background: color-mix(in srgb, var(--navy-700) 24%, transparent); }
+[data-theme="dark"] .via-dest.is-etica { background: color-mix(in srgb, var(--teal-500) 16%, transparent); outline: 1px solid color-mix(in srgb, var(--teal-500) 45%, transparent); }
+.via-dest.is-governanca { background: transparent; padding-inline: 0; text-decoration: underline 2px var(--green-500); text-underline-offset: 0.22em; }
+.via-dest-n { margin-left: 2px; color: var(--muted); font-size: 0.65em; font-weight: 800; letter-spacing: 0.04em; }
+.via-guia { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-3) var(--s-4); border: 1px solid var(--line);
+  border-radius: var(--radius-leaf-tight) var(--radius-leaf-open) var(--radius-leaf-tight) var(--radius-leaf-open); background: var(--paper); font-size: 0.78125rem; color: var(--ink); }
+.via-guia-titulo { flex-basis: 100%; color: var(--heading); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
+.via-guia-lista { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+.via-guia-item { display: inline-flex; align-items: baseline; gap: 6px; }
+.via-guia-n { color: var(--muted); font-size: 0.6875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .via-btn { transition: none; } .via-btn:hover { transform: none; } }
+.via-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

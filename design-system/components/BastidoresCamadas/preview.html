@@ -1,0 +1,62 @@
+<!-- @dsCard group="Bastidores" height=640 width=760 subtitle="A · Camadas que acendem (na página da Escala)" page -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Bastidores · camadas</title>
+<style>
+  .bx { max-width: 720px; margin: 16px; padding: 20px 22px; border: 1px solid var(--line); background: var(--paper);
+    border-radius: var(--radius-leaf-tight) var(--radius-lg) var(--radius-leaf-tight) var(--radius-lg); box-shadow: var(--shadow-card); }
+  .bx-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .bx-bar span { color: var(--heading); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; margin-right: 6px; }
+  .bx-t { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill); background: var(--paper); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .bx-t[aria-pressed="true"] { border-color: var(--heading); }
+  .bx-t[aria-pressed="false"] { color: var(--muted); }
+  .bx-t b { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 11px; }
+  .bx h4 { margin: 18px 0 6px; color: var(--heading); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+  .bx p { margin: 0; font-size: 15px; line-height: 1.7; }
+  .bx code { font-size: 13px; }
+  .bx-meta { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .bx-aviso { margin-top: 12px; padding: 10px 14px; border-left: 3px solid var(--line-strong); font-size: 13px; line-height: 1.6; }
+  .off-formal .via-dest.is-formal, .off-clinica .via-dest.is-clinica, .off-etica .via-dest.is-etica { background: transparent; outline: none; }
+  .off-governanca .via-dest.is-governanca { text-decoration: none; }
+</style><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="../bundle.js"></script></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="position:absolute;top:4px;right:8px;z-index:1;font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root"></div>
+<script>
+  var V = window.VIA, h = React.createElement, D = V.Destaque;
+  var CAM = [["formal","01","Fundamento formal"],["clinica","02","Intuição clínica"],["governanca","03","Base e governança"],["etica","04","Fronteira ética"]];
+  function App() {
+    var s = React.useState({ formal: true, clinica: true, governanca: true, etica: true }), on = s[0], set = s[1];
+    var cls = "bx " + CAM.filter(function (c) { return !on[c[0]]; }).map(function (c) { return "off-" + c[0]; }).join(" ");
+    return h("div", { className: cls },
+      h("div", { className: "bx-bar", role: "group", "aria-label": "Camadas da leitura" },
+        h("span", null, "Bastidores"),
+        CAM.map(function (c) {
+          return h("button", { key: c[0], type: "button", className: "bx-t", "aria-pressed": String(on[c[0]]),
+            onClick: function () { var n = Object.assign({}, on); n[c[0]] = !n[c[0]]; set(n); } },
+            h("b", null, c[1]), h("mark", { className: "via-dest is-" + c[0] }, c[2]));
+        })),
+      h("h4", null, h(D, { tipo: "governanca" }, "Shannon: informação não é utilidade")),
+      h("p", null, "A ", h(D, { tipo: "formal" }, "auto-informação ", h("code", null, "I(x) = −log₂ p(x)")),
+        " e a entropia binária descrevem surpresa e incerteza. Elas não atribuem consequências às ações. Por isso a interface mostra ",
+        h("code", null, "H₂"), " como diagnóstico descritivo, ",
+        h(D, { tipo: "formal" }, "mas usa utilidade esperada para o valor da informação"),
+        ". Sob o conjunto credal não há um único ", h("code", null, "p(x)"), ", e sim limites inferiores e superiores; a surpresa também deixa de ser pontual."),
+      h("h4", null, h(D, { tipo: "governanca" }, "Barra de evidência")),
+      h("p", null, "A ", h(D, { tipo: "formal" }, "robustez exigida"), " é função da margem entre a probabilidade e o limiar, ",
+        h(D, { tipo: "formal" }, "não da gravidade isolada"), ". ",
+        h(D, { tipo: "clinica" }, "Decisão folgada tolera evidência fraca porque nenhuma correção plausível a inverteria; decisão no fio da navalha exige evidência forte porque qualquer viés a inverte."),
+        " A irreversibilidade iatrogênica sobe a barra; a janela curta a desce."),
+      h("div", { className: "bx-meta" },
+        h(D, { tipo: "governanca" }, "Escala Móvel de Evidência · v0.3.0 · rascunho · 2026-08-25"), h("br"),
+        "Base canônica: v0.2.1 no Oráculo (Google Drive). Revisão v0.3.0: ",
+        h(D, { tipo: "formal" }, "incerteza estocástica, valor da informação e envelope credal explícitos"), "."),
+      h("div", { className: "bx-aviso" },
+        h(D, { tipo: "etica" }, "Instrumento de apoio ao raciocínio, não dispositivo médico. Não substitui juízo clínico, não gera prescrição e não foi submetido a validação prospectiva."),
+        " Os parâmetros são declarados pelo próprio usuário; a saída não é mais confiável que eles. A phronesis continua sendo sua."));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

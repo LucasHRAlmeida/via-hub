@@ -1,0 +1,57 @@
+<!-- @dsCard group="Bastidores" height=560 width=960 subtitle="B · Margem anotada (newsletter, artigo, Substack)" page -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Bastidores · margem</title>
+<style>
+  .mg { width: 928px; margin: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 0 40px; background: var(--paper); color: var(--ink); }
+  .mg-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .mg-head h3 { margin: 0; color: var(--heading); font-size: 28px; line-height: 1.14; font-weight: 760; letter-spacing: -0.03em; }
+  .mg-head small { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .mg-txt p { margin: 0 0 14px; font-family: var(--font-serif); font-size: 17px; line-height: 1.7; }
+  .mg-txt h4 { margin: 0 0 6px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+  .mg-txt code { font-family: var(--font-sans); font-size: 14px; }
+  .mg-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin: 0 2px; border-radius: 50%; background: var(--heading); color: var(--paper);
+    font: 800 10px/1 var(--font-sans); vertical-align: 2px; font-variant-numeric: tabular-nums; }
+  .mg-notas { display: grid; align-content: start; gap: 14px; border-left: 1px solid var(--line); padding-left: 24px; }
+  .mg-nota { display: grid; gap: 4px; font-size: 13px; line-height: 1.55; }
+  .mg-nota header { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--heading); }
+  .mg-sig { grid-column: 1 / -1; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; font-size: 12.5px; color: var(--muted); }
+  .mg-sig strong { color: var(--ink); }
+</style><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="../bundle.js"></script></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="position:absolute;top:4px;right:8px;z-index:1;font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root"></div>
+<script>
+  var V = window.VIA, h = React.createElement, D = V.Destaque;
+  function N(n) { return h("span", { className: "mg-n" }, h("span", { className: "via-sr" }, "nota "), n); }
+  function Nota(n, tipo, nome, txt) {
+    return h("div", { className: "mg-nota", key: n },
+      h("header", null, N(n), h("mark", { className: "via-dest is-" + tipo }, nome)), h("div", null, txt));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    h("article", { className: "mg" },
+      h("div", { className: "mg-head" },
+        h("h3", null, "Onde eu grifei a Escala Móvel de Evidência"),
+        h("small", null, "v0.3.0 · rascunho · 2026-08-25")),
+      h("div", { className: "mg-txt" },
+        h("h4", null, "Shannon: informação não é utilidade"),
+        h("p", null, "A ", h(D, { tipo: "formal" }, "auto-informação ", h("code", null, "I(x) = −log₂ p(x)")), N(1),
+          " e a entropia binária descrevem surpresa e incerteza. Elas não atribuem consequências às ações. Por isso a interface mostra ", h("code", null, "H₂"),
+          " como diagnóstico descritivo, mas usa utilidade esperada para o valor da informação."),
+        h("h4", null, "Barra de evidência"),
+        h("p", null, "A robustez exigida é função da margem entre a probabilidade e o limiar, não da gravidade isolada. ",
+          h(D, { tipo: "clinica" }, "Decisão folgada tolera evidência fraca porque nenhuma correção plausível a inverteria; decisão no fio da navalha exige evidência forte porque qualquer viés a inverte."), N(2)),
+        h("p", null, "Base canônica: ", h(D, { tipo: "governanca" }, "v0.2.1 no Oráculo (Google Drive)"), N(3),
+          ". Revisão v0.3.0: incerteza estocástica, valor da informação e envelope credal explícitos."),
+        h("p", null, h(D, { tipo: "etica" }, "Instrumento de apoio ao raciocínio, não dispositivo médico."), N(4), " A phronesis continua sendo sua.")),
+      h("aside", { className: "mg-notas", "aria-label": "Notas de margem" },
+        Nota("1", "formal", "Fundamento formal", "Surpresa e incerteza se medem; consequência não. Por isso o valor da informação sai da utilidade, não da entropia."),
+        Nota("2", "clinica", "Intuição clínica", "A pergunta à beira do leito é quanto falta para mudar de conduta, não quão grave é a doença."),
+        Nota("3", "governanca", "Base e governança", "Cada versão tem fonte canônica e data. O instrumento muda à vista, não por baixo."),
+        Nota("4", "etica", "Fronteira ética", "Apoio ao raciocínio, sem validação prospectiva. A decisão continua com quem atende.")),
+      h("div", { className: "mg-sig" },
+        h("span", null, h("strong", null, "Dr Lucas HR — Médico Generalista (FMRP-USP)"), " · CRM-SP: 226836 | CRM-MG: 109752"),
+        h("span", null, "Iniciativa VIA · iniciativa-via.com"))));
+</script>
+</body>
+</html>
