@@ -25,6 +25,7 @@
   <meta property="og:url" content="https://iniciativa-via.com/via-hub/">
   <link rel="canonical" href="https://iniciativa-via.com/via-hub/">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hub.css">
   <script defer src="app.js"></script>
   <script type="application/ld+json">
   {
@@ -226,7 +227,7 @@
   }
   </script>
 </head>
-<body>
+<body class="nh">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
   <header class="site-header" data-header>
@@ -245,305 +246,190 @@
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Navegação principal" data-nav>
-        <a href="#tese">Tese</a>
+        <a href="#destaques" data-i18n="nh.nav.frentes">Frentes</a>
+        <a href="#revista" data-i18n="nh.nav.revista">Revista</a>
+        <a href="#projetos" data-i18n="nh.nav.projetos">Projetos</a>
         <a href="#metodo">Método</a>
-        <a href="#frentes">Frentes</a>
-        <a href="#piloto">Piloto</a>
-        <a href="#portfolio">Portfólio</a>
-        <a href="#parcerias">Parcerias</a>
         <a href="sobre/">Sobre o fundador</a>
-        <a href="faq/">FAQ</a>
       </nav>
-
-      <a class="header-cta" href="https://github.com/LucasHRAlmeida/via-hub/issues/new?template=parceria.yml" target="_blank" rel="noopener noreferrer">
-        Propor parceria
-        <span aria-hidden="true">↗</span>
-      </a>
     </div>
   </header>
 
   <main id="conteudo">
-    <section class="hero" id="inicio">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="shell hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Iniciativa médico-científica independente</p>
-          <h1>Da evidência à interface.<br><em>Do problema real à ferramenta.</em></h1>
-          <p class="hero-lede">A Iniciativa VIA conecta medicina, pesquisa e tecnologia para transformar conhecimento validado em educação, apoio à decisão e soluções de saúde pública — com escopo explícito, rastreabilidade e supervisão humana.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#piloto">Abrir o piloto <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="#metodo">Conhecer o método</a>
-          </div>
-          <dl class="hero-facts">
-            <div><dt>2</dt><dd>séries-piloto</dd></div>
-            <div><dt>5</dt><dd>frentes conectadas</dd></div>
-            <div><dt>1</dt><dd>critério: utilidade verificável</dd></div>
-          </dl>
-        </div>
-
-        <aside class="hero-system" aria-labelledby="system-title">
-          <h2 class="sr-only" id="system-title">Arquitetura conceitual da Iniciativa VIA</h2>
-          <div class="system-head">
-            <span>VIA / sistema de trabalho</span>
-            <span class="system-live"><i></i> em construção</span>
-          </div>
-          <div class="system-core">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="core-mark"><span>VIA</span><small>cuidado</small></div>
-            <span class="node node-a">Evidência</span>
-            <span class="node node-b">Clínica</span>
-            <span class="node node-c">Dados</span>
-            <span class="node node-d">Interface</span>
-          </div>
-          <div class="system-foot">
-            <span>Conhecimento</span><b>→</b><span>Estrutura</span><b>→</b><span>Decisão</span>
-          </div>
-        </aside>
+    <section class="nh-hero" id="inicio">
+      <div class="nh-wall" aria-hidden="true">
+        <span class="nh-stone"></span><span class="nh-stone n"></span><span class="nh-stone"></span><span class="nh-stone"></span><span class="nh-stone n"></span><span class="nh-stone"></span>
+        <span class="nh-stone"></span><span class="nh-stone"></span><span class="nh-stone n"></span><span class="nh-stone"></span><span class="nh-stone"></span><span class="nh-stone n"></span>
+        <span class="nh-stone n"></span><span class="nh-stone"></span><span class="nh-stone"></span><span class="nh-stone n"></span><span class="nh-stone"></span><span class="nh-stone"></span>
       </div>
-    </section>
-
-    <section class="thesis section" id="tese">
-      <div class="shell thesis-layout">
-        <div>
-          <p class="section-kicker">01 · A tese</p>
-          <h2>O gargalo raramente é apenas falta de informação.</h2>
+      <div class="shell nh-hero-layout">
+        <div class="nh-hero-copy">
+          <p class="nh-eyebrow" data-i18n="eyebrow">Iniciativa médico-científica independente</p>
+          <h1 data-i18n="nh.hero.h1">Da evidência à interface. <em>Do problema real à ferramenta.</em></h1>
         </div>
-        <div class="thesis-copy">
-          <p class="lead">É a distância entre a informação e a decisão: conteúdo sem estrutura, sistemas que não conversam e interfaces que escondem seus próprios limites.</p>
-          <p>A VIA nasce para trabalhar nessa distância. O ponto de partida não é “usar IA”, mas definir com precisão o problema clínico, educacional ou sistêmico; só então escolher a tecnologia compatível com o risco e com o contexto de uso.</p>
-          <div class="principle-callout">
-            <span>Princípio operacional</span>
-            <strong>Autonomia com responsabilidade: tecnologia a serviço do cuidado, com validação, transparência e supervisão humana.</strong>
+        <div class="nh-hero-side">
+          <p class="nh-lede" data-i18n="nh.hero.lede">A VIA liga medicina, pesquisa e tecnologia para transformar conhecimento validado em educação, apoio à decisão e saúde pública, com escopo explícito e supervisão humana.</p>
+          <span class="nh-rule" aria-hidden="true"></span>
+          <div class="nh-actions">
+            <a class="nh-btn nh-btn-primary" href="#destaques" data-i18n="nh.hero.b1">Ver as frentes</a>
+            <a class="nh-btn nh-btn-ghost" href="#metodo" data-i18n="btn.metodo">Conhecer o método</a>
           </div>
+          <a class="nh-consult-link" href="#consultas" data-i18n="nh.hero.consult">Consultas e consultoria em saúde →</a>
         </div>
       </div>
     </section>
 
-<section class="method section" id="metodo">
+    <section class="nh-plate-wrap" id="metodo">
+      <div class="nh-plate">
+        <div class="nh-plate-head">
+          <p class="nh-kicker" data-i18n="nh.metodo.k">Tese e método</p>
+          <h2 data-i18n="nh.metodo.h2">A fonte não é a ferramenta.</h2>
+          <p class="nh-plate-lead" data-i18n="nh.metodo.lead">O gargalo raramente é falta de informação. É a distância entre a informação e a decisão, e a VIA trabalha nessa distância.</p>
+        </div>
+        <div class="nh-principles">
+          <div><h3 data-i18n="nh.p1.h">Erro útil é erro rastreável.</h3><p data-i18n="nh.p1.p">Cada afirmação aponta a fonte; cada correção fica à vista.</p></div>
+          <div><h3 data-i18n="nh.p2.h">Complexidade paga aluguel.</h3><p data-i18n="nh.p2.p">Só entra o que melhora uma decisão real.</p></div>
+          <div><h3 data-i18n="nh.p3.h">Humano no portão.</h3><p data-i18n="nh.p3.p">Nada é publicado ou decidido sem responsável identificado.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nh-sheet-wrap" id="destaques">
+      <div class="nh-sheet">
+        <p class="nh-kicker" data-i18n="nh.dest.k">Em destaque</p>
+        <h2 data-i18n="nh.dest.h2">O que a VIA tem de mais importante agora</h2>
+
+        <div class="nh-cards">
+          <article class="nh-card nh-card-revista" id="revista">
+            <span class="nh-arr" aria-hidden="true">↗</span>
+            <div class="nh-rev-main">
+              <small class="nh-idx" data-i18n="nh.rev.idx">01 · Revista</small>
+              <div class="nh-pills">
+                <span class="nh-pill nh-pill-rev" data-i18n="nh.rev.pill">Revista Eletrônica VIA</span>
+                <span class="nh-pill nh-pill-pause" data-i18n="nh.rev.status">Publicação em pausa</span>
+              </div>
+              <h3 data-i18n="nh.rev.h3">Uma edição renovada, em texto e áudio</h3>
+              <p data-i18n="nh.rev.p">A Revista saiu do ar para voltar num formato que se possa ler ou escutar sem perder o caminho de volta às fontes.</p>
+              <p class="nh-small" data-i18n="nh.rev.small">Fontes declaradas, correções à vista, revisão independente antes de publicar.</p>
+              <div class="nh-actions">
+                <a class="nh-btn nh-btn-primary" href="revista/bastidores.html" data-i18n="nh.rev.b1">O que estamos preparando</a>
+                <a class="nh-btn nh-btn-ghost" href="revista/" data-i18n="nh.rev.b2">Ver o aviso de pausa</a>
+              </div>
+            </div>
+            <div class="nh-wall-mini" aria-hidden="true">
+              <span class="n"></span><span class="n"></span><span></span><span class="n"></span>
+              <span></span><span class="n"></span><span></span><span></span>
+              <span></span><span class="arch"></span><span></span>
+              <span></span><span></span>
+            </div>
+          </article>
+
+          <article class="nh-card">
+            <span class="nh-arr" aria-hidden="true">↗</span>
+            <small class="nh-idx" data-i18n="nh.c2.idx">02 · Governança</small>
+            <span class="nh-pill nh-pill-teal" data-i18n="nh.c2.pill">Proposta conceitual</span>
+            <p class="nh-meta" data-i18n="nh.c2.meta">Governança sistêmica · SUS</p>
+            <h3 data-i18n="nh.c2.h3">Regulação Federal IA</h3>
+            <p data-i18n="nh.c2.p">Arquitetura de inteligência federativa para orquestrar transferências críticas entre estados do SUS, com lições da segurança aérea e supervisão humana.</p>
+            <a class="nh-go" href="regulacao-federal-ia/" data-i18n="nh.c2.go">Abrir a proposta →</a>
+          </article>
+
+          <article class="nh-card">
+            <span class="nh-arr" aria-hidden="true">↗</span>
+            <small class="nh-idx" data-i18n="nh.c3.idx">03 · Direitos digitais</small>
+            <span class="nh-pill nh-pill-teal" data-i18n="nh.c3.pill">Em estruturação</span>
+            <p class="nh-meta" data-i18n="nh.c3.meta">Direitos digitais · proteção de dados</p>
+            <h3 data-i18n="nh.c3.h3">Soberania Informacional</h3>
+            <p data-i18n="nh.c3.p">Literacia, documentação e defesa da autonomia diante de coleta opaca de dados, perfilamento e uso que incida sobre vulnerabilidades.</p>
+            <a class="nh-go" href="soberania-informacional/" data-i18n="nh.c3.go">Conhecer a frente →</a>
+          </article>
+
+          <article class="nh-card">
+            <span class="nh-arr" aria-hidden="true">↗</span>
+            <small class="nh-idx" data-i18n="nh.c4.idx">04 · Juízo clínico</small>
+            <span class="nh-pill nh-pill-amber" data-i18n="nh.c4.pill">Rascunho público</span>
+            <p class="nh-meta" data-i18n="nh.c4.meta">Instrumento 01 · juízo clínico</p>
+            <h3 data-i18n="nh.c4.h3">Escala Móvel de Evidência</h3>
+            <p data-i18n="nh.c4.p">Calcula o limiar de ação, audita o julgamento e propaga a incerteza por valor da informação.</p>
+            <a class="nh-go" href="escala-movel-evidencia/" data-i18n="nh.c4.go">Usar o instrumento →</a>
+          </article>
+
+          <article class="nh-card nh-card-tint">
+            <span class="nh-arr" aria-hidden="true">↗</span>
+            <small class="nh-idx" data-i18n="nh.c5.idx">05 · Saúde mental</small>
+            <span class="nh-pill nh-pill-teal" data-i18n="nh.c5.pill">Piloto de distribuição</span>
+            <p class="nh-meta" data-i18n="nh.c5.meta">Saúde mental · prevenção de recaída</p>
+            <h3>VIA MENTE — MBRP-8</h3>
+            <p data-i18n="nh.c5.p">Roteiro psicoeducacional de 8 semanas com práticas diárias e registro local de progresso.</p>
+            <a class="nh-go" href="via-mente-mbrp/" data-i18n="nh.c5.go">Abrir o piloto →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="nh-projects" id="projetos">
       <div class="shell">
-        <div class="section-heading method-heading">
+        <h2 data-i18n="nh.proj.h2">Outros projetos</h2>
+        <ul class="nh-list">
+          <li><a href="https://lucashralmeida.github.io/ensino-gamificado/" data-i18n="nh.pr1.a">Vias de Sinalização Oncológica</a><small data-i18n="nh.pr1.s">Oncologia molecular · ensino</small></li>
+          <li><a href="via-economia-saude/" data-i18n="nh.pr2.a">VIA Economia &amp; Saúde</a><small data-i18n="nh.pr2.s">Educação financeira · prática médica</small></li>
+          <li><a href="via-literacia-programacao-github/" data-i18n="nh.pr3.a">VIA Literacia — Programação, Git e GitHub</a><small data-i18n="nh.pr3.s">Literacia digital · aprendizagem prática</small></li>
+          <li><a href="https://lucashralmeida.github.io/mentoria-ia-osce-fmrp/" data-i18n="nh.pr4.a">Mentoria IA Literacy — OSCE</a><small data-i18n="nh.pr4.s">Educação médica · simulação</small></li>
+          <li><a href="ponte/" data-i18n="nh.pr5.a">Ponte YouTube ↔ módulos</a><small data-i18n="nh.pr5.s">Séries do MBRP-8 e de Economia &amp; Saúde</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="nh-consult" id="consultas">
+      <div class="shell nh-consult-layout">
+        <div class="nh-card nh-author">
+          <img src="assets/dr-lucas-hr.jpg" alt="Retrato de Dr Lucas HR Almeida" width="132" height="176" loading="lazy" decoding="async">
           <div>
-            <p class="section-kicker">02 · Método VIA</p>
-            <h2>A tecnologia entra depois da pergunta certa.</h2>
+            <p class="nh-kicker" data-i18n="nh.aut.k">Autoria e responsabilidade</p>
+            <h2>Dr Lucas HR Almeida</h2>
+            <p class="nh-role" data-i18n="nh.aut.role">Médico Generalista (FMRP-USP)</p>
+            <p class="nh-crm">CRM-SP 226836 · CRM-MG 109752</p>
+            <p data-i18n="nh.aut.p">Fundador e responsável editorial da Iniciativa VIA. Cada frente, ensaio e instrumento publicado aqui passa pela decisão dele.</p>
+            <a class="nh-go" href="sobre/" data-i18n="nh.aut.go">Sobre o fundador →</a>
           </div>
-          <p>O processo separa fonte, modelo, interface e validação. Misturá-los produz demos vistosas e sistemas frágeis.</p>
         </div>
-
-        <ol class="method-flow">
-          <li>
-            <span>01</span>
-            <div><strong>Problema e contexto</strong><p>Quem decide, sob qual pressão e com qual consequência?</p></div>
-          </li>
-          <li>
-            <span>02</span>
-            <div><strong>Conhecimento versionado</strong><p>Fontes, regras, incertezas e limites de validade.</p></div>
-          </li>
-          <li>
-            <span>03</span>
-            <div><strong>Representação estruturada</strong><p>Dados e critérios transformados em componentes auditáveis.</p></div>
-          </li>
-          <li>
-            <span>04</span>
-            <div><strong>Interface ou modelo</strong><p>A tecnologia mínima suficiente para o trabalho real.</p></div>
-          </li>
-          <li>
-            <span>05</span>
-            <div><strong>Validação e implantação</strong><p>Teste, registro de erro, governança e escala proporcional ao risco.</p></div>
-          </li>
-        </ol>
-
-        <div class="method-notes">
-          <article>
-            <span>Separação crítica</span>
-            <h3>A fonte não é a ferramenta.</h3>
-            <p>O conhecimento permanece reaproveitável e atualizável; cada interface declara qual versão utiliza.</p>
-          </article>
-          <article>
-            <span>Critério clínico</span>
-            <h3>Erro útil é erro rastreável.</h3>
-            <p>O objetivo não é esconder falhas, mas torná-las legíveis o bastante para orientar calibração e governança.</p>
-          </article>
-          <article>
-            <span>Critério técnico</span>
-            <h3>Complexidade precisa pagar aluguel.</h3>
-            <p>Uma camada nova só entra quando reduz risco, trabalho ou ambiguidade de forma demonstrável.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="fronts section" id="frentes">
-      <div class="shell">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">03 · Frentes de atuação</p>
-            <h2>Uma estrutura única. Cinco portas de entrada.</h2>
+        <div class="nh-card nh-booking">
+          <p class="nh-kicker" data-i18n="nh.cons.k">Consultas e consultoria em saúde</p>
+          <h2 data-i18n="nh.cons.h2">Atendimento médico e consultoria para instituições</h2>
+          <div class="nh-booking-row">
+            <img src="assets/qr-whatsapp-35.svg" alt="QR Code do WhatsApp Business da VIA, +55 35 98441-0983" width="112" height="112" loading="lazy" decoding="async">
+            <div class="nh-booking-links">
+              <a class="nh-btn nh-btn-primary" href="https://wa.me/5535984410983" target="_blank" rel="noopener noreferrer" data-i18n="nh.cons.wa">Agendar pelo WhatsApp</a>
+              <a class="nh-link-ice" href="https://www.doctoralia.com.br/lucas-h-r-almeida/generalista/lavras" target="_blank" rel="noopener noreferrer" data-i18n="nh.cons.doc">Agendar pela Doctoralia ↗</a>
+            </div>
           </div>
-          <p>A taxonomia preserva as diferenças entre cuidado, ciência e engenharia sem romper as conexões entre elas.</p>
-        </div>
-
-        <div class="front-grid">
-          <article class="front-card front-primary">
-            <span class="front-index">01</span>
-            <p class="front-label">Atuação-fim</p>
-            <h3>Medicina e educação clínica</h3>
-            <p>Casos, simulações, raciocínio clínico e ferramentas que traduzem conteúdo denso em aprendizagem e decisão.</p>
-            <ul>
-              <li>Educação médica</li>
-              <li>Oncologia molecular</li>
-              <li>Raciocínio clínico e OSCE</li>
-            </ul>
-          </article>
-
-          <article class="front-card">
-            <span class="front-index">02</span>
-            <p class="front-label">Escala populacional</p>
-            <h3>Saúde pública</h3>
-            <p>Vigilância, prevenção e comunicação de risco voltadas a comunidades e sistemas de saúde.</p>
-          </article>
-
-          <article class="front-card">
-            <span class="front-index">03</span>
-            <p class="front-label">Habilidade transversal</p>
-            <h3>Tecnologia, dados e direitos</h3>
-            <p>Aplicativos web, IA aplicada e governança que tornam o conhecimento operacional sem desproteger a autonomia do usuário.</p>
-          </article>
-
-          <article class="front-card">
-            <span class="front-index">04</span>
-            <p class="front-label">Fonte</p>
-            <h3>Produção de conhecimento</h3>
-            <p>Referências, sínteses e materiais didáticos versionados antes de abastecer qualquer ferramenta.</p>
-          </article>
-
-          <article class="front-card front-lab">
-            <span class="front-index">05</span>
-            <p class="front-label">Passagem, não morada</p>
-            <h3>Laboratório</h3>
-            <p>Provas de conceito com regra de saída: amadurecer, migrar para a frente correta ou ser descartadas.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="piloto" style="background:#0c3e67;color:#fffcf7">
-      <div class="shell">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker" style="color:#dff5fa">04 · Piloto de distribuição</p>
-            <h2 style="color:#fffcf7">Dois módulos maduros viram série.</h2>
-          </div>
-          <p style="color:rgba(255,252,247,.72)">MBRP-8 e Economia & Saúde já têm fonte, interface e limite. O que faltava era a voz com packaging consistente e o link de volta.</p>
-        </div>
-        <div class="front-grid">
-          <article class="front-card front-primary">
-            <p class="front-label">VIA MENTE</p>
-            <h3>MBRP-8</h3>
-            <p>Oito semanas. O vídeo traduz a semana; o módulo opera a prática.</p>
-            <p><a href="https://iniciativa-via.com/via-hub/ponte/mbrp-8/" style="color:#dff5fa;font-weight:700">Série e roteiros →</a></p>
-          </article>
-          <article class="front-card" style="background:#062a47;color:#fffcf7;border-color:#062a47">
-            <p class="front-label">VIA ECONOMIA</p>
-            <h3>Economia & Saúde</h3>
-            <p>Caixa, equilíbrio, reserva. O número serve à decisão; não mercantiliza o cuidado.</p>
-            <p><a href="https://iniciativa-via.com/via-hub/ponte/economia-saude/" style="color:#dff5fa;font-weight:700">Série e roteiros →</a></p>
-          </article>
-          <article class="front-card">
-            <p class="front-label">Contrato</p>
-            <h3>via-bridge.json</h3>
-            <p>IDs de YouTube são campo. O atalho /v/slug/ep não quebra.</p>
-            <p><a href="https://iniciativa-via.com/via-hub/ponte/" style="color:#0c3e67;font-weight:700">Abrir a ponte →</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-
-    <section class="portfolio section" id="portfolio">
-      <div class="shell">
-        <div class="section-heading portfolio-heading">
-          <div>
-            <p class="section-kicker">05 · Portfólio</p>
-            <h2>O restante, agrupado — não por recência.</h2>
-          </div>
-          <p>Projetos pequenos por desenho, públicos quando maduros e claros quanto ao que fazem — e ao que ainda não fazem.</p>
-        </div>
-
-        <div class="filter-bar" role="group" aria-label="Filtrar demonstrações" data-filters>
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
-          <button class="filter" type="button" data-filter="medicina" aria-pressed="false">Medicina</button>
-          <button class="filter" type="button" data-filter="educacao" aria-pressed="false">Educação</button>
-          <button class="filter" type="button" data-filter="saude-publica" aria-pressed="false">Saúde pública</button>
-          <button class="filter" type="button" data-filter="sistemas" aria-pressed="false">Sistemas</button>
-          <button class="filter" type="button" data-filter="direitos-digitais" aria-pressed="false">Direitos digitais</button>
-        </div>
-
-        <div class="project-grid" data-project-grid aria-live="polite">
-          <p class="loading-state">Carregando portfólio…</p>
-          <noscript>
-            <p>Lista completa do portfólio, sem JavaScript:</p>
-            <ul class="portfolio-fallback">
-              <li><a href="https://lucashralmeida.github.io/ensino-gamificado/">Vias de Sinalização Oncológica</a> — Oncologia molecular · ensino</li>
-              <li><a href="escala-movel-evidencia/">Escala Móvel de Evidência</a> — Instrumento 01 · calibração de juízo clínico</li>
-              <li><a href="mentoria-sincronismo-hibrido/">Mentoria Sincronismo Híbrido</a> — Educação médica · calibração de juízo</li>
-              <li><a href="https://lucashralmeida.github.io/mentoria-ia-osce-fmrp/">Mentoria IA Literacy — OSCE</a> — Educação médica · simulação</li>
-              <li><a href="revista/">Saúde na Última Semana — Revista Eletrônica VIA</a> — Saúde pública · comunicação</li>
-              <li><a href="via-mente-mbrp/">VIA MENTE — MBRP-8</a> — Saúde mental · prevenção de recaída</li>
-              <li><a href="via-literacia-programacao-github/">VIA Literacia — Programação, Git e GitHub</a> — Literacia digital · aprendizagem prática</li>
-              <li><a href="via-economia-saude/">VIA Economia &amp; Saúde</a> — Educação financeira · prática médica</li>
-              <li><a href="soberania-informacional/">VIA Soberania Informacional</a> — Direitos digitais · proteção de dados</li>
-              <li><a href="regulacao-federal-ia/">Regulação Federal IA</a> — Governança sistêmica · transferências interestaduais</li>
-            </ul>
-          </noscript>
-        </div>
-      </div>
-    </section>
-
-    
-
-    <section class="partnerships section" id="parcerias">
-      <div class="shell partnership-layout">
-        <div class="partnership-copy">
-          <p class="section-kicker">06 · Parcerias</p>
-          <h2>Problemas difíceis pedem alianças específicas.</h2>
-          <p>A VIA busca instituições de saúde, grupos de pesquisa, universidades, gestores e equipes técnicas com um problema real, acesso legítimo ao contexto e disposição para validar — não apenas para “colocar IA” em uma apresentação.</p>
-          <a class="button button-light" href="https://github.com/LucasHRAlmeida/via-hub/issues/new?template=parceria.yml" target="_blank" rel="noopener noreferrer">Estruturar uma proposta <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="partner-panel">
-          <p class="panel-title">O que uma boa conversa inicial traz</p>
-          <ul>
-            <li><span>01</span><div><strong>Um gargalo observável</strong><small>processo, público, frequência e impacto</small></div></li>
-            <li><span>02</span><div><strong>Uma hipótese de valor</strong><small>o que deveria melhorar e como medir</small></div></li>
-            <li><span>03</span><div><strong>Um campo de validação</strong><small>quem testa, supervisiona e pode interromper</small></div></li>
-            <li><span>04</span><div><strong>Fronteiras honestas</strong><small>dados disponíveis, riscos e restrições reais</small></div></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="founder section" id="fundador">
-      <div class="shell founder-layout">
-        <figure class="founder-mark">
-          <img src="assets/brand/selo-la31.svg" width="289" height="123" alt="Selo pessoal LA 31 de Dr Lucas HR Almeida" loading="lazy" decoding="async">
-        </figure>
-        <div>
-          <p class="section-kicker">Fundador e direção clínica</p>
-          <h2>Dr Lucas HR Almeida</h2>
-          <p class="founder-role">Médico Generalista · FMRP-USP</p>
-          <p>A VIA parte de uma posição deliberadamente híbrida: o problema é lido por dentro da medicina e traduzido até uma forma que pesquisadores, engenheiros, gestores e usuários possam interrogar em conjunto.</p>
-          <div class="founder-links">
-            <a href="sobre/">Sobre o fundador <span aria-hidden="true">→</span></a>
-            <a href="https://github.com/LucasHRAlmeida" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="#portfolio">Portfólio público <span aria-hidden="true">→</span></a>
-          </div>
+          <p>WhatsApp Business: +55 35 98441-0983</p>
+          <a class="nh-link-amber" href="https://whatsapp.com/channel/0029Vb4Ped05q08h0Uc7PY3v" target="_blank" rel="noopener noreferrer" data-i18n="nh.cons.canal">Acompanhar o Canal VIA no WhatsApp →</a>
         </div>
       </div>
     </section>
   </main>
+
+  <section class="nh-prefooter" id="sobre" aria-label="Parcerias, fundador e perguntas">
+    <div class="shell nh-prefooter-layout">
+      <div>
+        <h2 data-i18n="nh.pf.parc.h">Parcerias</h2>
+        <p data-i18n="nh.pf.parc.p">Instituições com um problema real, acesso legítimo ao contexto e disposição para validar.</p>
+        <a href="parcerias/" data-i18n="nh.pf.parc.a">Estruturar uma proposta →</a>
+      </div>
+      <div>
+        <h2 data-i18n="nh.pf.fund.h">Fundador</h2>
+        <p data-i18n="nh.pf.fund.p">Trajetória, formação e princípios.</p>
+        <a href="sobre/" data-i18n="nh.pf.fund.a">Sobre o fundador →</a>
+      </div>
+      <div>
+        <h2 data-i18n="nh.pf.faq.h">Perguntas</h2>
+        <p data-i18n="nh.pf.faq.p">Respostas sobre a VIA, os módulos e os limites de cada um.</p>
+        <a href="faq/">FAQ →</a>
+      </div>
+    </div>
+  </section>
+
 
   <footer class="site-footer">
     <div class="shell footer-layout">

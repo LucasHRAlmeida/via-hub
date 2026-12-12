@@ -700,7 +700,103 @@ function applyLang(lang) {
     btn.classList.toggle("is-active", on);
   });
 
+  applyAttrLang(state.lang);
   if (state.projects.length) renderProjects(state.projects);
+}
+
+
+/* ------------------------------------------------------------------
+   i18n por atributo — nova hierarquia (12/12/2026). [data-i18n] troca o
+   conteúdo; o PT original fica guardado no próprio elemento. Chave ausente
+   em I18N_ATTR cai no dicionário I18N antigo; ausente nos dois, fica o PT.
+   ------------------------------------------------------------------ */
+const I18N_ATTR = { en: {
+  "nh.nav.frentes": "Fronts",
+  "nh.nav.revista": "Magazine",
+  "nh.nav.projetos": "Projects",
+  "nh.hero.h1": "From evidence to interface. <em>From the real problem to the tool.</em>",
+  "nh.hero.lede": "VIA connects medicine, research and technology to turn validated knowledge into education, decision support and public health, with explicit scope and human oversight.",
+  "nh.hero.b1": "See the fronts",
+  "nh.hero.consult": "Medical consultations and health advisory →",
+  "nh.metodo.k": "Thesis and method",
+  "nh.metodo.h2": "The source is not the tool.",
+  "nh.metodo.lead": "The bottleneck is rarely a lack of information. It is the distance between information and decision, and VIA works in that distance.",
+  "nh.p1.h": "Useful error is traceable error.",
+  "nh.p1.p": "Every claim points to its source; every correction stays visible.",
+  "nh.p2.h": "Complexity has to pay rent.",
+  "nh.p2.p": "Only what improves a real decision gets in.",
+  "nh.p3.h": "A human at the gate.",
+  "nh.p3.p": "Nothing is published or decided without an identified person responsible.",
+  "nh.dest.k": "Featured",
+  "nh.dest.h2": "What matters most at VIA right now",
+  "nh.rev.idx": "01 · Magazine",
+  "nh.rev.pill": "VIA Electronic Magazine",
+  "nh.rev.status": "Publication paused",
+  "nh.rev.h3": "A renewed edition, in text and audio",
+  "nh.rev.p": "The Magazine went offline to return in a format that can be read or listened to without losing the way back to the sources.",
+  "nh.rev.small": "Declared sources, visible corrections, independent review before publishing.",
+  "nh.rev.b1": "What we are preparing",
+  "nh.rev.b2": "See the pause notice",
+  "nh.c2.idx": "02 · Governance",
+  "nh.c2.pill": "Conceptual proposal",
+  "nh.c2.meta": "Systemic governance · SUS",
+  "nh.c2.h3": "Federal AI Regulation",
+  "nh.c2.p": "Federative intelligence architecture to orchestrate critical transfers across SUS states, with lessons from aviation safety and human oversight.",
+  "nh.c2.go": "Open the proposal →",
+  "nh.c3.idx": "03 · Digital rights",
+  "nh.c3.pill": "Being structured",
+  "nh.c3.meta": "Digital rights · data protection",
+  "nh.c3.h3": "Informational Sovereignty",
+  "nh.c3.p": "Literacy, documentation and defense of autonomy against opaque data collection, profiling and uses that exploit vulnerabilities.",
+  "nh.c3.go": "Explore the front →",
+  "nh.c4.idx": "04 · Clinical judgment",
+  "nh.c4.pill": "Public draft",
+  "nh.c4.meta": "Instrument 01 · clinical judgment",
+  "nh.c4.h3": "Mobile Evidence Scale",
+  "nh.c4.p": "Computes the action threshold, audits judgment and propagates uncertainty through value of information.",
+  "nh.c4.go": "Use the instrument →",
+  "nh.c5.idx": "05 · Mental health",
+  "nh.c5.pill": "Distribution pilot",
+  "nh.c5.meta": "Mental health · relapse prevention",
+  "nh.c5.p": "8-week psychoeducational pathway with daily practices and local progress tracking.",
+  "nh.c5.go": "Open the pilot →",
+  "nh.proj.h2": "Other projects",
+  "nh.pr1.a": "Oncology Signaling Pathways",
+  "nh.pr1.s": "Molecular oncology · teaching",
+  "nh.pr2.a": "VIA Economy &amp; Health",
+  "nh.pr2.s": "Financial education · medical practice",
+  "nh.pr3.a": "VIA Literacy — Programming, Git and GitHub",
+  "nh.pr3.s": "Digital literacy · hands-on learning",
+  "nh.pr4.a": "AI Literacy Mentorship — OSCE",
+  "nh.pr4.s": "Medical education · simulation",
+  "nh.pr5.a": "YouTube ↔ modules bridge",
+  "nh.pr5.s": "MBRP-8 and Economy &amp; Health series",
+  "nh.aut.k": "Authorship and responsibility",
+  "nh.aut.role": "General Practitioner (FMRP-USP)",
+  "nh.aut.p": "Founder and editor-in-charge of the VIA Initiative. Every front, essay and instrument published here goes through his decision.",
+  "nh.aut.go": "About the founder →",
+  "nh.cons.k": "Consultations and health advisory",
+  "nh.cons.h2": "Medical care and advisory for institutions",
+  "nh.cons.wa": "Book via WhatsApp",
+  "nh.cons.doc": "Book via Doctoralia ↗",
+  "nh.cons.canal": "Follow the VIA Channel on WhatsApp →",
+  "nh.pf.parc.h": "Partnerships",
+  "nh.pf.parc.p": "Institutions with a real problem, legitimate access to context and willingness to validate.",
+  "nh.pf.parc.a": "Structure a proposal →",
+  "nh.pf.fund.h": "Founder",
+  "nh.pf.fund.p": "Background, training and principles.",
+  "nh.pf.fund.a": "About the founder →",
+  "nh.pf.faq.h": "Questions",
+  "nh.pf.faq.p": "Answers about VIA, its modules and the limits of each."
+} };
+
+function applyAttrLang(lang) {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    if (el.dataset.i18nPt === undefined) el.dataset.i18nPt = el.innerHTML;
+    const key = el.dataset.i18n;
+    const value = lang === "en" ? (I18N_ATTR.en[key] ?? (I18N.en || {})[key]) : null;
+    el.innerHTML = value ?? el.dataset.i18nPt;
+  });
 }
 
 function injectLangToggle() {
