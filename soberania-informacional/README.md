@@ -37,7 +37,9 @@ O alicerce é uma proposta versionada. Nenhum vendor foi acionado ou recebeu fun
 - O tratamento de dados pessoais sensíveis exige enquadramento em uma das hipóteses legais do art. 11; consentimento não é a única hipótese possível. A avaliação concreta exige identificar o dado, o controlador, a finalidade, a base legal e o fluxo de compartilhamento.
 - Os direitos do titular estão disciplinados, entre outros pontos, no art. 18 da LGPD.
 - Transferências internacionais de dados devem observar as condições do art. 33 da LGPD e a regulamentação aplicável da ANPD.
-- O direito de petição aos Poderes Públicos para defesa de direitos ou contra ilegalidade/abuso decorre do art. 5º, XXXIV, “a”, da Constituição. O art. 22 da LGPD trata da defesa judicial, individual ou coletiva, dos interesses e direitos dos titulares.
+- O direito de petição aos Poderes Públicos em defesa de direitos ou contra ilegalidade ou abuso de poder, independentemente do pagamento de taxas, decorre do art. 5º, XXXIV, “a”, da Constituição. O art. 22 da LGPD trata da defesa judicial, individual ou coletiva, dos interesses e direitos dos titulares.
+
+Texto conferido em 12/12/2026 nos compilados oficiais do Planalto: [LGPD, Lei nº 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) e [Constituição Federal](https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm). A Lei nº 15.352/2026 alterou o art. 5º da LGPD apenas nos incisos VIII e XIX, sem tocar os dispositivos citados acima.
 
 ## Organização
 
