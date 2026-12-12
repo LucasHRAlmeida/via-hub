@@ -1,15 +1,15 @@
 {
   "projeto": "Experimento X — nova revista/aula",
-  "atualizado_em": "2026-12-02",
+  "atualizado_em": "2026-12-12",
   "regra": "Registrar somente estado evidenciado: data, arquivo/comando, pendência, próximo passo. Cada execução acrescenta uma entrada em historico e atualiza a frente afetada.",
   "frentes": [
     {
       "id": "monolito-conceitual",
       "nome": "Monolito conceitual — Deus sive natura",
-      "estado": "nao-iniciada",
-      "evidencia": "Conceito Deus sive natura fornecido pelo mantenedor e aula autorizada (conversa de 2026-12-02). Corpus-base ainda não localizado: nenhum arquivo sobre o tema em revista/ (ls revista/).",
-      "pendencia": "Localizar o corpus-base (repositório, ~/via, VM). Não exige nova autorização.",
-      "proximo_passo": "Executor localizar o corpus (grep em ~/via e neste repositório) e esboçar a estrutura do monolito a partir dele."
+      "estado": "parcial",
+      "evidencia": "Rascunho editorial v0.1 fornecido pelo mantenedor (2026-12-12) e versionado em revista/deus-sive-natura.html, ligado a partir de revista/bastidores.html. Corpus declarado na página: mensagens P249 e P252 do dossiê @lucashrall (23/10/2026, pp. 92–94).",
+      "pendencia": "Revisão humana do texto e das citações da Ética; complemento editorial da matéria (alcance, outras leituras, ganchos para as frentes da VIA) aguarda aprovação do mantenedor.",
+      "proximo_passo": "Mantenedor aprovar ou ajustar a proposta de complemento; executor aplicar só o que for aprovado, sem reescrever o texto filosófico."
     },
     {
       "id": "pesquisa-fontes",
@@ -22,26 +22,26 @@
     {
       "id": "producao-editorial",
       "nome": "Produção editorial",
-      "estado": "nao-iniciada",
-      "evidencia": "Fluxo reutilizável existente: scripts/revista/render_pdf.py e scripts/revista/promote.mjs; modelo em revista/edicao-AAAA-MM-DD.md (revista/README.md).",
-      "pendencia": "Produção da aula autorizada pelo mantenedor (ordem na conversa de 2026-12-02); formato e ordem de pesquisa são decisão do executor. Não iniciada: depende da pesquisa/fontes.",
-      "proximo_passo": "Executor adotar o modelo de especial HTML (revista/especial-2026-10-04.html) e produzir a aula após consolidar fontes."
+      "estado": "parcial",
+      "evidencia": "Página HTML estática revista/deus-sive-natura.html (rascunho v0.1, noindex), no formato de especial HTML.",
+      "pendencia": "Complemento editorial e eventual PDF A4 (scripts/revista/render_pdf.py) após revisão.",
+      "proximo_passo": "Aplicar o complemento aprovado; gerar PDF quando o texto for fechado."
     },
     {
       "id": "revisao-humana",
       "nome": "Revisão humana",
-      "estado": "nao-iniciada",
-      "evidencia": "Sem rascunho a revisar. revista/README.md: autoria por agente não equivale a revisão independente.",
-      "pendencia": "Designar revisor e critérios.",
-      "proximo_passo": "Após rascunho, registrar revisão em arquivo próprio (modelo: revista/revisao-especial-2026-10-09.md)."
+      "estado": "parcial",
+      "evidencia": "Rascunho v0.1 disponível para revisão em revista/deus-sive-natura.html (2026-12-12). revista/README.md: autoria por agente não equivale a revisão independente.",
+      "pendencia": "Designar revisor e critérios; conferir as citações da Ética e os links P249/P252.",
+      "proximo_passo": "Revisor registrar a revisão em revista/revisao-deus-sive-natura.md (modelo: revista/revisao-especial-2026-10-09.md)."
     },
     {
       "id": "versionamento-publicacao",
       "nome": "Versionamento e publicação",
       "estado": "parcial",
-      "evidencia": "Branch worktree-revista-mapa-operacional criado a partir de main; sem push. /revista/ está com publicação suspensa (REVISTA_PUBLICATION_PAUSED em revista/index.html).",
-      "pendencia": "PR e decisão de merge/publicação cabem ao mantenedor; sem build/deploy nesta tarefa.",
-      "proximo_passo": "Abrir draft PR quando houver conteúdo; publicar só sob ordem expressa."
+      "evidencia": "Branch claude/revista-deus-sive-natura com a página e o registro neste mapa; PR aberto para decisão do mantenedor. /revista/ segue com publicação suspensa (REVISTA_PUBLICATION_PAUSED); a página fica acessível pelos Bastidores, com noindex.",
+      "pendencia": "Merge e publicação cabem ao mantenedor (ordem de deploy dada na conversa de 2026-12-12; merge confirmado antes de executar).",
+      "proximo_passo": "Merge após confirmação; publicação segue o pipeline do repositório."
     },
     {
       "id": "infra-claude-science",
@@ -87,6 +87,17 @@
       "arquivos": [
         "docs/propostas/apparmor-bwrap-claude-science.md",
         "docs/propostas/bwrap-claude-science.apparmor",
+        "revista/mapa-operacional.json",
+        "revista/mapa-operacional.html"
+      ]
+    },
+    {
+      "data": "2026-12-12",
+      "comando": "cp Revista_VIA_Deus_sive_Natura.html revista/deus-sive-natura.html; python scripts/revista/gerar_mapa_operacional.py; node tests/*.test.cjs",
+      "resultado": "Rascunho v0.1 versionado; topo ajustado para retorno ao hub e aos Bastidores; texto e citações sem alteração.",
+      "arquivos": [
+        "revista/deus-sive-natura.html",
+        "revista/bastidores.html",
         "revista/mapa-operacional.json",
         "revista/mapa-operacional.html"
       ]
