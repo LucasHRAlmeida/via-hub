@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mapa arquitetural da Iniciativa VIA: núcleo próprio, infraestrutura, vendors, integrações e governança.">
+<title>Mapa Integrado — Ecossistema VIA</title>
+<style>
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#17201d;--muted:#596963;--line:#d7dfdb;--navy:#18344b;--teal:#0f7a5c;--tealbg:#e1f1e9;--bluebg:#eaf0f5;--amber:#8b570e;--amberbg:#fbefd9;--red:#9b4545;--redbg:#f8e9e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{max-width:1200px;margin:auto;padding:24px 16px 60px;display:grid;gap:18px}
+.hero{padding:28px;border-radius:16px;background:linear-gradient(120deg,#18344b,#1d5b55);color:white}
+.kicker,.eyebrow{font:600 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.04em;margin:10px 0}
+.hero p{max-width:78ch;color:#e2ece8}.stamp{margin-top:15px;color:#c9ddd6;font:12px ui-monospace,monospace}
+section{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:19px}
+h2{font-size:20px;letter-spacing:-.02em;color:var(--navy);margin:0 0 10px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 12px;font:600 12px system-ui;cursor:pointer}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+input{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:14px system-ui;min-width:min(100%,260px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{display:inline-block;border-radius:99px;padding:3px 7px;font:600 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
+.own{background:var(--tealbg);color:var(--teal)}.infra{background:var(--bluebg);color:#35546d}.third{background:var(--amberbg);color:var(--amber)}.caveat{background:var(--redbg);color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.node{grid-column:span 4;border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0;background:#fff}
+.node[hidden]{display:none}.node p{font-size:13px;color:var(--muted);margin-top:5px}.node .meta{font:11px ui-monospace,monospace;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.node.ownnode{border-top:3px solid var(--teal)}.node.infranode{border-top:3px solid #55758e}.node.thirdnode{border-top:3px solid #c28b3a}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.step{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fafcfb}
+.step b{display:block;color:var(--navy);margin-bottom:5px}.step small{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{font:600 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}tr:last-child td{border:0}
+.scroll{overflow:auto}.note{padding:11px 13px;border-left:3px solid var(--teal);background:#f3faf6;color:#355348;border-radius:0 8px 8px 0;font-size:13px}.warn{border-left-color:#c28b3a;background:#fff9ef;color:#6c4b1b}
+.links a{color:var(--teal)}footer{border-top:1px solid var(--line);padding:14px 3px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.node{grid-column:span 6}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.shell{padding:12px 9px 35px}.hero{padding:21px}.node{grid-column:1/-1}.flow{grid-template-columns:1fr}section{padding:14px}table{min-width:620px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="hero"><div class="kicker">Iniciativa VIA · arquitetura integrada</div><h1>Mapa do Ecossistema VIA</h1><p>Uma representação navegável do núcleo próprio, da workstation, dos serviços de terceiros, dos fluxos de informação e dos gates de autoridade. O mapa separa o que é nosso, o que é infraestrutura e o que é dependência externa.</p><div class="stamp">V0.1 · 12 DE DEZEMBRO DE 2026 · BASE DOCUMENTAL + VERIFICAÇÃO PONTUAL</div></header>
+
+<section><div class="eyebrow">01 · princípio</div><h2>O ciclo que dá unidade ao sistema</h2><div class="flow">
+<div class="step"><b>Conhecimento</b><small>Fontes, dados, evidências, experiência e incerteza.</small></div>
+<div class="step"><b>Interpretação</b><small>Síntese interdisciplinar e contexto.</small></div>
+<div class="step"><b>Deliberação</b><small>Mandato, prioridades e decisão humana.</small></div>
+<div class="step"><b>Execução</b><small>Agentes, código, conteúdo e serviços.</small></div>
+<div class="step"><b>Verificação</b><small>Testes, proveniência, auditoria e revisão.</small></div>
+</div><p class="note" style="margin-top:12px"><b>Invariante:</b> agentes podem pesquisar, propor, implementar e testar; não adquirem autoridade institucional por operar ferramentas. Merge, publicação, adoção e decisão clínica são estados distintos.</p></section>
+
+<section><div class="eyebrow">02 · explorar</div><h2>Objetos e integrações</h2><p class="muted" style="margin-bottom:12px">Filtre por camada ou pesquise por nome, função ou integração. A classificação indica o papel arquitetural, não uma avaliação comercial.</p>
+<div class="toolbar" id="filters"><button data-filter="all" aria-pressed="true">Todos</button><button data-filter="own" aria-pressed="false">Núcleo VIA</button><button data-filter="infra" aria-pressed="false">Infraestrutura</button><button data-filter="third" aria-pressed="false">Terceiros</button><input id="q" type="search" placeholder="Buscar objeto ou função…" aria-label="Buscar objetos"></div>
+<div class="legend"><span class="pill own">Próprio / governado pela VIA</span><span class="pill infra">Infraestrutura</span><span class="pill third">Terceiro / vendor</span><span class="pill caveat">Estado não verificado</span></div>
+<div class="grid" id="nodes" style="margin-top:14px">
+<article class="node ownnode" data-kind="own" data-search="via camara oraculo governanca deliberacao handoff"><span class="pill own">Núcleo VIA</span><h3>VIA Câmara / Oráculo</h3><p>Propostas, deliberação multiagente, handoffs, checkpoints e registro de decisões. A autoridade permanece com o titular.</p><div class="meta">Relações: titular ↔ Câmara ↔ execução</div></article>
+<article class="node ownnode" data-kind="own" data-search="nexo corpus rag hag hitl evidencia fontes"><span class="pill own">Núcleo VIA</span><h3>NEXO / corpus</h3><p>Conhecimento rastreável, fontes canônicas, evidência, incerteza, RAG/HAG e revisão humana.</p><div class="meta">Relações: literatura · protocolos · dados · Câmara</div></article>
+<article class="node ownnode" data-kind="own" data-search="repositorios github via hub via camara consultorio digital no corte"><span class="pill own">Núcleo VIA</span><h3>Repositórios e artefatos</h3><p>via-hub, via-camara, biblioteca-nexo, consultorio-digital, no-corte e demais projetos versionados.</p><div class="meta">GitHub é o host externo; os repositórios e seus conteúdos são ativos versionados do projeto.</div></article>
+<article class="node ownnode" data-kind="own" data-search="interfaces sala via hub big history guia plantonista consultorio"><span class="pill own">Núcleo VIA</span><h3>Interfaces e frentes</h3><p>Sala VIA, portal, consultório digital, Big History, publicações e educação.</p><div class="meta">Interfaces consomem fontes aprovadas; não são fonte de verdade por acidente.</div></article>
+<article class="node ownnode" data-kind="own" data-search="human gate autoridade titular medico assinatura decisao"><span class="pill own">Governança</span><h3>Titular / HUMAN_GATE</h3><p>Define mandato, prioridades, adoção e autorização de mudanças sensíveis; no cuidado, o profissional responsável decide e assina.</p><div class="meta">Ponto de controle transversal</div></article>
+
+<article class="node infranode" data-kind="infra" data-search="gcp google cloud vm codex base ubuntu workstation"><span class="pill infra">Infraestrutura</span><h3>Google Cloud · codex-base</h3><p>VM GCP e2-standard-4, Ubuntu 24.04, região us-central1-a, ambiente de execução e ferramentas CLI. Snapshot Claude de 27/11.</p><div class="meta">Estado atual da VM não revalidado nesta versão.</div></article>
+<article class="node infranode" data-kind="infra" data-search="tailscale tailnet ssh rede privada"><span class="pill infra">Acesso</span><h3>Tailscale</h3><p>Rede privada para alcançar a VM e outros nós; SSH comum registrado no snapshot.</p><div class="meta">Topologia e status de nós são fotografia histórica.</div></article>
+<article class="node infranode" data-kind="infra" data-search="github git pages repositorio actions pull request issue"><span class="pill infra">Versionamento</span><h3>GitHub</h3><p>Repositórios, branches, commits, PRs, issues e GitHub Pages. O portal declara GitHub Pages como origem de publicação.</p><div class="meta">Repo via-hub: LucasHRAlmeida/via-hub · main</div></article>
+<article class="node infranode" data-kind="infra" data-search="cloudflare dns workers tunnel edge pages"><span class="pill infra">DNS / Edge</span><h3>Cloudflare</h3><p>Zona iniciativa-via.com ativa; DNS do apex aponta para IPs do GitHub Pages; www é CNAME para lucashralmeida.github.io. Subdomínios de comando/imprensa/livro/observatório usam AAAA 100:: proxied.</p><div class="meta">Pages projects: nenhum listado na conta consultada. Não confundir Cloudflare DNS/edge com a hospedagem do portal.</div></article>
+<article class="node infranode" data-kind="infra" data-search="claude remote control desktop commander mcp"><span class="pill infra">Ponte operacional</span><h3>Remote Control / Desktop Commander</h3><p>Claude Remote Control e MCP remoto registrados no mapa da workstation; conectam a sessão à VM.</p><div class="meta">Vínculo operacional descrito pelo snapshot de 27/11.</div></article>
+
+<article class="node thirdnode" data-kind="third" data-search="openai chatgpt work modelos conectores"><span class="pill third">Vendor IA</span><h3>OpenAI · ChatGPT</h3><p>Modelos, Work, conectores e assistência de pesquisa, síntese e execução mediada.</p><div class="meta">Integração por sessão e conectores autorizados; não é repositório canônico da VIA.</div></article>
+<article class="node thirdnode" data-kind="third" data-search="anthropic claude code remote control"><span class="pill third">Vendor IA</span><h3>Anthropic · Claude</h3><p>Claude Code, Remote Control e superfícies de execução assistida.</p><div class="meta">Snapshot workstation: Claude Code na VM.</div></article>
+<article class="node thirdnode" data-kind="third" data-search="xai grok big history"><span class="pill third">Vendor IA</span><h3>xAI · Grok</h3><p>Colaboração delimitada no projeto Big History / no-corte, com revisão científica humana.</p><div class="meta">Não equivale a delegação de autoridade editorial.</div></article>
+<article class="node thirdnode" data-kind="third" data-search="google cloud fhir firebase gemini"><span class="pill third">Vendor / cloud</span><h3>Google · Cloud / FHIR / Firebase / Gemini</h3><p>Infraestrutura de nuvem e experimentação de interoperabilidade no consultório digital; Gemini como superfície de IA.</p><div class="meta">Patient write/read smoke test reportado em 13/11/2026; não prova prontidão clínica.</div></article>
+<article class="node thirdnode" data-kind="third" data-search="publuu flipbook pdf publicacao"><span class="pill third">Distribuição</span><h3>Publuu</h3><p>Canal editorial para converter um PDF final em flipbook. Não é editor do documento-fonte nem repositório de código.</p><div class="meta">Upload do PDF depende de seleção no widget; ainda não enviado.</div></article>
+<article class="node thirdnode" data-kind="third" data-search="notion airtable slack colaboracao conhecimento"><span class="pill third">Colaboração</span><h3>Notion · Airtable · Slack</h3><p>Ferramentas de conhecimento, dados operacionais e colaboração; devem manter contratos e fontes canônicas explícitos.</p><div class="meta">Conectores e espaços autorizados variam por tarefa.</div></article>
+</div></section>
+
+<section><div class="eyebrow">03 · topologia</div><h2>Fluxo de referência</h2><div class="scroll"><table><thead><tr><th>Origem</th><th>Relação</th><th>Destino</th><th>Natureza</th></tr></thead><tbody>
+<tr><td>Titular</td><td>define mandato / autoriza</td><td>VIA Câmara e execução</td><td>Autoridade</td></tr>
+<tr><td>NEXO / corpus</td><td>fornece evidência e proveniência</td><td>Câmara / agentes</td><td>Conhecimento</td></tr>
+<tr><td>Câmara</td><td>delibera e emite tarefa</td><td>Agentes / workstation</td><td>Controle</td></tr>
+<tr><td>Workstation codex-base</td><td>executa, testa e versiona</td><td>GitHub</td><td>Execução</td></tr>
+<tr><td>GitHub Pages</td><td>publica o portal</td><td>iniciativa-via.com</td><td>Distribuição web</td></tr>
+<tr><td>Cloudflare</td><td>DNS e edge / subdomínios</td><td>Domínio e serviços</td><td>Infraestrutura</td></tr>
+<tr><td>PDF aprovado</td><td>upload manual</td><td>Publuu</td><td>Publicação editorial</td></tr>
+<tr><td>ChatGPT / Claude / Grok</td><td>assistência conforme escopo</td><td>Pesquisa, análise e execução</td><td>Terceiros IA</td></tr>
+</tbody></table></div></section>
+
+<section><div class="eyebrow">04 · evidência e limites</div><h2>O que está verificado e o que é inferência</h2>
+<p class="note">Verificação nesta sessão: repositório público via-hub e branch padrão main; permissão de escrita disponível; zona Cloudflare iniciativa-via.com ativa; DNS do apex e www apontando para GitHub Pages; subdomínios específicos proxied; nenhum projeto Cloudflare Pages listado na conta consultada.</p>
+<p class="note warn" style="margin-top:9px">Não foi revalidado o estado ao vivo da VM, Tailscale, processos, versões CLI, serviços, branches/PRs de todos os repositórios ou fluxos clínicos. O mapa da workstation é snapshot de 27/11/2026. Itens estratégicos e relações entre agentes/venders são contexto institucional ou inferência de arquitetura, não prova de tráfego ou integração técnica ativa.</p>
+</section>
+
+<section><div class="eyebrow">05 · regra de operação</div><h2>Separação de responsabilidades</h2><div class="grid">
+<article class="node ownnode"><h3>Fonte versionada</h3><p>GitHub guarda histórico e proposta revisável. O branch de trabalho não altera main.</p></article>
+<article class="node infranode"><h3>Hospedagem web</h3><p>GitHub Pages serve o portal; Cloudflare mantém DNS/edge conforme a configuração observada.</p></article>
+<article class="node thirdnode"><h3>Canal editorial</h3><p>Publuu recebe um PDF aprovado; não substitui a fonte editável e versionada.</p></article>
+</div><p class="note" style="margin-top:12px"><b>Gate:</b> este artefato entra por PR. Merge e publicação não são presumidos; dependem de revisão e autorização do titular.</p></section>
+<footer>Iniciativa VIA — Vida Integrada e Autônoma · Mapa arquitetural de trabalho v0.1. Fontes: “Mapa Claude · Workstation VIA.html” (27/11/2026); histórico de decisões e projetos VIA; inspeção pontual GitHub e Cloudflare em 12/12/2026. Sem credenciais, tokens ou segredos.</footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('#filters button')], nodes=[...document.querySelectorAll('.node')], q=document.querySelector('#q');let active='all';
+function apply(){const term=q.value.trim().toLowerCase();nodes.forEach(n=>{const kind=active==='all'||n.dataset.kind===active;const text=(n.innerText+' '+n.dataset.search).toLowerCase();n.hidden=!(kind&&text.includes(term));});}
+buttons.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}));q.addEventListener('input',apply);
+</script></body></html>
