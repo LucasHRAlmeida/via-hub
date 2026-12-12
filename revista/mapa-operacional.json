@@ -30,10 +30,10 @@
     {
       "id": "revisao-humana",
       "nome": "Revisão humana",
-      "estado": "nao-iniciada",
-      "evidencia": "Sem rascunho a revisar. revista/README.md: autoria por agente não equivale a revisão independente.",
-      "pendencia": "Designar revisor e critérios.",
-      "proximo_passo": "Após rascunho, registrar revisão em arquivo próprio (modelo: revista/revisao-especial-2026-10-09.md)."
+      "estado": "parcial",
+      "evidencia": "Rascunho v0.1 disponível para revisão em revista/deus-sive-natura.html (2026-12-12). revista/README.md: autoria por agente não equivale a revisão independente.",
+      "pendencia": "Designar revisor e critérios; conferir as citações da Ética e os links P249/P252.",
+      "proximo_passo": "Revisor registrar a revisão em revista/revisao-deus-sive-natura.md (modelo: revista/revisao-especial-2026-10-09.md)."
     },
     {
       "id": "versionamento-publicacao",
