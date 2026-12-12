@@ -6,7 +6,7 @@
 
 ## Tese arquitetural
 
-A VIA é organizada pelo ciclo **conhecimento → interpretação → deliberação → execução → verificação**. A unidade do sistema não é um vendor, repositório ou domínio isolado, mas o ciclo de transformação de informação confiável em decisão responsável e ação verificável.
+A VIA é organizada pelo ciclo **conhecimento → interpretação → deliberação → execução → verificação**. A unidade do sistema é o ciclo de transformação de informação confiável em decisão responsável e ação verificável.
 
 ## Diagrama de contexto
 
@@ -17,59 +17,62 @@ flowchart TB
     GOV["VIA Câmara / Oráculo<br/>propostas · deliberação · handoffs"]
     KNOW["NEXO / corpus de conhecimento<br/>fontes · evidência · proveniência · HITL"]
     OPS["Operação / agentes<br/>tarefas · testes · automações · ledger"]
-    REPOS["Repositórios canônicos<br/>via-hub · via-camara · biblioteca-nexo<br/>consultorio-digital · no-corte · outros"]
+    REPOS["Repositórios e artefatos versionados<br/>via-hub · via-camara · biblioteca-nexo<br/>consultorio-digital · no-corte · outros"]
     APPS["Interfaces e frentes<br/>Sala VIA · Hub · Consultório Digital<br/>Big History · Guia do Plantonista"]
+    PDF["PDF editorial aprovado"]
     HUMAN --> GOV
     GOV --> OPS
     KNOW --> GOV
     OPS --> REPOS
     REPOS --> APPS
     APPS -. retorno / feedback .-> KNOW
+    APPS --> PDF
   end
   subgraph INFRA["Infraestrutura e acesso"]
-    VM["GCP VM codex-base<br/>Ubuntu · CLI · ambiente de execução"]
+    VM["GCP VM codex-base<br/>Ubuntu · CLI · execução"]
     TAIL["Tailscale<br/>rede privada / SSH"]
     RC["Claude Remote Control<br/>ponte de sessão"]
-    CF["Cloudflare<br/>DNS · Workers · edge"]
-    GH["GitHub<br/>Git · PRs · Issues · Pages"]
+    GH["GitHub<br/>Git · PRs · Issues"]
+    GHP["GitHub Pages<br/>hospedagem do portal"]
+    CF["Cloudflare<br/>DNS · edge · subdomínios"]
     RC --> VM
     TAIL --> VM
     GH <--> REPOS
-    GH --> APPS
-    CF --> APPS
+    GH --> GHP --> APPS
+    CF -. DNS do domínio / edge .-> GHP
   end
   subgraph AI["Vendors de IA · terceiros"]
     OA["OpenAI / ChatGPT"]
     AN["Anthropic / Claude"]
     XA["xAI / Grok"]
     GE["Google / Cloud / FHIR / Gemini"]
-    OA -. análise .-> GOV
+    OA -. análise / assistência .-> GOV
     AN -. execução assistida .-> OPS
     XA -. colaboração delimitada .-> APPS
-    GE -. cloud / interoperabilidade .-> KNOW
+    GE -. infraestrutura / interoperabilidade .-> KNOW
   end
-  subgraph PUB["Distribuição e colaboração"]
-    P["Publuu<br/>flipbook a partir de PDF"]
-    N["Notion · Airtable · Slack"]
-    GOV <--> N
-    APPS --> P
+  subgraph THIRD["Distribuição e colaboração · terceiros"]
+    PUB["Publuu<br/>flipbook a partir de PDF"]
+    NOT["Notion · Airtable · Slack"]
+    PDF --> PUB
+    GOV <--> NOT
   end
   HUMAN -->|autoriza mudanças sensíveis| OPS
 ```
 
 ## Inventário de objetos externos
 
-| Objeto | Papel arquitetural | Relação / limite |
+| Objeto | Papel arquitetural | Limite / observação |
 |---|---|---|
-| OpenAI / ChatGPT | Modelos, Work e conectores | Assistência; não é fonte canônica dos ativos VIA |
-| Anthropic / Claude | Claude Code e Remote Control | Execução assistida na workstation, conforme snapshot |
-| xAI / Grok | Colaboração delimitada no Big History | Revisão científica humana permanece necessária |
-| Google Cloud / FHIR / Firebase / Gemini | Infraestrutura e experimentação de interoperabilidade | Smoke test Patient write/read reportado em 13/11/2026 não equivale a prontidão clínica |
-| GitHub | Repositórios, branches, PRs, Issues e GitHub Pages | Fonte versionada; portal declara GitHub Pages |
-| Cloudflare | DNS, edge e subdomínios | Zona iniciativa-via.com ativa; apex A/AAAA aponta para GitHub Pages; www CNAME para lucashralmeida.github.io; subdomínios observados proxied |
-| Tailscale | Rede privada e acesso SSH | Estado de nós no mapa Claude é fotografia histórica |
-| Publuu | Flipbook editorial a partir de PDF | Não edita a fonte e não substitui o repositório |
-| Notion / Airtable / Slack | Conhecimento, dados operacionais e colaboração | Definir fonte de verdade e escopo por domínio |
+| OpenAI / ChatGPT | Modelos, Work e conectores; assistência de pesquisa, síntese e execução mediada. | Não é fonte canônica dos ativos VIA. |
+| Anthropic / Claude | Claude Code e Remote Control; execução assistida na workstation. | Snapshot da workstation em 27/11/2026. |
+| xAI / Grok | Colaboração delimitada no projeto Big History / no-corte. | Revisão científica humana permanece necessária. |
+| Google Cloud / FHIR / Firebase / Gemini | Infraestrutura e experimentação de interoperabilidade. | Patient write/read smoke test reportado em 13/11/2026 não equivale a prontidão clínica. |
+| GitHub | Repositórios, branches, commits, PRs, Issues e GitHub Pages. | via-hub declara GitHub Pages como origem de publicação. |
+| Cloudflare | DNS, edge e subdomínios. | Zona iniciativa-via.com ativa; apex A/AAAA aponta para GitHub Pages; www CNAME para lucashralmeida.github.io; subdomínios observados proxied. |
+| Tailscale | Rede privada e acesso SSH. | Status de nós no mapa Claude é fotografia histórica. |
+| Publuu | Flipbook editorial a partir de PDF. | Não substitui a fonte editável e versionada; upload ainda depende da seleção do PDF no widget. |
+| Notion / Airtable / Slack | Conhecimento, dados operacionais e colaboração. | Definir fonte de verdade e escopo por domínio. |
 
 ## Verificação pontual em 12/12/2026
 
@@ -85,8 +88,9 @@ flowchart TB
 2. Câmara delibera e emite tarefas.
 3. Agentes executam dentro de escopo e registram evidência.
 4. GitHub preserva histórico e revisão.
-5. Merge, deployment, publicação e adoção são eventos distintos.
-6. Decisão e assinatura clínica permanecem com o profissional responsável.
+5. GitHub Pages serve o portal; Cloudflare mantém DNS/edge conforme a configuração observada.
+6. Publuu recebe um PDF aprovado; não substitui a fonte editável e versionada.
+7. Decisão e assinatura clínica permanecem com o profissional responsável.
 
 ## Limites
 
