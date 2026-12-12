@@ -18,7 +18,7 @@
     var variant = p.variant || 'light';
     var cls = cx('via-btn', 'via-btn-' + variant, p.className);
     var rest = omit(p, ['variant', 'className', 'children']);
-    return p.href ? h('a', Object.assign({}, rest, { className: cls }), p.children)
+    return p.href != null ? h('a', Object.assign({}, rest, { className: cls }), p.children)
                   : h('button', Object.assign({ type: 'button' }, rest, { className: cls }), p.children);
   }
 
@@ -30,7 +30,7 @@
   var STATUS = { live: 'No ar', beta: 'Beta', reserved: 'Reservado' };
   function StatusBadge(p) {
     var s = p.status || 'live';
-    return h('span', { className: cx('via-status', 'is-' + s, p.className) }, p.children || STATUS[s]);
+    return h('span', { className: cx('via-status', 'is-' + s, p.className) }, p.children != null ? p.children : STATUS[s]);
   }
 
   var KINDS = {
@@ -42,7 +42,7 @@
     return h('span', { className: cx('via-epi', 'is-' + k, p.className) },
       h('span', { className: 'via-epi-mark', 'aria-hidden': 'true' }),
       h('span', { className: 'via-epi-word' }, KINDS[k]),
-      p.children ? h('span', { className: 'via-epi-note' }, p.children) : null);
+      p.children != null ? h('span', { className: 'via-epi-note' }, p.children) : null);
   }
 
   var LEVELS = [
@@ -83,13 +83,13 @@
 
   function GuiaDeLeitura(p) {
     var nomes = p.nomes || {};
-    return h('div', { className: cx('via-guia', p.className), role: 'list', 'aria-label': p.titulo || 'Bastidores: guia de leitura' },
+    return h('div', { className: cx('via-guia', p.className) },
       h('span', { className: 'via-guia-titulo' }, p.titulo || 'Bastidores · guia de leitura'),
-      CAMADAS.map(function (c) {
+      h('span', { className: 'via-guia-lista', role: 'list', 'aria-label': p.titulo || 'Bastidores: guia de leitura' }, CAMADAS.map(function (c) {
         return h('span', { key: c.id, className: 'via-guia-item', role: 'listitem' },
           h('span', { className: 'via-guia-n' }, c.n),
           h('mark', { className: 'via-dest is-' + c.id }, nomes[c.id] || c.nome));
-      }));
+      })));
   }
 
   window.VIA = Object.assign(window.VIA || {}, {

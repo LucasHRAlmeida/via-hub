@@ -51,7 +51,7 @@ A Iniciativa VIA (Vida Integrada e Autônoma) transforma evidência em decisão 
 
 ## Consuming this system (generated — do not edit)
 
-Every path named below is under `project/` in this design system: read `project/api/tokens.md`, not `api/tokens.md`.
+Every path named below is relative to this `design-system/` folder: read `api/tokens.md`.
 
 `components/bundle.js` defines `window.VIA` (6 components); `components/bundle.css` is its stylesheet; `tokens.css` is every token as a CSS variable plus `@font-face` for the fonts. `components/bundle.css` reads its variables from `tokens.css`. The bundle needs react 18.3.1 (not packed in this system: bring your own copy) (`window.React`), react-dom 18.3.1 (not packed in this system: bring your own copy) (`window.ReactDOM`), loaded before it. Build any UI by mounting these components; never hand-build a control or draw an icon the system provides.
 

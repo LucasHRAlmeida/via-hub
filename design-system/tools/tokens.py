@@ -30,10 +30,10 @@ colors = [
     C("focus", "{navy-700}", "{teal-500}", "Anel de foco de 3px sobre `paper`/`wash` (6,2:1 claro; 6,2:1 escuro). Sobre navy use `teal-500` (5,1:1)."),
     # Acréscimos do modo operacional (não existem no hub)
     C("mark-verificado", "{navy-900}", "#8dd9e9", "Acréscimo. Marca do rótulo VERIFICADO (disco cheio)."),
-    C("mark-executado", "#1d7a3c", "#5fd384", "Acréscimo. Marca do rótulo EXECUTADO (quadrado cheio). Verde escurecido para 3:1 no branco."),
+    C("mark-executado", "#1d7a3c", "#5fd384", "Acréscimo. Marca do rótulo EXECUTADO (quadrado cheio). Verde escurecido para passar de 3:1 no branco (dá 5,4:1)."),
     C("mark-inferido", "{navy-700}", "{teal-500}", "Acréscimo. Marca do rótulo INFERIDO (meio disco)."),
     C("mark-proposto", "{muted}", "{muted}", "Acréscimo. Marca do rótulo PROPOSTO (anel vazio)."),
-    C("mark-lacuna", "#9a6410", "#f0b956", "Acréscimo. Marca e contorno tracejado do rótulo LACUNA. Âmbar escurecido para 3:1 no branco."),
+    C("mark-lacuna", "#9a6410", "#f0b956", "Acréscimo. Marca e contorno tracejado do rótulo LACUNA. Âmbar escurecido para passar de 3:1 no branco (dá 5,0:1)."),
     C("gate", "{navy-950}", "#f0b956", "Acréscimo. Fundo do degrau 3 (HUMAN_GATE) no medidor de custo; texto sobre ele: `gate-ink`."),
     C("gate-ink", "#ffffff", "#081a2b", "Acréscimo. Texto sobre `gate`."),
 ]
@@ -108,6 +108,8 @@ tokens = {
 json.dump(tokens, open(os.path.join(OUT, "tokens.json"), "w"), ensure_ascii=False, indent=1)
 
 # tokens.css as compiled
+# Tamanhos fluidos: os mesmos clamp() de --t-* no styles.css do hub.
+CLAMP = {"display-lg": "clamp(3.15rem, 6vw, 5.7rem)", "display-serif": "clamp(3.15rem, 6vw, 5.7rem)", "display-md": "clamp(2.25rem, 4vw, 4rem)", "display-sm": "clamp(1.5rem, 2.4vw, 2rem)", "t-3xl": "clamp(2.25rem, 3.4vw, 3.25rem)"}
 def cval(v):
     return f"var(--{v[1:-1]})" if v.startswith("{") else v
 lines = ["/* Iniciativa VIA — generated from tokens.json */", ':root, [data-theme="light"] {']
@@ -127,11 +129,15 @@ lines += ["}", ":root {"]
 for fam in ("spacing", "radius", "layout"):
     for t in tokens[fam]["tokens"]: lines.append(f"  --{t['name']}: {t['value']};")
 for k, v in tokens["type"]["families"].items(): lines.append(f"  --font-{k}: {v};")
+for g in tokens["type"]["groups"]:
+    for s in g["styles"]:
+        fam = s.get("family", g["family"]); ital = "italic " if s.get("fontStyle") == "italic" else ""
+        lines.append(f"  --text-{s['name']}: {ital}{s['fontWeight']} {CLAMP.get(s['name'], s['fontSize'])}/{s['lineHeight']} var(--font-{fam});")
 lines.append("}")
 for g in tokens["type"]["groups"]:
     for s in g["styles"]:
         fam = s.get("family", g["family"])
-        decl = [f"font-family: var(--font-{fam})", f"font-size: {s['fontSize']}", f"line-height: {s['lineHeight']}", f"font-weight: {s['fontWeight']}"]
+        decl = [f"font-family: var(--font-{fam})", f"font-size: {CLAMP.get(s['name'], s['fontSize'])}", f"line-height: {s['lineHeight']}", f"font-weight: {s['fontWeight']}"]
         if "letterSpacing" in s: decl.append(f"letter-spacing: {s['letterSpacing']}")
         if "fontStyle" in s: decl.append(f"font-style: {s['fontStyle']}")
         lines.append(f".{s['name']} {{ " + "; ".join(decl) + "; }")

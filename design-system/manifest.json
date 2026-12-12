@@ -14,7 +14,9 @@
     "components/bundle.js",
     "components/index.d.ts",
     "modo-operacional.md",
-    "tokens.css"
+    "tokens.css",
+    "components/Destaque/README.md",
+    "components/GuiaDeLeitura/README.md"
   ],
   "libraries": [
     {
@@ -58,6 +60,16 @@
       "name": "CostLevel",
       "group": "Modo operacional",
       "summary": "O cartão de orçamento antes de gastar: nível 0 a 3, um medidor de quatro degraus e a conduta que o nível exige."
+    },
+    {
+      "name": "Destaque",
+      "group": "Bastidores",
+      "summary": "O grifo dos bastidores: marca um trecho já publicado com uma das quatro camadas de leitura do autor."
+    },
+    {
+      "name": "GuiaDeLeitura",
+      "group": "Bastidores",
+      "summary": "A legenda dos bastidores: diz o que cada grifo significa, com o número e a forma de cada camada do Destaque."
     }
   ],
   "assetGroups": [

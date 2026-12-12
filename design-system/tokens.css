@@ -22,10 +22,10 @@
   --heading: var(--navy-950); /* Títulos e títulos de painel. No claro é navy-950; no escuro segue `ink`. */
   --focus: var(--navy-700); /* Anel de foco de 3px sobre `paper`/`wash` (6,2:1 claro; 6,2:1 escuro). Sobre navy use `teal-500` (5,1:1). */
   --mark-verificado: var(--navy-900); /* Acréscimo. Marca do rótulo VERIFICADO (disco cheio). */
-  --mark-executado: #1d7a3c; /* Acréscimo. Marca do rótulo EXECUTADO (quadrado cheio). Verde escurecido para 3:1 no branco. */
+  --mark-executado: #1d7a3c; /* Acréscimo. Marca do rótulo EXECUTADO (quadrado cheio). Verde escurecido para passar de 3:1 no branco (dá 5,4:1). */
   --mark-inferido: var(--navy-700); /* Acréscimo. Marca do rótulo INFERIDO (meio disco). */
   --mark-proposto: var(--muted); /* Acréscimo. Marca do rótulo PROPOSTO (anel vazio). */
-  --mark-lacuna: #9a6410; /* Acréscimo. Marca e contorno tracejado do rótulo LACUNA. Âmbar escurecido para 3:1 no branco. */
+  --mark-lacuna: #9a6410; /* Acréscimo. Marca e contorno tracejado do rótulo LACUNA. Âmbar escurecido para passar de 3:1 no branco (dá 5,0:1). */
   --gate: var(--navy-950); /* Acréscimo. Fundo do degrau 3 (HUMAN_GATE) no medidor de custo; texto sobre ele: `gate-ink`. */
   --gate-ink: #ffffff; /* Acréscimo. Texto sobre `gate`. */
   --shadow-panel: 0 24px 60px rgba(6, 42, 71, 0.12); /* Painel flutuante e cartão em destaque (--shadow). */
@@ -81,11 +81,11 @@
   --header-h: 76px; /* Altura do cabeçalho fixo; scroll-padding soma 24px. */
   --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
-  --text-display-lg: 760 91px/1.02 var(--font-sans); /* Título do herói (--t-display-lg, clamp 50→91px). */
-  --text-display-serif: italic 400 91px/1.02 var(--font-serif); /* Palavra em itálico Georgia dentro do título do herói, em `ice-100`. */
-  --text-display-md: 760 64px/1.02 var(--font-sans); /* Título de seção (--t-display-md, clamp 36→64px). */
-  --text-display-sm: 760 32px/1.14 var(--font-sans); /* Título secundário (--t-display-sm, clamp 24→32px). */
-  --text-t-3xl: 760 52px/1.14 var(--font-sans); /* Número de destaque e título de bloco (--t-3xl, clamp 36→52px). */
+  --text-display-lg: 760 clamp(3.15rem, 6vw, 5.7rem)/1.02 var(--font-sans); /* Título do herói (--t-display-lg, clamp 50→91px). */
+  --text-display-serif: italic 400 clamp(3.15rem, 6vw, 5.7rem)/1.02 var(--font-serif); /* Palavra em itálico Georgia dentro do título do herói, em `ice-100`. */
+  --text-display-md: 760 clamp(2.25rem, 4vw, 4rem)/1.02 var(--font-sans); /* Título de seção (--t-display-md, clamp 36→64px). */
+  --text-display-sm: 760 clamp(1.5rem, 2.4vw, 2rem)/1.14 var(--font-sans); /* Título secundário (--t-display-sm, clamp 24→32px). */
+  --text-t-3xl: 760 clamp(2.25rem, 3.4vw, 3.25rem)/1.14 var(--font-sans); /* Número de destaque e título de bloco (--t-3xl, clamp 36→52px). */
   --text-t-2xl: 760 31px/1.22 var(--font-sans); /* Título de cartão primário. */
   --text-t-xl: 760 25px/1.22 var(--font-sans); /* Título de cartão. */
   --text-t-lg: 400 21px/1.38 var(--font-sans); /* Lide de seção. */
@@ -97,14 +97,14 @@
 }
 .display-lg {
   font-family: var(--font-sans);
-  font-size: 91px;
+  font-size: clamp(3.15rem, 6vw, 5.7rem);
   line-height: 1.02;
   font-weight: 760;
   letter-spacing: -0.065em;
 }
 .display-serif {
   font-family: var(--font-serif);
-  font-size: 91px;
+  font-size: clamp(3.15rem, 6vw, 5.7rem);
   line-height: 1.02;
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -112,21 +112,21 @@
 }
 .display-md {
   font-family: var(--font-sans);
-  font-size: 64px;
+  font-size: clamp(2.25rem, 4vw, 4rem);
   line-height: 1.02;
   font-weight: 760;
   letter-spacing: -0.05em;
 }
 .display-sm {
   font-family: var(--font-sans);
-  font-size: 32px;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.14;
   font-weight: 760;
   letter-spacing: -0.03em;
 }
 .t-3xl {
   font-family: var(--font-sans);
-  font-size: 52px;
+  font-size: clamp(2.25rem, 3.4vw, 3.25rem);
   line-height: 1.14;
   font-weight: 760;
   letter-spacing: -0.04em;

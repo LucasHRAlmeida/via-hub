@@ -8,8 +8,10 @@ const comps=process.argv[5].split(',');
 const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 for(const th of ['light','dark'])for(const c of comps){
  let pv=fs.readFileSync(`${P}/components/${c}/preview.html`,'utf8');
- const head=`<style>${tok}\n${css}</style><script>${libs}<\/script><script>${js}<\/script>`;
- pv=pv.replace('<html>',`<html data-theme="${th}">`).replace('</head>',head+'</head>');
+ const imports=(css.match(/^@import[^;]+;/gm)||[]).join('\n'), rules=css.replace(/^@import[^;]+;\s*/gm,'');
+ const head=`<style>${imports}\n${tok}\n${rules}</style><script>${libs}<\/script><script>${js}<\/script>`;
+ pv=pv.replace(/<(link|script)\b[^>]*(tokens\.css|bundle\.css|\/lib\/react[^"]*|bundle\.js)"[^>]*>(<\/script>)?/g,'');
+ pv=pv.replace(/<html\b[^>]*>/,()=>`<html lang="pt-BR" data-theme="${th}">`).replace('</head>',()=>head+'</head>');
  await pg.setContent(pv,{waitUntil:'networkidle'});await pg.waitForTimeout(150);
  await pg.screenshot({path:`${OUT}/${th}-${c}.png`,fullPage:true});}
 console.log('errors',errs);await b.close();})();

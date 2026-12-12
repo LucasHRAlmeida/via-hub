@@ -85,10 +85,10 @@ color: #062a47;
 | `--heading` | #062a47 | #edf4f8 | Títulos e títulos de painel. No claro é navy-950; no escuro segue `ink`. |
 | `--focus` | #196793 | #19a6c9 | Anel de foco de 3px sobre `paper`/`wash` (6,2:1 claro; 6,2:1 escuro). Sobre navy use `teal-500` (5,1:1). |
 | `--mark-verificado` | #0c3e67 | #8dd9e9 | Acréscimo. Marca do rótulo VERIFICADO (disco cheio). |
-| `--mark-executado` | #1d7a3c | #5fd384 | Acréscimo. Marca do rótulo EXECUTADO (quadrado cheio). Verde escurecido para 3:1 no branco. |
+| `--mark-executado` | #1d7a3c | #5fd384 | Acréscimo. Marca do rótulo EXECUTADO (quadrado cheio). Verde escurecido para passar de 3:1 no branco (dá 5,4:1). |
 | `--mark-inferido` | #196793 | #19a6c9 | Acréscimo. Marca do rótulo INFERIDO (meio disco). |
 | `--mark-proposto` | #526879 | #a3b8c7 | Acréscimo. Marca do rótulo PROPOSTO (anel vazio). |
-| `--mark-lacuna` | #9a6410 | #f0b956 | Acréscimo. Marca e contorno tracejado do rótulo LACUNA. Âmbar escurecido para 3:1 no branco. |
+| `--mark-lacuna` | #9a6410 | #f0b956 | Acréscimo. Marca e contorno tracejado do rótulo LACUNA. Âmbar escurecido para passar de 3:1 no branco (dá 5,0:1). |
 | `--gate` | #062a47 | #f0b956 | Acréscimo. Fundo do degrau 3 (HUMAN_GATE) no medidor de custo; texto sobre ele: `gate-ink`. |
 | `--gate-ink` | #ffffff | #081a2b | Acréscimo. Texto sobre `gate`. |
 
