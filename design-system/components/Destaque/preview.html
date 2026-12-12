@@ -1,0 +1,23 @@
+<!-- @dsCard group="Bastidores" height=230 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root"></div>
+<script>
+  var V = window.VIA, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    h("div", { className: "via-stage", style: { display: "block", maxWidth: "620px" } },
+      h("p", { style: { margin: 0, fontSize: "15px", lineHeight: 1.7 } },
+        "A ", h(V.Destaque, { tipo: "formal" }, "robustez exigida"), " é função da margem entre a ",
+        h(V.Destaque, { tipo: "governanca" }, "probabilidade e o limiar"), ", ",
+        h(V.Destaque, { tipo: "formal" }, "não da gravidade isolada"), ". ",
+        h(V.Destaque, { tipo: "clinica", numero: true }, "Decisão folgada tolera evidência fraca porque nenhuma correção plausível a inverteria; decisão no fio da navalha exige evidência forte porque qualquer viés a inverte."),
+        " A irreversibilidade iatrogênica sobe a barra; a janela curta a desce."),
+      h("p", { style: { margin: "12px 0 0", fontSize: "13px", lineHeight: 1.6, color: "var(--muted)" } },
+        h(V.Destaque, { tipo: "etica", numero: true }, "Instrumento de apoio ao raciocínio, não dispositivo médico."),
+        " A phronesis continua sendo sua.")));
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Bastidores" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root"></div>
+<script>
+  var V = window.VIA, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    h("div", { className: "via-stage" },
+      h(V.GuiaDeLeitura, { nomes: {
+        formal: "Fundamento formal (Shannon e entropia)",
+        clinica: "Intuição clínica (margem de decisão)",
+        governanca: "Base e governança (histórico v0.3.0)",
+        etica: "Fronteira ética (autonomia, phronesis)" } })));
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "manifestVersion": 3,
+  "name": "Iniciativa VIA",
+  "namespace": "VIA",
+  "files": [
+    "assets/Logos/README.md",
+    "components/BrandMark/README.md",
+    "components/Button/README.md",
+    "components/CostLevel/README.md",
+    "components/EpistemicLabel/README.md",
+    "components/Eyebrow/README.md",
+    "components/StatusBadge/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "modo-operacional.md",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "BrandMark",
+      "group": "Marca",
+      "summary": "A assinatura da Iniciativa VIA: o V num quadro de cantos alternados (12px/4px) cruzado por dois fios, ao lado de VIA e \"Vida Integrada e Autônoma\"."
+    },
+    {
+      "name": "Button",
+      "group": "Ações",
+      "summary": "Botão em pílula, 50px de altura, rótulo em 12,5px peso 800: o mesmo do herói e das parcerias do via-hub."
+    },
+    {
+      "name": "Eyebrow",
+      "group": "Texto",
+      "summary": "Kicker em caixa-alta de 11px, tracking 0.15em, precedido por um traço verde de 26×2px."
+    },
+    {
+      "name": "StatusBadge",
+      "group": "Status",
+      "summary": "Pílula de contorno com ponto de 6px que diz o estado de um módulo do portfólio: No ar, Beta ou Reservado."
+    },
+    {
+      "name": "EpistemicLabel",
+      "group": "Modo operacional",
+      "summary": "O rótulo que diz de onde vem uma afirmação: Verificado, Inferido, Proposto, Executado ou Lacuna. É o primeiro componente da VIA que nasce do modo operacional,…"
+    },
+    {
+      "name": "CostLevel",
+      "group": "Modo operacional",
+      "summary": "O cartão de orçamento antes de gastar: nível 0 a 3, um medidor de quatro degraus e a conduta que o nível exige."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "selo-la31.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/selo-la31.png"
+        }
+      ]
+    }
+  ]
+}

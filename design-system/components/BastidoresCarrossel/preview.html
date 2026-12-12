@@ -1,0 +1,52 @@
+<!-- @dsCard group="Bastidores" height=420 width=1480 subtitle="C · Carrossel 4:5 em cinco lâminas (LinkedIn, Instagram)" page -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Bastidores · carrossel</title>
+<style>
+  .cr { display: flex; gap: 16px; padding: 16px; width: max-content; }
+  .ld { position: relative; width: 272px; height: 340px; box-sizing: border-box; padding: 22px 20px 18px; display: flex; flex-direction: column; gap: 10px;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink); overflow: hidden;
+    border-radius: var(--radius-leaf-tight) var(--radius-lg) var(--radius-leaf-tight) var(--radius-lg); }
+  .ld.capa { background: var(--navy-950); border-color: var(--navy-950); color: var(--on-navy); }
+  .ld .k { font-size: 10.5px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .ld.capa .k { color: var(--ice-100); }
+  .ld .k i { width: 22px; height: 2px; background: var(--green-500); }
+  .ld h3 { margin: 0; font-size: 27px; line-height: 1.08; font-weight: 760; letter-spacing: -0.04em; color: var(--heading); }
+  .ld.capa h3 { color: var(--on-navy); font-size: 31px; }
+  .ld.capa h3 em { font-family: var(--font-serif); font-weight: 400; color: var(--ice-100); }
+  .ld .num { font-size: 52px; line-height: 1; font-weight: 760; letter-spacing: -0.05em; color: var(--line-strong); font-variant-numeric: tabular-nums; }
+  .ld blockquote { margin: 0; font-family: var(--font-serif); font-size: 14.5px; line-height: 1.55; }
+  .ld p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .ld footer { margin-top: auto; display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+  .ld.capa footer { color: var(--ice-100); }
+  .fio { position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border: 1px solid rgba(255,255,255,.24);
+    border-radius: var(--radius-leaf-open) var(--radius-leaf-tight) var(--radius-leaf-open) var(--radius-leaf-tight); transform: rotate(35deg); }
+</style></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root"></div>
+<script>
+  var V = window.VIA, h = React.createElement, D = V.Destaque;
+  function Lam(n, tipo, nome, trecho, frase) {
+    return h("section", { className: "ld", key: n, "aria-label": "Lâmina " + n },
+      h("div", { className: "num" }, n),
+      h("div", { className: "k" }, h("mark", { className: "via-dest is-" + tipo }, nome)),
+      h("blockquote", null, h(D, { tipo: tipo }, trecho)),
+      h("p", null, frase),
+      h("footer", null, h("span", null, "Escala Móvel de Evidência · v0.3.0"), h("span", null, n + "/04")));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    h("div", { className: "cr" },
+      h("section", { className: "ld capa", "aria-label": "Capa" },
+        h("span", { className: "fio", "aria-hidden": "true" }),
+        h("div", { className: "k" }, h("i"), "Bastidores"),
+        h("h3", null, "Onde eu grifei meu próprio ", h("em", null, "instrumento")),
+        h("p", { style: { color: "var(--ice-100)" } }, "Quatro cores, quatro camadas: o que é matemática, o que é clínica, o que é versão e onde a ferramenta para."),
+        h("footer", null, h("span", null, "Dr Lucas HR · Iniciativa VIA"), h("span", null, "deslize →"))),
+      Lam("01", "formal", "Fundamento formal", "A auto-informação I(x) = −log₂ p(x) e a entropia binária descrevem surpresa e incerteza.", "Surpresa se mede. Consequência não. O valor da informação sai da utilidade esperada."),
+      Lam("02", "clinica", "Intuição clínica", "Decisão no fio da navalha exige evidência forte porque qualquer viés a inverte.", "A barra sobe pela margem até o limiar, não pela gravidade da doença."),
+      Lam("03", "governanca", "Base e governança", "Base canônica: v0.2.1 no Oráculo (Google Drive). Revisão v0.3.0: incerteza estocástica, valor da informação e envelope credal explícitos.", "Toda mudança tem versão, data e fonte."),
+      Lam("04", "etica", "Fronteira ética", "Instrumento de apoio ao raciocínio, não dispositivo médico.", "Sem validação prospectiva, sem prescrição. A phronesis continua sendo sua. CRM-SP 226836 | CRM-MG 109752.")));
+</script>
+</body>
+</html>

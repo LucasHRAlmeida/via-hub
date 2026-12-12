@@ -1,0 +1,13 @@
+<!-- @dsCard group="Status" height=64 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root"></div>
+<script>
+  var V = window.VIA, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"via-stage"}, h(V.StatusBadge,{status:"live"}), h(V.StatusBadge,{status:"beta"}), h(V.StatusBadge,{status:"reserved"})));
+</script>
+</body>
+</html>

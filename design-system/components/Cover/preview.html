@@ -1,0 +1,38 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Capa</title>
+<style>
+  html, body { margin: 0; background: var(--paper); }
+  .cv { position: relative; width: 960px; height: 300px; overflow: hidden; font-family: var(--font-sans); }
+  .cv svg { position: absolute; inset: 0; }
+  .a { fill: var(--navy-900); } .b { fill: var(--teal-500); } .c { fill: var(--green-500); } .d { fill: var(--ice-100); }
+  .fio-claro { stroke: var(--on-navy); stroke-opacity: .32; stroke-width: 1; fill: none; }
+  .fio-escuro { stroke: var(--navy-900); stroke-opacity: .3; stroke-width: 1; fill: none; }
+  .txt { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
+  .nome { margin: 0; color: var(--ink); font-size: 72px; line-height: .95; font-weight: 760; letter-spacing: -0.05em; }
+  .lema { margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.38; }
+</style></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root" class="cv">
+<svg viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+<!--
+  blocos: navy-900 208x304 (laje alta), teal-500 252x156, green-500 112x112, ice-100 124x184; vãos s-4 (16px), lados em múltiplos de s-4.
+  arranjo: uma laje alta à esquerda com três satélites à direita, sangrando topo, direita e base, tudo a partir de x=512.
+  padrão: os dois fios cruzados do BrandMark (35° e -20°, opacidade .24-.32) estendidos sobre os blocos; é o gesto que só a marca V tem.
+  escalas: cantos do recorte-folha radius-leaf-tight (4) e radius-lg (28) alternados, como os painéis 4/28 do hub.
+-->
+<defs>
+  <clipPath id="navy"><path d="M516,-28 H692 Q720,-28 720,0 V272 Q720,276 716,276 H540 Q512,276 512,248 V-24 Q512,-28 516,-28 Z"/><path d="M740,-28 H960 Q988,-28 988,0 V124 Q988,128 984,128 H764 Q736,128 736,100 V-24 Q736,-28 740,-28 Z"/></clipPath>
+  <clipPath id="clara"><path d="M740,144 H820 Q848,144 848,172 V252 Q848,256 844,256 H764 Q736,256 736,228 V148 Q736,144 740,144 Z"/><path d="M868,144 H960 Q988,144 988,172 V324 Q988,328 984,328 H892 Q864,328 864,300 V148 Q864,144 868,144 Z"/></clipPath>
+</defs>
+<path class="a" d="M516,-28 H692 Q720,-28 720,0 V272 Q720,276 716,276 H540 Q512,276 512,248 V-24 Q512,-28 516,-28 Z"/><path class="b" d="M740,-28 H960 Q988,-28 988,0 V124 Q988,128 984,128 H764 Q736,128 736,100 V-24 Q736,-28 740,-28 Z"/><path class="c" d="M740,144 H820 Q848,144 848,172 V252 Q848,256 844,256 H764 Q736,256 736,228 V148 Q736,144 740,144 Z"/><path class="d" d="M868,144 H960 Q988,144 988,172 V324 Q988,328 984,328 H892 Q864,328 864,300 V148 Q864,144 868,144 Z"/>
+<g class="fio-claro" clip-path="url(#navy)"><line x1="556" y1="300" x2="766" y2="0"/><line x1="652" y1="300" x2="862" y2="0"/><line x1="480" y1="196" x2="960" y2="21"/><line x1="480" y1="292" x2="960" y2="117"/></g>
+<g class="fio-escuro" clip-path="url(#clara)"><line x1="556" y1="300" x2="766" y2="0"/><line x1="652" y1="300" x2="862" y2="0"/><line x1="480" y1="196" x2="960" y2="21"/><line x1="480" y1="292" x2="960" y2="117"/></g>
+</svg>
+<div class="txt"><p class="nome">Iniciativa<br>VIA</p><p class="lema">Ciência e Tecnologia a serviço do Cuidado.</p></div>
+</div>
+<script>/* capa estática */</script>
+</body>
+</html>

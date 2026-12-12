@@ -1,0 +1,13 @@
+<!-- @dsCard group="Modo operacional" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<a href="/via-hub/" aria-label="Voltar ao Hub da Iniciativa VIA" style="font:12px system-ui;color:inherit;opacity:.6">Hub</a>
+<div id="root"></div>
+<script>
+  var V = window.VIA, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"via-stage",style:{alignItems:"stretch"}}, h(V.CostLevel,{level:0}), h(V.CostLevel,{level:1}), h(V.CostLevel,{level:2,label:"Transcrição em lote na API Gemini"}), h(V.CostLevel,{level:3})));
+</script>
+</body>
+</html>
