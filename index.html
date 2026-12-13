@@ -306,14 +306,14 @@
               <small class="nh-idx" data-i18n="nh.rev.idx">01 · Revista</small>
               <div class="nh-pills">
                 <span class="nh-pill nh-pill-rev" data-i18n="nh.rev.pill">Revista Eletrônica VIA</span>
-                <span class="nh-pill nh-pill-pause" data-i18n="nh.rev.status">Publicação em pausa</span>
+                <span class="nh-pill nh-pill-teal" data-i18n="nh.rev.status">Edição renovada no ar</span>
               </div>
               <h3 data-i18n="nh.rev.h3">Uma edição renovada, em texto e áudio</h3>
-              <p data-i18n="nh.rev.p">A Revista saiu do ar para voltar num formato que se possa ler ou escutar sem perder o caminho de volta às fontes.</p>
+              <p data-i18n="nh.rev.p">A Revista voltou, num formato que se pode ler ou escutar sem perder o caminho de volta às fontes.</p>
               <p class="nh-small" data-i18n="nh.rev.small">Fontes declaradas, correções à vista, revisão independente antes de publicar.</p>
               <div class="nh-actions">
                 <a class="nh-btn nh-btn-primary" href="revista/bastidores.html" data-i18n="nh.rev.b1">O que estamos preparando</a>
-                <a class="nh-btn nh-btn-ghost" href="revista/" data-i18n="nh.rev.b2">Ver o aviso de pausa</a>
+                <a class="nh-btn nh-btn-ghost" href="revista/" data-i18n="nh.rev.b2">Ler a edição renovada</a>
               </div>
             </div>
             <div class="nh-wall-mini" aria-hidden="true">
@@ -465,5 +465,25 @@
     <div style="margin-top:10px"><a href="https://iniciativa-via.com/via-hub/" style="color:#9edce8;text-decoration:none;font-weight:700">Iniciativa VIA</a> &nbsp;·&nbsp; <a href="https://iniciativa-via.com/via-hub/sobre/" style="color:#9edce8;text-decoration:none;font-weight:700">Sobre o fundador</a></div>
   </div>
 </aside>
+<script>
+(function(){
+  var T={
+    pt:{s:"Edição renovada no ar",p:"A Revista voltou, num formato que se pode ler ou escutar sem perder o caminho de volta às fontes.",b:"Ler a edição renovada"},
+    en:{s:"Renewed edition live",p:"The Magazine is back, in a format you can read or listen to without losing the path back to the sources.",b:"Read the renewed edition"}
+  };
+  var K={"nh.rev.status":"s","nh.rev.p":"p","nh.rev.b2":"b"};
+  function apply(){
+    var card=document.getElementById("revista");
+    if(!card)return;
+    var l=document.documentElement.lang==="en"?"en":"pt";
+    Object.keys(K).forEach(function(k){
+      var el=card.querySelector('[data-i18n="'+k+'"]');
+      if(el&&el.textContent!==T[l][K[k]])el.textContent=T[l][K[k]];
+    });
+  }
+  document.addEventListener("DOMContentLoaded",apply);
+  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
+</script>
 </body>
 </html>
