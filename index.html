@@ -312,7 +312,7 @@
               <p data-i18n="nh.rev.p">A Revista voltou, num formato que se pode ler ou escutar sem perder o caminho de volta às fontes.</p>
               <p class="nh-small" data-i18n="nh.rev.small">Fontes declaradas, correções à vista, revisão independente antes de publicar.</p>
               <div class="nh-actions">
-                <a class="nh-btn nh-btn-primary" href="revista/bastidores.html" data-i18n="nh.rev.b1">O que estamos preparando</a>
+                <a class="nh-btn nh-btn-primary" href="revista/bastidores.html" data-i18n="nh.rev.b1">Bastidores</a>
                 <a class="nh-btn nh-btn-ghost" href="revista/" data-i18n="nh.rev.b2">Ler a edição renovada</a>
               </div>
             </div>
@@ -468,10 +468,10 @@
 <script>
 (function(){
   var T={
-    pt:{s:"Edição renovada no ar",p:"A Revista voltou, num formato que se pode ler ou escutar sem perder o caminho de volta às fontes.",b:"Ler a edição renovada"},
-    en:{s:"Renewed edition live",p:"The Magazine is back, in a format you can read or listen to without losing the path back to the sources.",b:"Read the renewed edition"}
+    pt:{s:"Edição renovada no ar",p:"A Revista voltou, num formato que se pode ler ou escutar sem perder o caminho de volta às fontes.",a:"Bastidores",b:"Ler a edição renovada"},
+    en:{s:"Renewed edition live",p:"The Magazine is back, in a format you can read or listen to without losing the path back to the sources.",a:"Behind the scenes",b:"Read the renewed edition"}
   };
-  var K={"nh.rev.status":"s","nh.rev.p":"p","nh.rev.b2":"b"};
+  var K={"nh.rev.status":"s","nh.rev.p":"p","nh.rev.b1":"a","nh.rev.b2":"b"};
   function apply(){
     var card=document.getElementById("revista");
     if(!card)return;
