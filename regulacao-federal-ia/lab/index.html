@@ -43,7 +43,7 @@ main{max-width:1180px;margin:auto;padding:0 20px 60px}.grid{display:grid;grid-te
 <button class="secondary" type="button" onclick="preset('expired')">Abstenção · TTL expired</button>
 <button class="secondary" type="button" onclick="preset('queueExtreme')">Extremo absurdo · 20 d na fila</button>
 </div>
-<div id="queueBanner" class="callout" style="display:none;margin-top:14px;border-left-color:var(--red);background:#fdecec"></div>
+<div id="queueBanner" class="callout" style="display:none;margin-top:14px;border-left-color:var(--red);background:#fdecec;color:#5f1d1d"></div>
 </div>
 <div class="panel">
 <div class="row"><h2>2 · Necessidade × capacidade × tempo</h2><span id="status" class="pill">calculando</span></div>
@@ -316,9 +316,23 @@ function preset(id) {
   run();
 }
 
-need.addEventListener("change", run);
+// Recalculo automatico: qualquer campo editado atualiza os itens 2 e 3,
+// sem depender do botao. Campo numerico vazio nao recalcula (evita tratar
+// vazio como 0 no meio da digitacao); o botao continua chamando run().
+const FIELD_IDS = ["map", "lac", "bil", "hrs", "need", "missing", "mapFresh", "lacFresh", "daysInQueue"];
+const NUMERIC_IDS = ["map", "lac", "bil", "hrs", "daysInQueue"];
+function runIfComplete() {
+  const incomplete = NUMERIC_IDS.some((id) => document.getElementById(id).value.trim() === "");
+  if (!incomplete) run();
+}
+for (const id of FIELD_IDS) {
+  const el = document.getElementById(id);
+  el.addEventListener("input", runIfComplete);
+  el.addEventListener("change", runIfComplete);
+}
 updateHint();
 preset("anchor");
 </script>
 </body>
 </html>
+
