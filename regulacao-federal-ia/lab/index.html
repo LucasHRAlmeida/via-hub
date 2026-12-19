@@ -334,6 +334,9 @@ function runIfComplete() {
   if (daysInQueue.value.trim() !== "") {
     const syn = syndromeOf(need.value);
     showQueueBanner(+daysInQueue.value || 0, syn.queueEscalateDays, syn.label);
+  } else {
+    queueBanner.style.display = "none";
+    queueBanner.innerHTML = "";
   }
   statusEl.textContent = "INCOMPLETO · aguardando campo";
   statusEl.style.background = "#6a4a30";
