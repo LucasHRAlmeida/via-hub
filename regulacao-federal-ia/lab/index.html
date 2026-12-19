@@ -317,13 +317,25 @@ function preset(id) {
 }
 
 // Recalculo automatico: qualquer campo editado atualiza os itens 2 e 3,
-// sem depender do botao. Campo numerico vazio nao recalcula (evita tratar
-// vazio como 0 no meio da digitacao); o botao continua chamando run().
+// sem depender do botao. Campo numerico vazio nao recalcula o matching
+// (evita tratar vazio como 0 no meio da digitacao), mas o hint da sindrome
+// e o banner de fila acompanham a intervencao escolhida, e o status marca
+// o resultado exibido como incompleto/velho. O botao chama run() direto.
 const FIELD_IDS = ["map", "lac", "bil", "hrs", "need", "missing", "mapFresh", "lacFresh", "daysInQueue"];
 const NUMERIC_IDS = ["map", "lac", "bil", "hrs", "daysInQueue"];
 function runIfComplete() {
+  updateHint();
   const incomplete = NUMERIC_IDS.some((id) => document.getElementById(id).value.trim() === "");
-  if (!incomplete) run();
+  if (!incomplete) {
+    run();
+    return;
+  }
+  if (daysInQueue.value.trim() !== "") {
+    const syn = syndromeOf(need.value);
+    showQueueBanner(+daysInQueue.value || 0, syn.queueEscalateDays, syn.label);
+  }
+  status.textContent = "INCOMPLETO · aguardando campo";
+  status.style.background = "#6a4a30";
 }
 for (const id of FIELD_IDS) {
   const el = document.getElementById(id);
