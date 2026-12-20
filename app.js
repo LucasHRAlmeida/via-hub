@@ -778,8 +778,6 @@ const I18N_ATTR = { en: {
   "nh.cons.k": "Consultations and health advisory",
   "nh.cons.h2": "Medical care and advisory for institutions",
   "nh.cons.wa": "Book via WhatsApp",
-  "nh.cons.doc": "Book via Doctoralia ↗",
-  "nh.cons.canal": "Follow the VIA Channel on WhatsApp →",
   "nh.pf.parc.h": "Partnerships",
   "nh.pf.parc.p": "Institutions with a real problem, legitimate access to context and willingness to validate.",
   "nh.pf.parc.a": "Structure a proposal →",
@@ -847,4 +845,5 @@ injectLangToggle();
 }
 
 loadProjects();
+
 
