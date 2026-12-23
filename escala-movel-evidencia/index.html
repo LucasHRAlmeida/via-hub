@@ -1,894 +1,918 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
 <title>Escala Móvel de Evidência — Iniciativa VIA</title>
-<meta name="description" content="Instrumento de apoio ao raciocínio clínico: calcula o limiar de ação, explicita a incerteza estocástica e estima o valor da informação sob um envelope credal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --tinta:#0B2E4A;
-    --tinta-2:#3A5570;
-    --papel:#EDF1F5;
-    --carta:#FFFFFF;
-    --regua:#19A6C9; --regua-txt:#0E6E88;
-    --agir:#1F8A4C;
-    --limite:#C0761A;
-    --nao:#6B7C8C;
-    --linha:#D3DCE5;
-    --erro:#A32B1F;
-    --r:4px;
+    --bg:#eef3f4; --surface:#ffffff; --surface-2:#e8eff1; --surface-3:#f7fafb;
+    --border:#c9d6da; --border-soft:#dde7ea;
+    --text:#16282e; --muted:#51666e; --faint:#7b9098;
+    --primary:#0f4c5c; --primary-ink:#ffffff; --primary-soft:#dceef2;
+    --green:#1e7a3c; --green-bg:#e2f3e7; --green-mid:#57b877;
+    --red:#b3261e; --red-bg:#fbe7e5; --red-mid:#e08a85;
+    --amber:#9a6206; --amber-bg:#fdf0d3; --amber-mid:#e3b959;
+    --violet:#5b4b9e; --violet-bg:#ece8fa;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,50,62,.06),0 8px 28px rgba(15,50,62,.07);
+    --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0c1417; --surface:#142127; --surface-2:#1b2c34; --surface-3:#101c21;
+      --border:#2c424c; --border-soft:#23363f;
+      --text:#e6eff2; --muted:#a7bcc3; --faint:#7d969f;
+      --primary:#7cc4d8; --primary-ink:#0b222a; --primary-soft:#17333d;
+      --green:#6fd598; --green-bg:#14301f; --green-mid:#3d9c66;
+      --red:#ff9d97; --red-bg:#3a1d1b; --red-mid:#a34a45;
+      --amber:#f0c569; --amber-bg:#33270e; --amber-mid:#a67c2e;
+      --violet:#b7a8f5; --violet-bg:#241f42;
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 28px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
   body{
-    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    background:var(--papel);
-    color:var(--tinta);
-    line-height:1.5;
-    font-size:15px;
-    padding:20px 16px 48px;
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.55; padding:18px 14px calc(96px + var(--bottom-pad));
   }
-  .wrap{max-width:600px;margin:0 auto}
+  .wrap{max-width:1040px;margin:0 auto}
+  button,select,summary{font-family:inherit}
+  button,[role="button"],select,summary,a.btn{min-height:44px}
+  input[type="range"]{min-height:36px;width:100%;accent-color:var(--primary);cursor:pointer}
+  :focus-visible{outline:3px solid var(--amber-mid);outline-offset:2px;border-radius:6px}
 
-  .eyebrow{
-    font-family:"IBM Plex Mono",monospace;
-    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--tinta-2);margin-bottom:10px;
-  }
-  h1{
-    font-family:Spectral,Georgia,serif;
-    font-weight:600;font-size:30px;line-height:1.12;
-    letter-spacing:-.01em;margin-bottom:8px;
-  }
-  .lede{
-    font-family:Spectral,Georgia,serif;
-    font-size:16px;font-style:italic;color:var(--tinta-2);
-    margin-bottom:26px;max-width:46ch;
-  }
+  .topnav{margin-bottom:10px}
+  .topnav a{color:var(--primary);font-weight:700;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 2px}
+  .topnav a:hover{text-decoration:underline}
 
-  /* ---------- eixo de decisão (elemento-assinatura) ---------- */
-  .eixo{
-    background:var(--carta);border:1px solid var(--linha);
-    border-radius:var(--r);padding:20px 18px 16px;margin-bottom:14px;
+  header.hero{margin:4px 0 18px}
+  .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.9rem,5.4vw,2.7rem);line-height:1.08;margin:6px 0 8px;font-weight:700}
+  .subtitle{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(1rem,2.6vw,1.18rem);color:var(--muted);margin:0;max-width:44em}
+  .statute-pill{
+    display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:11px 14px;
+    background:var(--amber-bg);border:1px solid var(--amber-mid);border-radius:10px;
+    font-size:.84rem;color:var(--text);max-width:62em;
   }
-  .eixo-cab{
-    display:flex;justify-content:space-between;align-items:baseline;
-    margin-bottom:22px;gap:12px;flex-wrap:wrap;
-  }
-  .eixo-tit{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);
-  }
-  .conduta{
-    font-family:"IBM Plex Mono",monospace;font-weight:600;
-    font-size:13px;letter-spacing:.06em;text-transform:uppercase;
-  }
-  .conduta.sim{color:var(--agir)}
-  .conduta.nao{color:var(--nao)}
-  .conduta.borda{color:var(--limite)}
+  .statute-pill strong{color:var(--amber)}
+  .statute-pill .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--amber-mid);margin-top:6px}
 
-  .trilho{
-    position:relative;height:26px;margin:0 0 4px;background:transparent;
+  /* ---------- Presets ---------- */
+  .presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+  .presets span{font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .preset-btn{
+    border:1.5px solid var(--border);background:var(--surface);color:var(--text);
+    border-radius:999px;padding:9px 15px;font-size:.88rem;font-weight:700;cursor:pointer;
   }
-  .zona-nao{position:absolute;left:0;top:0;bottom:0;background:#DCE4EB;border-radius:2px 0 0 2px}
-  .zona-agir{position:absolute;top:0;bottom:0;right:0;background:rgba(31,138,76,.16);border-radius:0 2px 2px 0}
-  .regua-pt{
-    position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--regua);
-    transition:left .32s cubic-bezier(.4,0,.2,1);
-  }
-  .marca-p{
-    position:absolute;top:50%;width:14px;height:14px;border-radius:50%;
-    background:var(--tinta);border:2.5px solid var(--carta);
-    transform:translate(-50%,-50%);
-    transition:left .32s cubic-bezier(.4,0,.2,1);
-    box-shadow:0 0 0 1px var(--tinta);
-  }
-  .escala{
-    position:relative;height:36px;
-    font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--tinta-2);
-  }
-  .tick{position:absolute;transform:translateX(-50%);white-space:nowrap;padding-top:4px}
-  .tick.pt{color:var(--regua-txt);font-weight:600;top:0}
-  .tick.p{color:var(--tinta);font-weight:600;top:17px}
-  .extremos{
-    display:flex;justify-content:space-between;
-    font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--tinta-2);
-    border-top:1px solid var(--linha);padding-top:5px;
-  }
+  .preset-btn:hover{border-color:var(--primary)}
+  .preset-btn[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
 
-  .margem{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;
-    border-top:1px solid var(--linha);padding-top:12px;margin-top:6px;
-    color:var(--tinta-2);
+  /* ---------- Decision stage ---------- */
+  .stage{
+    background:var(--surface);border:1px solid var(--border);border-radius:18px;
+    box-shadow:var(--shadow);padding:20px 20px 16px;margin-bottom:20px;
   }
-  .margem b{color:var(--tinta);font-weight:600}
+  @media(min-width:960px){ .stage{position:sticky;top:10px;z-index:20} }
+  .stage-top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+  .badge-action{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:.95rem;letter-spacing:.01em}
+  .badge-treat{background:var(--green-bg);color:var(--green)}
+  .badge-wait{background:var(--red-bg);color:var(--red)}
+  .badge-action .arr{font-weight:800}
+  .summary-line{font-size:.9rem;color:var(--muted);margin-top:7px}
+  .summary-line strong{color:var(--text)}
+  .flip-line{font-size:.9rem;margin-top:4px;font-weight:600}
+  .robust{text-align:right;min-width:170px}
+  .robust .lab{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .robust .val{font-family:"Source Serif 4",Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--primary);line-height:1.15}
+  .robust .meter{display:flex;gap:4px;justify-content:flex-end;margin-top:5px}
+  .robust .meter i{width:30px;height:7px;border-radius:99px;background:var(--surface-2);display:block}
+  .robust .meter i.on-1{background:var(--green-mid)} .robust .meter i.on-2{background:var(--amber-mid)} .robust .meter i.on-3{background:var(--red-mid)}
 
-  /* ---------- barra de evidência ---------- */
-  .barra{
-    background:var(--tinta);color:#fff;border-radius:var(--r);
-    padding:18px;margin-bottom:24px;
-  }
-  .barra-rot{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;
-    letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px;
-  }
-  .barra-val{
-    font-family:Spectral,Georgia,serif;font-size:27px;font-weight:600;
-    line-height:1.1;margin-bottom:8px;
-  }
-  .barra-txt{font-size:13.5px;opacity:.92;line-height:1.45}
-  .trava{
-    margin-top:12px;padding:10px 12px;border-radius:3px;
-    background:rgba(192,118,26,.22);border-left:3px solid var(--limite);
-    font-size:12.5px;line-height:1.45;
-  }
+  /* The scale */
+  .scale-zone{margin:34px 4px 6px}
+  .scale-wrap{position:relative}
+  .scale-track{position:relative;height:30px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-soft);overflow:visible}
+  .scale-band{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--amber-mid) 0 6px,transparent 6px,transparent 12px);opacity:.5;border-radius:4px}
+  .scale-fill{position:absolute;top:0;bottom:0;border-radius:10px 0 0 10px;opacity:.28}
+  .scale-fill.treat{background:var(--green-mid)} .scale-fill.wait{background:var(--red-mid)}
+  .marker-th{position:absolute;top:-9px;bottom:-9px;width:4px;background:var(--red);border-radius:2px;transform:translateX(-50%);z-index:3}
+  .marker-th span{position:absolute;top:-27px;left:50%;transform:translateX(-50%);font-size:.76rem;font-weight:800;color:var(--red);white-space:nowrap}
+  .marker-pt{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--primary);border:4px solid var(--surface);box-shadow:0 2px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);z-index:4;cursor:grab;touch-action:none}
+  .marker-pt:active{cursor:grabbing}
+  .marker-pt span{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:.78rem;font-weight:800;color:var(--primary);white-space:nowrap}
+  .scale-ticks{display:flex;justify-content:space-between;font-size:.7rem;color:var(--faint);margin-top:30px;font-family:"IBM Plex Mono",monospace}
+  .scale-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:.8rem;color:var(--muted)}
+  .scale-legend b{color:var(--text)}
+  .swatch{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .sw-band{background:repeating-linear-gradient(45deg,var(--amber-mid) 0 4px,transparent 4px,transparent 8px);border:1px solid var(--amber-mid)}
+  .sw-th{background:var(--red)} .sw-pt{background:var(--primary);border-radius:50%;height:12px;width:12px}
+  .drag-hint{font-size:.8rem;color:var(--faint);margin-top:2px}
 
-  /* ---------- seções de eixo ---------- */
-  section{
-    background:var(--carta);border:1px solid var(--linha);
-    border-radius:var(--r);padding:18px;margin-bottom:14px;
-  }
-  .num{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--regua-txt);
-    margin-bottom:4px;
-  }
-  h2{
-    font-family:Spectral,Georgia,serif;font-size:19px;font-weight:600;
-    margin-bottom:4px;letter-spacing:-.005em;
-  }
-  .glosa{font-size:13px;color:var(--tinta-2);margin-bottom:18px;line-height:1.45}
+  .evidence-box{margin-top:14px;padding:13px 15px;border-radius:10px;background:var(--surface-3);border:1px solid var(--border-soft);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+  .evidence-box p{margin:0;font-size:.9rem;flex:1 1 320px}
+  .audit-chip{font-size:.82rem;font-weight:700;padding:7px 12px;border-radius:8px;background:var(--amber-bg);color:var(--amber);white-space:normal}
+  .audit-chip.done{background:var(--green-bg);color:var(--green)}
 
-  .campo{margin-bottom:18px}
-  .campo:last-child{margin-bottom:0}
-  label{display:block;font-size:13.5px;font-weight:500;margin-bottom:7px}
-  .dica{display:block;font-weight:400;font-size:12px;color:var(--tinta-2);margin-top:2px}
+  /* ---------- Formula anatomy ---------- */
+  .formula-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+  .formula-card h2{margin-top:0}
+  .balance{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:14px 0 6px}
+  @media(max-width:560px){.balance{grid-template-columns:1fr}.balance .vs{justify-self:center}}
+  .bal-side{border-radius:12px;padding:14px 16px}
+  .bal-b{background:var(--green-bg)} .bal-c{background:var(--red-bg)}
+  .bal-side .tag{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+  .bal-b .tag{color:var(--green)} .bal-c .tag{color:var(--red)}
+  .bal-side .big{font-family:"IBM Plex Mono",monospace;font-size:1.7rem;font-weight:600;line-height:1.2}
+  .bal-side .calc{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted);word-break:break-word}
+  .vs{align-self:center;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:1.3rem;color:var(--muted)}
+  .stackbar{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-top:12px}
+  .stackbar .seg-c{background:var(--red-mid);min-width:3px;transition:width .25s ease}
+  .stackbar .seg-b{background:var(--green-mid);flex:1;transition:width .25s ease}
+  .stack-labels{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:5px;flex-wrap:wrap;gap:4px}
+  .formula-line{font-family:"IBM Plex Mono",monospace;font-size:.92rem;background:var(--surface-3);border:1px solid var(--border-soft);border-radius:8px;padding:10px 13px;margin-top:12px;white-space:normal;word-break:break-word;line-height:1.7}
+  .formula-line b{color:var(--primary)}
 
-  select,textarea{
-    width:100%;font-family:inherit;font-size:14px;color:var(--tinta);
-    background:var(--carta);border:1px solid var(--linha);
-    border-radius:3px;padding:9px 10px;
-  }
-  select{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%233A5570' d='M0 0h10L5 6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
-  textarea{resize:vertical;min-height:64px;line-height:1.45}
-  select:focus,textarea:focus,input:focus{outline:2px solid var(--regua);outline-offset:1px}
+  /* ---------- Cards & controls ---------- */
+  .grid-2{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:18px}
+  @media(min-width:820px){.grid-2{grid-template-columns:1fr 1fr}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+  .grid-2 .card{margin-bottom:0}
+  .axis-tag{font-size:.7rem;font-weight:800;letter-spacing:.09em;color:var(--primary);text-transform:uppercase}
+  h2{font-family:"Source Serif 4",Georgia,serif;margin:3px 0 6px;font-size:1.32rem;line-height:1.2}
+  h3{font-size:1rem;margin:20px 0 8px}
+  .card-desc{font-size:.9rem;color:var(--muted);margin:0 0 16px}
+  .control-group{margin-bottom:18px}
+  .control-group:last-child{margin-bottom:0}
+  .control-header{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;font-weight:700;margin-bottom:2px}
+  .control-header .val{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--primary);white-space:nowrap}
+  .control-help{font-size:.8rem;color:var(--muted);margin-bottom:4px}
+  .impact{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:2px}
+  .impact i{display:block;height:100%;border-radius:99px;transition:width .2s ease}
+  .impact-b i{background:var(--green-mid)} .impact-c i{background:var(--red-mid)} .impact-p i{background:var(--primary)}
+  select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.95rem;background:var(--surface);color:var(--text)}
+  textarea{min-height:74px;resize:vertical;line-height:1.5}
+  .row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{border:1.5px solid var(--primary);background:var(--primary);color:var(--primary-ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.88rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .btn.ghost{background:transparent;color:var(--primary)}
+  .btn:hover{opacity:.9}
 
-  input[type=range]{
-    width:100%;-webkit-appearance:none;appearance:none;background:transparent;
-    margin:6px 0 2px;
-  }
-  input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--linha);border-radius:2px}
-  input[type=range]::-moz-range-track{height:3px;background:var(--linha);border-radius:2px}
-  input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none;width:19px;height:19px;border-radius:50%;
-    background:var(--tinta);margin-top:-8px;cursor:pointer;border:none;
-  }
-  input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--tinta);cursor:pointer;border:none}
-  .leitura{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--tinta-2);
-  }
-  .leitura b{color:var(--tinta);font-weight:600;font-size:13px}
+  /* ---------- Uncertainty map ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:16px 0 4px}
+  .kpi{background:var(--surface-3);border:1px solid var(--border-soft);border-radius:10px;padding:12px 13px}
+  .kpi-label{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .kpi-val{font-family:"IBM Plex Mono",monospace;font-size:1.22rem;font-weight:600;margin-top:3px}
+  .kpi-sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .viz-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px}
+  @media(min-width:900px){.viz-grid{grid-template-columns:1.25fr 1fr}}
+  .viz-box{border:1px solid var(--border-soft);border-radius:12px;padding:14px 16px;background:var(--surface-3)}
+  .viz-box h3{margin:0 0 4px;font-size:.95rem;font-family:"Public Sans",sans-serif;font-weight:800}
+  .viz-box .hint{font-size:.8rem;color:var(--muted);margin:0 0 10px}
+  .viz-box svg{width:100%;height:auto;display:block}
+  .waffle{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:340px}
+  .waffle i{aspect-ratio:1;border-radius:4px;background:var(--surface-2);display:block}
+  .waffle i.t{background:var(--green-mid)} .waffle i.w{background:var(--red-mid)}
+  .waffle-legend{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+  .interval-row{margin:13px 0}
+  .interval-row .lab{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;gap:8px}
+  .interval-row .lab .rng{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--primary)}
+  .interval-track{position:relative;height:16px;background:var(--surface-2);border-radius:99px;margin-top:5px}
+  .interval-bar{position:absolute;top:0;bottom:0;border-radius:99px}
+  .interval-dot{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2.5px solid var(--surface)}
+  .callout{border-radius:10px;padding:13px 15px;font-size:.9rem;margin-top:16px}
+  .callout.dom{background:var(--green-bg);color:var(--text)}
+  .callout.indet{background:var(--amber-bg);color:var(--text)}
+  .callout strong{display:block;margin-bottom:2px}
 
-  .check{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px;font-size:13.5px;line-height:1.4}
-  .check:last-child{margin-bottom:0}
-  .check input{margin-top:2px;width:17px;height:17px;flex:none;accent-color:var(--tinta)}
-  .check label{margin:0;font-weight:400}
+  .sens-list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:9px}
+  .sens-list li{background:var(--surface-3);border:1px solid var(--border-soft);border-radius:9px;padding:10px 12px;font-size:.88rem}
+  .sens-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .pill{font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em}
+  .pill-decide{background:var(--red-bg);color:var(--red)}
+  .pill-modula{background:var(--surface-2);color:var(--muted)}
+  .sens-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:8px;background:var(--surface-2)}
+  .sens-bar .t{background:var(--green-mid)} .sens-bar .w{background:var(--red-mid)}
+  .sens-cap{font-size:.76rem;color:var(--muted);margin-top:4px}
 
-  .pend{border:1px solid var(--limite);background:rgba(192,118,26,.07)}
-  .selo{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;
-    text-transform:uppercase;padding:3px 8px;border-radius:2px;display:inline-block;
-  }
-  .selo.ok{background:rgba(31,138,76,.14);color:var(--agir)}
-  .selo.falta{background:rgba(192,118,26,.16);color:var(--limite)}
+  /* ---------- Audit ---------- */
+  .audit-progress{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+  .audit-progress .track{flex:1;height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+  .audit-progress .track i{display:block;height:100%;background:var(--green-mid);border-radius:99px;transition:width .3s ease}
+  .audit-progress .txt{font-size:.85rem;font-weight:700;white-space:nowrap}
+  .checkbox-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .checkbox-item{display:flex;align-items:flex-start;gap:11px;font-size:.92rem;cursor:pointer;padding:10px 10px;border-radius:9px;border:1px solid transparent}
+  .checkbox-item:hover{background:var(--surface-3)}
+  .checkbox-item input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--primary);flex:none;cursor:pointer}
+  .checkbox-item:has(input:checked){border-color:var(--border-soft);background:var(--surface-3)}
 
-  /* ---------- sensibilidade ---------- */
-  .sens{list-style:none;font-size:13.5px}
-  .sens li{
-    padding:9px 0;border-bottom:1px solid var(--linha);
-    display:flex;gap:10px;align-items:baseline;
-  }
-  .sens li:last-child{border-bottom:none}
-  .sens .tag{
-    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;
-    text-transform:uppercase;flex:none;width:58px;padding-top:2px;
-  }
-  .sens .decide{color:var(--regua-txt);font-weight:600}
-  .sens .modula{color:var(--limite);font-weight:600}
-  .sens .inerte{color:var(--nao)}
+  /* ---------- Guide ---------- */
+  details{border:1px solid var(--border-soft);border-radius:10px;padding:4px 16px;margin-top:10px;background:var(--surface-3)}
+  summary{font-weight:800;cursor:pointer;color:var(--primary);font-size:.96rem;padding:10px 0;display:flex;align-items:center}
+  .math-explain{font-size:.92rem;padding-bottom:8px}
+  .math-explain p{margin:10px 0}
+  code{font-family:"IBM Plex Mono",monospace;background:var(--surface-2);padding:2px 6px;border-radius:5px;font-size:.84rem}
+  .unc-types{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 4px}
+  @media(min-width:700px){.unc-types{grid-template-columns:1fr 1fr}}
+  .unc-type{border-radius:11px;padding:14px 16px;font-size:.89rem}
+  .unc-type h4{margin:0 0 5px;font-size:.92rem}
+  .unc-type p{margin:0}
+  .unc-alea{background:var(--violet-bg)} .unc-epi{background:var(--primary-soft)}
 
-  .calib-veredito{
-    margin-bottom:12px;padding:12px 14px;border-radius:3px;
-    border-left:3px solid var(--regua);background:rgba(25,166,201,.08);
-    font-size:13px;line-height:1.5;color:var(--tinta);
+  .refs{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
+  .refs li{background:var(--surface-3);border:1px solid var(--border-soft);border-radius:9px;padding:11px 13px;font-size:.89rem}
+  .refs .what{font-weight:800;color:var(--primary);display:block;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+  .declared{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  @media(min-width:700px){.declared{grid-template-columns:1fr 1fr}}
+  .declared .box{border:1px solid var(--border-soft);border-radius:11px;padding:13px 15px;background:var(--surface-3);font-size:.88rem}
+  .declared .box h4{margin:0 0 6px;font-size:.9rem}
+  .declared .box p{margin:0 0 6px} .declared .box p:last-child{margin-bottom:0}
+  .statute-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-top:22px;font-size:.86rem;color:var(--muted)}
+  .statute-box strong{color:var(--text)}
+  footer{text-align:center;font-size:.84rem;color:var(--muted);margin-top:24px;line-height:1.65}
+  footer a{color:var(--primary);font-weight:700}
+  .floating-faq{
+    position:fixed;right:16px;bottom:calc(16px + var(--bottom-pad));z-index:40;
+    background:var(--primary);color:var(--primary-ink);text-decoration:none;font-size:.86rem;font-weight:800;
+    padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(10,40,50,.35);display:inline-flex;align-items:center;min-height:44px;
   }
-  .calib-veredito.sensivel{
-    border-left-color:var(--limite);background:rgba(192,118,26,.08);
-  }
-  .calib-veredito.estavel{
-    border-left-color:var(--agir);background:rgba(31,138,76,.08);
-  }
-  .calib-nota{
-    margin-top:14px;padding-top:12px;border-top:1px solid var(--linha);
-    line-height:1.5;
-  }
-  .credal-grade{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
-    margin:12px 0 6px;
-  }
-  .credal-metrica{
-    min-width:0;padding:11px 12px;border:1px solid var(--linha);
-    border-radius:3px;background:var(--papel);
-  }
-  .credal-metrica span{
-    display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);
-    margin-bottom:4px;
-  }
-  .credal-metrica b{
-    display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;
-    line-height:1.35;overflow-wrap:anywhere;
-  }
-
-  details{margin-top:6px;border-top:1px solid var(--linha);padding-top:14px}
-  summary{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--tinta-2);cursor:pointer;
-  }
-  details p{font-size:13px;color:var(--tinta-2);margin-top:11px;line-height:1.55}
-  details code{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--papel);padding:1px 4px;border-radius:2px}
-
-  footer{
-    margin-top:30px;padding-top:18px;border-top:1px solid var(--linha);
-    font-size:12px;color:var(--tinta-2);line-height:1.6;
-  }
-  footer strong{color:var(--tinta);font-weight:600}
-  .aviso{
-    font-size:12px;color:var(--tinta-2);border-left:2px solid var(--linha);
-    padding-left:11px;margin-top:14px;line-height:1.55;
-  }
-  .bloco{
-    margin-top:16px;padding-top:14px;border-top:1px solid var(--linha);
-    font-size:12.5px;line-height:1.65;color:var(--tinta-2);
-  }
-  .bloco strong{color:var(--tinta);font-weight:600}
-
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none!important;animation:none!important}
-  }
-  @media (max-width:420px){
-    .credal-grade{grid-template-columns:1fr}
+  .floating-faq:hover{opacity:.92}
+  @media(max-width:640px){
+    /* No celular o botão não flutua: em fluxo, após o rodapé, nunca cobre a régua nem os controles. */
+    .floating-faq{position:static;display:flex;justify-content:center;margin:20px 4px 0;font-size:.86rem;padding:12px 18px;min-height:44px}
   }
 </style>
-<link rel="stylesheet" href="../assets/via-return.css">
-<link rel="stylesheet" href="faq-widget.css">
-<script src="faq-content.js" defer></script>
-<script src="faq-engine.js" defer></script>
-<script src="faq-widget.js" defer></script>
 </head>
 <body>
-<nav class="via-hub-return-nav" aria-label="Navegação institucional"><a href="https://iniciativa-via.com/via-hub/" aria-label="Voltar ao VIA Hub"><span aria-hidden="true">←</span> Voltar ao VIA Hub</a></nav>
 <div class="wrap">
 
-  <p class="eyebrow">Iniciativa VIA · Instrumento 01</p>
-  <h1>Escala Móvel de Evidência</h1>
-  <p class="lede">O limiar não é uma propriedade da evidência. É uma propriedade da decisão que a evidência serve.</p>
+  <nav class="topnav"><a href="https://iniciativa-via.com/via-hub/">← Voltar ao VIA Hub</a></nav>
 
-  <!-- ============ EIXO DE DECISÃO ============ -->
-  <div class="eixo" id="eixo-decisao">
-    <div class="eixo-cab">
-      <span class="eixo-tit">Eixo de decisão</span>
-      <span class="conduta" id="conduta">—</span>
+  <header class="hero">
+    <div class="eyebrow">Iniciativa VIA · Instrumento 01 · v0.3.1</div>
+    <h1>Escala Móvel de Evidência</h1>
+    <p class="subtitle">O limiar não é uma propriedade da evidência. É uma propriedade da decisão que a evidência serve.</p>
+    <div class="statute-pill">
+      <span class="dot" aria-hidden="true"></span>
+      <div><strong>Protótipo metodológico — beta exploratório.</strong> Instrumento pedagógico e de auditoria cognitiva. Não é dispositivo médico (SaMD), não prescreve e não substitui o juízo clínico. Os números abaixo reagem ao caso que você montar — explore, não obedeça.</div>
     </div>
+  </header>
 
-    <div class="trilho" role="img" aria-labelledby="trilhoDesc">
-      <div class="zona-nao" id="zonaNao"></div>
-      <div class="zona-agir" id="zonaAgir"></div>
-      <div class="regua-pt" id="reguaPt"></div>
-      <div class="marca-p" id="marcaP"></div>
-    </div>
-
-    <div class="escala">
-      <span class="tick pt" id="tickPt">↑ limiar</span>
-      <span class="tick p" id="tickP">● paciente</span>
-    </div>
-    <div class="extremos"><span>0%</span><span>100%</span></div>
-
-    <p class="margem" id="trilhoDesc">
-      Limiar de ação <b id="vPt">—</b> · probabilidade pré-teste <b id="vP">—</b> · margem <b id="vMargem">—</b>
-    </p>
+  <!-- PRESETS DIDÁTICOS -->
+  <div class="presets" role="group" aria-label="Casos de exemplo">
+    <span>Experimente um caso:</span>
+    <button class="preset-btn" data-preset="padrao" aria-pressed="true">Caso auditado (padrão)</button>
+    <button class="preset-btn" data-preset="limiar" aria-pressed="false">Perto do limiar</button>
+    <button class="preset-btn" data-preset="iatro" aria-pressed="false">Iatrogenia pesada</button>
+    <button class="preset-btn" data-preset="critico" aria-pressed="false">Janela crítica</button>
   </div>
 
-  <!-- ============ BARRA DE EVIDÊNCIA ============ -->
-  <div class="barra" id="barra-evidencia">
-    <p class="barra-rot">Robustez de evidência exigida</p>
-    <p class="barra-val" id="barraVal">—</p>
-    <p class="barra-txt" id="barraTxt">Preencha os eixos abaixo.</p>
-    <div class="trava" id="trava" hidden></div>
+  <!-- PAINEL DE DECISÃO -->
+  <section class="stage" aria-live="polite" aria-label="Painel da decisão">
+    <div class="stage-top">
+      <div>
+        <span id="badge-action" class="badge-action badge-treat">ACIMA DO LIMIAR <span class="arr">→</span> TRATAR</span>
+        <div class="summary-line" id="summary-line">Limiar de ação <strong>4,5%</strong> · probabilidade pré-teste <strong>40%</strong> · margem <strong>+35,5 pontos</strong></div>
+        <div class="flip-line" id="flip-line"></div>
+      </div>
+      <div class="robust">
+        <div class="lab">Robustez de evidência exigida</div>
+        <div class="val" id="evidence-display">Intermediária</div>
+        <div class="meter" aria-hidden="true"><i id="m1"></i><i id="m2"></i><i id="m3"></i></div>
+      </div>
+    </div>
+
+    <div class="scale-zone">
+      <div class="scale-wrap" id="scale-wrap">
+        <div class="scale-track" id="scale-track">
+          <div class="scale-band" id="scale-band"></div>
+          <div class="scale-fill treat" id="scale-fill"></div>
+          <div class="marker-th" id="marker-th"><span id="label-th">↑ limiar 4,5%</span></div>
+          <div class="marker-pt" id="marker-pt" role="slider" aria-label="Probabilidade pré-teste do paciente" aria-valuemin="1" aria-valuemax="99" aria-valuenow="40" tabindex="0"><span id="label-pt">● paciente 40%</span></div>
+        </div>
+      </div>
+      <div class="scale-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <div class="scale-legend">
+        <span><i class="swatch sw-th"></i><b>Limiar</b> — onde a balança empata</span>
+        <span><i class="swatch sw-band"></i><b>Faixa listrada</b> — quanto o limiar pode se mover quando os pesos arbitrados variam (envelope credal)</span>
+        <span><i class="swatch sw-pt"></i><b>Paciente</b> — arraste o círculo para mudar a probabilidade</span>
+      </div>
+      <p class="drag-hint">Dica: arraste o círculo do paciente sobre a régua — ou use as setas do teclado com ele selecionado — e veja a decisão virar ao cruzar a faixa da incerteza.</p>
+    </div>
+
+    <div class="evidence-box">
+      <p id="evidence-guidance">Exija evidência observacional de boa qualidade, diretriz explícita ou experiência consolidada. A margem tolera erro moderado, não erro sistemático.</p>
+      <span class="audit-chip" id="audit-chip">Auditoria pendente — robustez baixa retida até completar o Eixo 4</span>
+    </div>
+  </section>
+
+  <!-- ANATOMIA DA FÓRMULA -->
+  <section class="formula-card" aria-label="Anatomia da fórmula do limiar">
+    <div class="axis-tag">A balança de Pauker &amp; Kassirer</div>
+    <h2>Por que o limiar é este — e não outro</h2>
+    <p class="card-desc" style="margin-bottom:0">O limiar compara duas pilhas de consequências. Quanto maior o benefício de acertar (<b>B</b>) em relação ao custo de errar (<b>C</b>), menor a probabilidade que basta para agir. A probabilidade do paciente <em>não</em> entra na fórmula: ela é a régua que encostamos na marca.</p>
+    <div class="balance">
+      <div class="bal-side bal-b">
+        <div class="tag">B — Benefício líquido de tratar quem tem</div>
+        <div class="big" id="big-b">52,5 u</div>
+        <div class="calc" id="calc-b">70 (dano) × 1,5 (irreversib.) × 50% (eficácia)</div>
+      </div>
+      <div class="vs">contra</div>
+      <div class="bal-side bal-c">
+        <div class="tag">C — Custo de tratar quem não tem</div>
+        <div class="big" id="big-c">2,5 u</div>
+        <div class="calc" id="calc-c">25 (dano) × 1,0 (irreversib.) × 10% (frequência)</div>
+      </div>
+    </div>
+    <div class="stackbar" aria-hidden="true"><div class="seg-c" id="seg-c"></div><div class="seg-b" id="seg-b"></div></div>
+    <div class="stack-labels"><span id="seg-c-lab">C ocupa 4,5% da balança → é o limiar</span><span id="seg-b-lab">B ocupa 95,5%</span></div>
+    <div class="formula-line" id="formula-line">Pt = C / (C + B) = 2,5 / (2,5 + 52,5) = <b>4,5%</b> &nbsp;·&nbsp; ΔU do paciente = p·B − (1−p)·C = <b>+20,0 u</b></div>
+  </section>
+
+  <!-- EIXOS 1 E 2 -->
+  <div class="grid-2">
+    <section class="card">
+      <div class="axis-tag">Eixo 1</div>
+      <h2>Dano evitável</h2>
+      <p class="card-desc">O que se deixa de perder quando se trata quem de fato tem a condição. Alimenta o lado <b>B</b> da balança.</p>
+      <div class="control-group">
+        <div class="control-header"><span>Magnitude do dano se nada for feito</span><span class="val" id="val-dano-evit">70 / 100</span></div>
+        <div class="control-help">0 = nenhuma; 100 = morte ou perda funcional máxima.</div>
+        <input type="range" id="in-dano-evit" min="1" max="100" value="70" aria-label="Magnitude do dano evitável" />
+        <div class="impact impact-b"><i id="imp-dano-evit"></i></div>
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Reversibilidade do dano da doença</span></div>
+        <div class="control-help">Peso arbitrado — um dos parâmetros que o envelope credal estressa depois.</div>
+        <select id="in-irrev-doenca" aria-label="Reversibilidade do dano da doença">
+          <option value="1.0">Reversível / tempo tolerável (1,0×)</option>
+          <option value="1.5" selected>Parcialmente irreversível (1,5×)</option>
+          <option value="2.0">Irreversível / janela crítica (2,0×)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Eficácia da intervenção</span><span class="val" id="val-eficacia">Evita 50% do dano</span></div>
+        <input type="range" id="in-eficacia" min="5" max="100" step="5" value="50" aria-label="Eficácia da intervenção" />
+        <div class="impact impact-b"><i id="imp-eficacia"></i></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="axis-tag">Eixo 2</div>
+      <h2>Dano causado</h2>
+      <p class="card-desc">O que se impõe a quem <em>não</em> tem a condição e recebe a conduta assim mesmo. Alimenta o lado <b>C</b> da balança.</p>
+      <div class="control-group">
+        <div class="control-header"><span>Magnitude do dano iatrogênico</span><span class="val" id="val-dano-iatro">25 / 100</span></div>
+        <div class="control-help">Mesma escala do Eixo 1 — é essa comensurabilidade que torna o limiar calculável.</div>
+        <input type="range" id="in-dano-iatro" min="1" max="100" value="25" aria-label="Magnitude do dano iatrogênico" />
+        <div class="impact impact-c"><i id="imp-dano-iatro"></i></div>
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Reversibilidade do dano iatrogênico</span></div>
+        <div class="control-help">Iatrogenia irreversível também pesa na robustez exigida, além da balança.</div>
+        <select id="in-irrev-iatro" aria-label="Reversibilidade do dano iatrogênico">
+          <option value="1.0" selected>Reversível / manejável (1,0×)</option>
+          <option value="1.5">Parcialmente irreversível (1,5×)</option>
+          <option value="2.0">Irreversível / permanente (2,0×)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Frequência do dano iatrogênico</span><span class="val" id="val-freq-iatro">10% dos expostos</span></div>
+        <input type="range" id="in-freq-iatro" min="1" max="100" value="10" aria-label="Frequência do dano iatrogênico" />
+        <div class="impact impact-c"><i id="imp-freq-iatro"></i></div>
+      </div>
+    </section>
   </div>
 
-  <!-- ============ EIXO 1 ============ -->
-  <section>
-    <p class="num">Eixo 1</p>
-    <h2 id="dano-evitavel">Dano evitável</h2>
-    <p class="glosa">O que se deixa de perder quando se trata quem de fato tem a condição.</p>
-
-    <div class="campo">
-      <label for="danoDoenca">Magnitude do dano se nada for feito
-        <span class="dica">Escala comum de perda: 0 = nenhuma; 100 = morte ou perda funcional máxima.</span>
-      </label>
-      <input type="range" id="danoDoenca" min="0" max="100" step="5" value="70" aria-describedby="lDanoDoenca">
-      <p class="leitura" id="lDanoDoenca">Perda: <b>70</b>/100</p>
-    </div>
-
-    <div class="campo">
-      <label for="irrevDoenca">Reversibilidade do dano da <em>doença</em></label>
-      <select id="irrevDoenca">
-        <option value="1">Reversível — recupera-se com tratamento tardio</option>
-        <option value="1.5" selected>Parcialmente reversível — sequela provável</option>
-        <option value="2">Irreversível — a janela não retorna</option>
-      </select>
-    </div>
-
-    <div class="campo">
-      <label for="eficacia">Eficácia da intervenção
-        <span class="dica">Fração do dano que a conduta evita quando a hipótese está certa.</span>
-      </label>
-      <input type="range" id="eficacia" min="5" max="95" step="5" value="50" aria-describedby="lEficacia">
-      <p class="leitura" id="lEficacia">Evita <b>50</b>% do dano</p>
+  <!-- EIXO 3 -->
+  <section class="card">
+    <div class="axis-tag">Eixo 3</div>
+    <h2>Posição e janela</h2>
+    <p class="card-desc">Onde este paciente está em relação ao limiar — e quanto tempo resta para melhorar a informação antes de decidir.</p>
+    <div class="grid-2" style="margin-bottom:0">
+      <div class="control-group">
+        <div class="control-header"><span>Probabilidade pré-teste da hipótese</span><span class="val" id="val-prob-pre">40%</span></div>
+        <div class="control-help">É o círculo azul na régua lá de cima. Mova aqui ou arraste lá.</div>
+        <input type="range" id="in-prob-pre" min="1" max="99" value="40" aria-label="Probabilidade pré-teste" />
+        <div class="impact impact-p"><i id="imp-prob-pre"></i></div>
+        <div class="row-btns">
+          <button class="btn ghost" id="btn-sweep" type="button">▶ Varrer a probabilidade de 1% a 99%</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Janela de decisão</span></div>
+        <div class="control-help">A janela não move o limiar: ela muda quanta evidência se exige para confiar nele.</div>
+        <select id="in-janela" aria-label="Janela de decisão">
+          <option value="0.10" selected>Ampla — há tempo para testar sem perda (+0,10)</option>
+          <option value="-0.10">Moderada — demora cobra custo clínico (−0,10)</option>
+          <option value="-0.25">Crítica — esperar equivale a não agir (−0,25)</option>
+        </select>
+      </div>
     </div>
   </section>
 
-  <!-- ============ EIXO 2 ============ -->
-  <section>
-    <p class="num">Eixo 2</p>
-    <h2 id="dano-causado">Dano causado</h2>
-    <p class="glosa">O que se impõe a quem <em>não</em> tem a condição e recebe a conduta assim mesmo.</p>
+  <!-- MAPA DA INCERTEZA -->
+  <section class="card" id="secao-incerteza">
+    <div class="axis-tag">Valor da informação · Inferência imprecisa</div>
+    <h2>O mapa da incerteza</h2>
+    <p class="card-desc">Um número só esconde o quanto dele é convenção. Aqui, os pesos arbitrados (irreversibilidade, margem plena, janela) viram uma <strong>família de cenários</strong>: 81 estados possíveis cruzados com 81 vértices de crença (rede credal de Cozman, 3⁴ × 3⁴). A pergunta deixa de ser “qual é o valor?” e passa a ser “a decisão sobrevive a todos eles?”.</p>
 
-    <div class="campo">
-      <label for="danoIatro">Magnitude do dano iatrogênico
-        <span class="dica">Mesma escala do Eixo 1 — é a comensurabilidade que torna o limiar calculável.</span>
-      </label>
-      <input type="range" id="danoIatro" min="0" max="100" step="5" value="25" aria-describedby="lDanoIatro">
-      <p class="leitura" id="lDanoIatro">Perda: <b>25</b>/100</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Dominância credal</div><div class="kpi-val" id="credal-dom">Tratar domina</div><div class="kpi-sub" id="credal-dom-sub">a mesma conduta vence em todos os vértices</div></div>
+      <div class="kpi"><div class="kpi-label">P(Tratar | revelado)</div><div class="kpi-val" id="credal-ptreat">100,0%</div><div class="kpi-sub">intervalo sobre os 81 vértices</div></div>
+      <div class="kpi"><div class="kpi-label">P(Inverter decisão)</div><div class="kpi-val" id="credal-pinv">0,0%</div><div class="kpi-sub">chance de a calibração virar o jogo</div></div>
+      <div class="kpi"><div class="kpi-label">EVPPI da calibração</div><div class="kpi-val" id="credal-evppi">0,0000 u</div><div class="kpi-sub">quanto valeria saber os pesos exatos — máximo sobre vértices e misturas entre eles, escala 0–1</div></div>
+      <div class="kpi"><div class="kpi-label">P(Exigir evidência alta)</div><div class="kpi-val" id="credal-phigh">1,1–56,2%</div><div class="kpi-sub">a exigência, sim, balança</div></div>
+      <div class="kpi"><div class="kpi-label">Entropia da decisão H₂</div><div class="kpi-val" id="credal-h2">0,00 bit</div><div class="kpi-sub">0 = certeza total · 1 = cara-ou-coroa — máximo sobre vértices e misturas</div></div>
     </div>
 
-    <div class="campo">
-      <label for="irrevIatro">Reversibilidade do dano <em>iatrogênico</em></label>
-      <select id="irrevIatro">
-        <option value="1" selected>Reversível — suspende-se e cessa</option>
-        <option value="1.5">Parcialmente reversível</option>
-        <option value="2">Irreversível — não se desfaz</option>
-      </select>
+    <div class="viz-grid">
+      <div class="viz-box">
+        <h3>Nuvem credal — os 81 vértices</h3>
+        <p class="hint">Cada ponto é uma combinação de crenças sobre os pesos arbitrados. Horizontal: probabilidade de “tratar” vencer naquele vértice. Vertical: probabilidade de ele exigir evidência alta. Pontos colados num canto = decisão estável; nuvem espalhada = decisão refém da calibração.</p>
+        <svg id="scatter" viewBox="0 0 320 240" role="img" aria-label="Gráfico de dispersão dos 81 vértices credais"></svg>
+      </div>
+      <div class="viz-box">
+        <h3>Os 81 estados, um a um</h3>
+        <p class="hint">Cada quadrado é uma combinação concreta dos pesos (irreversibilidade da doença × da iatrogenia × margem plena × janela). Verde: nesse mundo, tratar vence. Vermelho: não tratar vence.</p>
+        <div class="waffle" id="waffle" aria-hidden="true"></div>
+        <div class="waffle-legend"><span><i class="swatch" style="background:var(--green-mid)"></i><b id="waffle-t">81</b>&nbsp;estados → tratar</span><span><i class="swatch" style="background:var(--red-mid)"></i><b id="waffle-w">0</b>&nbsp;estados → não tratar</span></div>
+
+        <h3 style="margin-top:20px">Intervalos, não pontos</h3>
+        <p class="hint">O que o envelope credal devolve é uma faixa. Faixa estreita = pouco depende da convenção; faixa larga = a convenção está decidindo por você.</p>
+        <div class="interval-row">
+          <div class="lab"><span>Limiar Pt entre os estados</span><span class="rng" id="rng-pt">—</span></div>
+          <div class="interval-track"><div class="interval-bar" id="bar-pt" style="background:var(--red-mid)"></div><div class="interval-dot" id="dot-pt" style="background:var(--red)"></div></div>
+        </div>
+        <div class="interval-row">
+          <div class="lab"><span>P(Tratar) entre os vértices</span><span class="rng" id="rng-ptreat">—</span></div>
+          <div class="interval-track"><div class="interval-bar" id="bar-ptreat" style="background:var(--green-mid)"></div><div class="interval-dot" id="dot-ptreat" style="background:var(--green)"></div></div>
+        </div>
+        <div class="interval-row">
+          <div class="lab"><span>P(Evidência alta) entre os vértices</span><span class="rng" id="rng-phigh">—</span></div>
+          <div class="interval-track"><div class="interval-bar" id="bar-phigh" style="background:var(--amber-mid)"></div><div class="interval-dot" id="dot-phigh" style="background:var(--amber)"></div></div>
+        </div>
+      </div>
     </div>
 
-    <div class="campo">
-      <label for="probIatro">Frequência do dano iatrogênico
-        <span class="dica">Proporção dos expostos que sofre o dano acima.</span>
-      </label>
-      <input type="range" id="probIatro" min="1" max="60" step="1" value="10" aria-describedby="lProbIatro">
-      <p class="leitura" id="lProbIatro">Ocorre em <b>10</b>% dos expostos</p>
-    </div>
+    <div class="callout dom" id="credal-callout"><strong>Leitura:</strong><span id="credal-callout-txt"></span></div>
+
+    <h3>O que faria a decisão virar? — sensibilidade fator a fator</h3>
+    <p class="card-desc" style="margin-bottom:0">Varremos um fator de cada vez, mantendo os demais. A barra mostra, na grade testada, em quantos valores tratar vence (verde) e em quantos perde (vermelho). Fator que atravessa a barra inteira em duas cores <b>decide</b>; fator de uma cor só apenas <b>modula</b> a margem.</p>
+    <ul class="sens-list" id="sens-list"></ul>
   </section>
 
-  <!-- ============ EIXO 3 ============ -->
-  <section>
-    <p class="num">Eixo 3</p>
-    <h2 id="posicao-janela">Posição e janela</h2>
-    <p class="glosa">Onde este paciente está em relação ao limiar, e quanto tempo resta para melhorar a informação.</p>
-
-    <div class="campo">
-      <label for="prob">Probabilidade pré-teste da hipótese</label>
-      <input type="range" id="prob" min="1" max="99" step="1" value="40" aria-describedby="lProb">
-      <p class="leitura" id="lProb"><b>40</b>% de chance de a hipótese estar certa</p>
-    </div>
-
-    <div class="campo">
-      <label for="janela">Janela de decisão
-        <span class="dica">Se a janela fecha, a alternativa a agir com evidência fraca não é agir com evidência forte — é não agir.</span>
-      </label>
-      <select id="janela">
-        <option value="0.10" selected>Ampla — dá tempo de buscar evidência melhor</option>
-        <option value="-0.10">Estreita — horas</option>
-        <option value="-0.25">Fechando agora — a espera já é uma escolha</option>
-      </select>
-    </div>
-  </section>
-
-  <!-- ============ EIXO 4 ============ -->
-  <section id="secAudit">
-    <p class="num">Eixo 4</p>
+  <!-- EIXO 4 -->
+  <section class="card">
+    <div class="axis-tag">Eixo 4</div>
     <h2>Auditoria do julgamento</h2>
-    <p class="glosa">Os três eixos acima auditam o conteúdo do risco. Este audita quem julga. Sem ele, a escala não libera o limiar baixo — porque limiar baixo significa agir sobre raciocínio, e raciocínio não auditado é apenas convicção.</p>
-
-    <div class="campo">
-      <label for="contra">Contraexemplo: descreva o cenário concreto em que esta conduta estaria errada
-        <span class="dica">Não vale "se o diagnóstico for outro". Vale um caso que você reconheceria à beira do leito.</span>
-      </label>
-      <textarea id="contra" placeholder="Neste paciente, a conduta estaria errada se…"></textarea>
+    <p class="card-desc">Sem este eixo, a escala não libera a robustez baixa — raciocínio não auditado é apenas convicção. Complete os cinco itens e veja o selo no painel da decisão mudar.</p>
+    <div class="audit-progress"><div class="track"><i id="audit-bar" style="width:0%"></i></div><span class="txt" id="audit-txt">0 de 5 itens</span></div>
+    <div class="control-group">
+      <div class="control-header"><span>Contraexemplo concreto à beira do leito em que esta conduta estaria errada:</span></div>
+      <textarea id="in-contraexemplo" placeholder="Ex.: paciente com dor torácica atípica cuja causa real é dissecção aórtica, onde anticoagular agrava a hemorragia…"></textarea>
+      <div class="control-help">Mínimo de 25 caracteres — um contraexemplo concreto, não uma frase genérica.</div>
     </div>
-
-    <div class="campo">
-      <label for="achado">Que achado, obtenível dentro da janela, mudaria sua conduta?
-        <span class="dica">Se a resposta honesta for "nenhum", a informação que falta é risco irrelevante — e a espera não se justifica por ela.</span>
-      </label>
-      <textarea id="achado" placeholder="Mudaria se…  /  Nenhum achado disponível a tempo mudaria."></textarea>
+    <div class="control-group">
+      <div class="control-header"><span>Que achado, obtenível dentro da janela, mudaria sua conduta?</span></div>
+      <textarea id="in-achado" placeholder="Ex.: dímero-D negativo em baixa probabilidade, ou angiotomografia em 30 min…"></textarea>
+      <div class="control-help">Mínimo de 15 caracteres — obtenível dentro da janela declarada no Eixo 3.</div>
     </div>
-
-    <div class="check">
-      <input type="checkbox" id="ck1">
-      <label for="ck1">Formulei o melhor argumento de quem discordaria — não a versão fraca dele.</label>
+    <div class="checkbox-list">
+      <label class="checkbox-item"><input type="checkbox" class="audit-check" /><span>Formulei o melhor argumento de quem discordaria — não a versão fraca dele.</span></label>
+      <label class="checkbox-item"><input type="checkbox" class="audit-check" /><span>Se o desfecho for ruim, minha explicação será distinguível de “azar”.</span></label>
+      <label class="checkbox-item"><input type="checkbox" class="audit-check" /><span>O limiar acima veio dos parâmetros que declarei, não da conduta que eu já pretendia adotar.</span></label>
     </div>
-    <div class="check">
-      <input type="checkbox" id="ck2">
-      <label for="ck2">Se o desfecho for ruim, minha explicação será distinguível de "azar".</label>
-    </div>
-    <div class="check">
-      <input type="checkbox" id="ck3">
-      <label for="ck3">O limiar acima veio dos parâmetros que declarei, não da conduta que eu já pretendia adotar.</label>
-    </div>
-
-    <p style="margin-top:16px"><span class="selo falta" id="seloAudit">Auditoria pendente</span></p>
   </section>
 
-  <!-- ============ SENSIBILIDADE DETERMINÍSTICA SECUNDÁRIA ============ -->
-  <section>
-    <p class="num">Diagnóstico secundário</p>
-    <h2 id="varredura">Varredura determinística univariada</h2>
-    <p class="glosa">Cada fator é testado em uma grade de três ou cinco valores, com os demais fixos. Isso serve para depuração, mas não percorre todos os valores, não representa a incerteza conjunta nem mede o valor da informação.</p>
-    <ul class="sens" id="sens"></ul>
-  </section>
+  <!-- GUIA -->
+  <section class="card" id="guia">
+    <div class="axis-tag">Guia acessível</div>
+    <h2>Entender os cálculos — sem pressa e sem modal</h2>
 
-  <!-- ============ INCERTEZA ESTOCÁSTICA E VALOR DA INFORMAÇÃO ============ -->
-  <section aria-labelledby="credalTitulo">
-    <p class="num">Valor da informação</p>
-    <h2 id="credalTitulo">Incerteza estocástica e envelope credal</h2>
-    <p class="glosa">Os multiplicadores são variáveis incertas, não constantes conhecidas. A enumeração propaga a incerteza conjunta; o envelope credal repete a análise sob uma família de distribuições admissíveis, evitando esconder a ignorância dentro de um único prior.</p>
-    <div class="calib-veredito" id="credalVeredito" role="status" aria-live="polite">Preparando extensão credal…</div>
-    <div class="credal-grade" aria-label="Resumo probabilístico da calibração">
-      <div class="credal-metrica"><span>Dominância credal</span><b id="credalAcao">—</b></div>
-      <div class="credal-metrica"><span>P(tratar | parâmetros revelados)</span><b id="credalTratar">—</b></div>
-      <div class="credal-metrica"><span>P(inverter a decisão pontual)</span><b id="credalVirar">—</b></div>
-      <div class="credal-metrica"><span>EVPPI da calibração</span><b id="credalEvppi">—</b></div>
-      <div class="credal-metrica"><span>P(exigir evidência alta)</span><b id="credalAlta">—</b></div>
-      <div class="credal-metrica"><span>Entropia de decisão H₂</span><b id="credalEntropia">—</b></div>
+    <div class="unc-types">
+      <div class="unc-type unc-alea">
+        <h4>Incerteza que se mede: a do paciente</h4>
+        <p>A probabilidade pré-teste e a entropia H₂ descrevem o acaso do mundo: mesmo com pesos perfeitos, não sabemos se <em>este</em> paciente tem a condição. Ela se reduz com informação clínica — exame, tempo, evolução.</p>
+      </div>
+      <div class="unc-type unc-epi">
+        <h4>Incerteza que se confessa: a do modelo</h4>
+        <p>Pesos como “irreversibilidade = 1,5×” são convenções de calibração, não medições. O envelope credal não finge resolvê-las: ele as varia todas e mostra se a decisão depende delas. É ignorância paramétrica tratada com honestidade, não com um prior único.</p>
+      </div>
     </div>
-    <ul class="sens" id="credalSens"></ul>
-    <p class="dica calib-nota">Modelo exploratório: 81 configurações extremas × 81 estados conjuntos, integrados exatamente. Máximos interiores de entropia e EVPPI também são calculados no fecho convexo. As distribuições e suportes são hipóteses de calibração, não dados observacionais. A extensão forte é o fecho convexo de produtos independentes dos quatro nós; misturas podem ser dependentes. O EVPPI refere-se à revelação conjunta dos parâmetros de calibração, não ao EVSI de um exame real.</p>
-  </section>
 
-  <!-- ============ PROCEDÊNCIA ============ -->
-  <section>
-    <p class="num">Procedência</p>
-    <h2 id="procedencia">De onde vêm os números</h2>
     <details open>
-      <summary>Modelo do limiar</summary>
-      <p>O limiar de ação segue o modelo de <a href="https://pubmed.ncbi.nlm.nih.gov/7366635/" target="_blank" rel="noopener">Pauker &amp; Kassirer</a> (<em>N Engl J Med</em> 1980;302:1109-17): <code>Pt = C / (C + B)</code>, onde <code>B</code> é o benefício líquido de tratar quem tem a condição e <code>C</code> é o custo líquido de tratar quem não tem. Aqui, <code>B = dano evitável × irreversibilidade da doença × eficácia</code> e <code>C = dano iatrogênico × irreversibilidade iatrogênica × frequência do dano</code>. A probabilidade pré-teste <strong>não entra no cálculo do limiar</strong>: ela é a grandeza que se compara a ele. Confundir as duas é o erro que este instrumento existe para não cometer.</p>
+      <summary>1 · Por que a probabilidade pré-teste não entra no cálculo do limiar?</summary>
+      <div class="math-explain">
+        <p>O limiar de Pauker &amp; Kassirer (<code>Pt = C / (C + B)</code>) é uma balança de consequências: quanto benefício líquido (<code>B</code>) se ganha ao acertar versus quanto custo iatrogênico (<code>C</code>) se paga ao errar. Se tratar um doente evita um dano grave (<code>B = 52,5</code>) e tratar um saudável causa pouco estrago (<code>C = 2,5</code>), basta uma chance mínima (<code>2,5 / 55 = 4,5%</code>) para agir. A probabilidade do paciente (<code>40%</code>) é a régua que comparamos contra essa marca — por isso ela fica de fora da fórmula e dentro da régua visual, onde você pode arrastá-la.</p>
+      </div>
     </details>
     <details>
-      <summary>Parâmetros arbitrados</summary>
-      <p>Três escolhas não derivam diretamente da literatura e ficam declaradas: os multiplicadores de irreversibilidade (1,0 / 1,5 / 2,0); a margem de 40 pontos percentuais tomada como plena robustez da decisão; e os ajustes da janela temporal (+0,10 / −0,10 / −0,25). São convenções de calibração, não achados. A análise probabilística trata esses coeficientes como incertos. Para cada nó, o conjunto credal é o fecho convexo das massas <code>(0,60; 0,30; 0,10)</code>, <code>(0,20; 0,60; 0,20)</code> e <code>(0,10; 0,30; 0,60)</code>. Os suportes são <code>(1; 1,5; 2)</code> para irreversibilidade, <code>(20; 40; 60)</code> para margem plena e <code>(ajuste−0,10; ajuste; ajuste+0,10)</code> para janela. Isso mede dependência do modelo; não valida valores, suportes ou priors.</p>
+      <summary>2 · O que são os 81 vértices do envelope credal?</summary>
+      <div class="math-explain">
+        <p>Em vez de fingir certeza com um único palpite para cada peso arbitrado, testamos <strong>3 distribuições de crença</strong> (otimista, central e conservadora) para cada um dos 4 parâmetros — <code>3⁴ = 81 vértices</code> — cruzadas contra <code>3⁴ = 81 estados</code> possíveis dos pesos. É a nuvem de pontos e a grade de quadrados do mapa da incerteza. Se a mesma conduta vence em todos, há <em>dominância credal</em>: a decisão não depende da convenção.</p>
+      </div>
     </details>
     <details>
-      <summary>Valor da informação e rede credal</summary>
-      <p>Para cada estado <code>θ</code> da calibração, a utilidade incremental de tratar é <code>ΔU(θ) = pB(θ) − (1−p)C(θ)</code>; não tratar é a referência zero. O valor esperado da informação perfeita parcial é <code>E[max(0, ΔU)] − max(0, E[ΔU])</code>. Assim, uma alta chance de mudar de decisão só importa quando a mudança também recupera utilidade — distinção proposta por <a href="https://pubmed.ncbi.nlm.nih.gov/9456214/" target="_blank" rel="noopener">Felli &amp; Hazen</a>. O grafo local é <code>M_doença → B → ΔU ← C ← M_iatro</code>, com <code>M_iatro</code>, margem plena e janela também apontando para a barra de evidência. A família de distribuições segue a noção de <a href="https://doi.org/10.1016/S0004-3702(00)00029-1" target="_blank" rel="noopener">rede credal de Cozman</a>; aqui ela é exploratória, não uma rede clínica validada.</p>
+      <summary>3 · Por que o EVPPI pode ser 0,0000 u enquanto P(Evidência alta) varia de 1,1% a 56,2%?</summary>
+      <div class="math-explain">
+        <p>O <strong>EVPPI</strong> (Valor Esperado da Informação Perfeita Parcial, Felli &amp; Hazen) mede quanto se ganharia se um oráculo revelasse os pesos exatos antes de decidir. Com margem enorme, saber os pesos não muda a ação — tratar vence em 100% dos cenários — e o ganho é zero. Mas a <em>exigência de evidência</em> depende de quão exigente é a “margem plena” (20, 40 ou 60 pontos), e por isso a barra de exigência balança mesmo quando a decisão não balança. Decisão estável ≠ exigência estável: o mapa mostra as duas coisas separadas, de propósito.</p>
+      </div>
     </details>
     <details>
-      <summary>Shannon: informação não é utilidade</summary>
-      <p>A auto-informação <code>I(x) = −log₂ p(x)</code> e a entropia binária descrevem surpresa e incerteza. Elas não atribuem consequências às ações. Por isso a interface mostra <code>H₂</code> como diagnóstico descritivo, mas usa utilidade esperada para o valor da informação. Sob o conjunto credal não há um único <code>p(x)</code>, e sim limites inferiores e superiores; a surpresa também deixa de ser pontual.</p>
-    </details>
-    <details>
-      <summary>Barra de evidência</summary>
-      <p>A robustez exigida é função da <em>margem</em> entre a probabilidade e o limiar, não da gravidade isolada. Decisão folgada tolera evidência fraca porque nenhuma correção plausível a inverteria; decisão no fio da navalha exige evidência forte porque qualquer viés a inverte. A irreversibilidade iatrogênica sobe a barra; a janela curta a desce.</p>
+      <summary>4 · Informação (Shannon) não é utilidade</summary>
+      <div class="math-explain">
+        <p>A entropia binária <code>H₂ = −p·log₂p − (1−p)·log₂(1−p)</code> mede surpresa estatística, sem saber se errar mata ou só causa náusea. Por isso H₂ entra aqui como termômetro descritivo da decisão, e quem governa a conduta é a <strong>utilidade esperada (ΔU)</strong> — a diferença entre as pilhas B e C ponderada pela probabilidade do paciente.</p>
+      </div>
     </details>
   </section>
+
+  <!-- PROCEDÊNCIA -->
+  <section class="card" id="procedencia">
+    <div class="axis-tag">Procedência</div>
+    <h2>De onde vêm a fórmula, os priors e os suportes</h2>
+    <p class="card-desc">Nada aqui é caixa-preta: cada peça do cálculo tem uma fonte publicada, e cada convenção de calibração está declarada abaixo — incluindo as que esta versão herdou da v0.3.0 por decisão do autor.</p>
+
+    <ul class="refs">
+      <li>
+        <span class="what">Limiar de decisão · Pt = C / (C + B) · ΔU</span>
+        Pauker SG, Kassirer JP. <em><a href="https://doi.org/10.1056/NEJM198005153022003">The threshold approach to clinical decision making</a>.</em> New England Journal of Medicine. 1980;302(20):1109–1117.
+      </li>
+      <li>
+        <span class="what">Valor da informação · EVPPI</span>
+        Felli JC, Hazen GB. <em><a href="https://doi.org/10.1177/0272989X9801800117">Sensitivity analysis and the expected value of perfect information</a>.</em> Medical Decision Making. 1998;18(1):95–109.
+      </li>
+      <li>
+        <span class="what">Inferência imprecisa · rede credal</span>
+        Cozman FG. <em><a href="https://doi.org/10.1016/S0004-3702(00)00029-1">Credal networks</a>.</em> Artificial Intelligence. 2000;120(2):199–233.
+      </li>
+      <li>
+        <span class="what">Entropia da decisão · H₂</span>
+        Shannon CE. <em><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">A mathematical theory of communication</a>.</em> Bell System Technical Journal. 1948;27(3):379–423.
+      </li>
+    </ul>
+
+    <div class="declared">
+      <div class="box">
+        <h4>Priors declarados — os 81 vértices (3⁴)</h4>
+        <p>Para cada um dos 4 parâmetros arbitrados, três distribuições de crença sobre o seu suporte:</p>
+        <p><code>otimista (0,60 · 0,30 · 0,10)</code><br /><code>central (0,20 · 0,60 · 0,20)</code><br /><code>conservadora (0,10 · 0,30 · 0,60)</code></p>
+        <p>São convenções de calibração para teste de estresse — não frequências observadas.</p>
+      </div>
+      <div class="box">
+        <h4>Suportes declarados — os 81 estados (3⁴)</h4>
+        <p>Irreversibilidade (doença e iatrogenia): <code>{1,0× · 1,5× · 2,0×}</code></p>
+        <p>Margem plena: <code>{20 · 40 · 60}</code> pontos</p>
+        <p>Janela: <code>{declarada − 0,10 · declarada · declarada + 0,10}</code></p>
+      </div>
+    </div>
+
+    <div class="box" style="border:1px solid var(--border-soft);border-radius:11px;padding:13px 15px;background:var(--surface-3);font-size:.88rem;margin-top:12px">
+      <h4 style="margin:0 0 6px;font-size:.9rem">Calibração herdada da v0.3.0 (mantida nesta v0.3.1)</h4>
+      <p style="margin:0">Limiares de robustez: <strong>Baixa ≥ 0,65</strong> e <strong>Intermediária ≥ 0,35</strong> (a barra mais estrita de 0,85/0,54 chegou a ser proposta e foi rejeitada pelo autor). Janela padrão: <strong>Ampla (+0,10)</strong>. ΔU na <strong>escala 0–1</strong> (B e C divididos por 100). EVPPI e H₂ reportados como <strong>máximos sobre os vértices e sobre misturas entre vértices</strong> — não apenas nos vértices puros. Auditoria do Eixo 4: contraexemplo ≥ 25 caracteres e achado ≥ 15 caracteres.</p>
+    </div>
+  </section>
+
+  <aside class="statute-box">
+    <strong>Estatuto do instrumento (v0.3.1 · beta exploratório):</strong> Protótipo Metodológico / Instrumento Exploratório de Apoio ao Raciocínio Clínico. Instrumento pedagógico e de auditoria cognitiva — <strong>não constitui dispositivo médico (SaMD)</strong>, não substitui o juízo clínico, não gera prescrição e não foi submetido a validação prospectiva assistencial. As distribuições e suportes da rede credal são hipóteses de calibração para análise de sensibilidade, não dados epidemiológicos observacionais. Candidato a validação retrospectiva e por simulação (vinhetas estruturadas, concordância interobservador) antes de qualquer uso assistencial formal. A <em>phronesis</em> continua sendo sua.
+  </aside>
 
   <footer>
-    <p><a href="explicacoes.html">Entender os cálculos — explicação completa e perguntas frequentes</a></p>
-    <noscript><p>O FAQ pode ser lido integralmente no link acima, sem JavaScript.</p></noscript>
-    Escala Móvel de Evidência · v0.3.0 · rascunho · 2026-08-25<br>
-    Base canônica: v0.2.1 no Oráculo (Google Drive). Revisão v0.3.0: incerteza estocástica, valor da informação e envelope credal explícitos.
-
-    <p class="aviso">Instrumento de apoio ao raciocínio, não dispositivo médico. Não substitui juízo clínico, não gera prescrição e não foi submetido a validação prospectiva. Os parâmetros são declarados pelo próprio usuário; a saída não é mais confiável que eles. A <em>phronesis</em> continua sendo sua.</p>
-
-    <p class="bloco">
-      <strong>Dr Lucas HR — Médico Generalista (FMRP-USP)</strong><br>
-      CRM-SP: 226836 | CRM-MG: 109752<br>
-      <strong>Iniciativa VIA — Vida Integrada e Autônoma</strong><br>
-      Ciência e Tecnologia a serviço do Cuidado.
-    </p>
+    Escala Móvel de Evidência · v0.3.1 · Representação visual da incerteza e envelope credal auditado (100,0% · EVPPI 0,0000 u · 1,1–56,2% no caso padrão).<br />
+    <strong>Dr Lucas HR Almeida</strong> — Médico Generalista (FMRP-USP) · CRM-SP: 226836 | CRM-MG: 109752<br />
+    Iniciativa VIA — Vida Integrada e Autônoma · “Ciência e Tecnologia a serviço do Cuidado” · <a href="https://iniciativa-via.com/via-hub/">VIA Hub</a>
   </footer>
-
 </div>
 
+<a href="#guia" class="floating-faq">FAQ · Entender os cálculos</a>
+
 <script>
-(function(){
-  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var els = {
+    danoEvit: $('in-dano-evit'), irrevDoenca: $('in-irrev-doenca'), eficacia: $('in-eficacia'),
+    danoIatro: $('in-dano-iatro'), irrevIatro: $('in-irrev-iatro'), freqIatro: $('in-freq-iatro'),
+    probPre: $('in-prob-pre'), janela: $('in-janela'),
+    contra: $('in-contraexemplo'), achado: $('in-achado'),
+    checks: document.querySelectorAll('.audit-check')
+  };
 
-  var el = function(id){ return document.getElementById(id); };
-  var campos = ["danoDoenca","irrevDoenca","eficacia","danoIatro","irrevIatro","probIatro","prob","janela"];
+  var VERTICES_PROB = [[0.60,0.30,0.10],[0.20,0.60,0.20],[0.10,0.30,0.60]];
 
-  function ler(){
-    return {
-      danoDoenca:  +el("danoDoenca").value,
-      irrevDoenca: +el("irrevDoenca").value,
-      eficacia:    +el("eficacia").value,
-      danoIatro:   +el("danoIatro").value,
-      irrevIatro:  +el("irrevIatro").value,
-      probIatro:   +el("probIatro").value,
-      prob:        +el("prob").value,
-      janela:      +el("janela").value
-    };
+  function calcThreshold(dEvit, mDoenca, efic, dIatro, mIatro, fIatro){
+    var B = dEvit * mDoenca * efic;
+    var C = dIatro * mIatro * fIatro;
+    return { B:B, C:C, Pt: C/(C+B) };
   }
-
-  // --- núcleo: limiar de Pauker-Kassirer + barra de evidência derivada da margem ---
-  function calcular(v, margemPlena){
-    margemPlena = margemPlena || 40;
-    var B = (v.danoDoenca/100) * v.irrevDoenca * (v.eficacia/100);
-    var C = (v.danoIatro/100)  * v.irrevIatro  * (v.probIatro/100);
-
-    var pt;
-    if (B + C === 0) { pt = 50; }
-    else { pt = (C / (C + B)) * 100; }
-    pt = Math.max(0.5, Math.min(99.5, pt));
-
-    var margem = v.prob - pt;
-    var robustez = Math.min(Math.abs(margem)/margemPlena, 1);
-    var barra = (1 - robustez) + (v.irrevIatro - 1) * 0.20 + v.janela;
-    barra = Math.max(0, Math.min(1, barra));
-
-    return { B:B, C:C, pt:pt, margem:margem, barra:barra, agir: v.prob > pt };
+  function auditState(){
+    var t1 = els.contra.value.trim().length >= 25, t2 = els.achado.value.trim().length >= 15;
+    var n = (t1?1:0)+(t2?1:0);
+    els.checks.forEach(function(c){ if(c.checked) n++; });
+    return { done: n===5, n: n };
   }
+  function entropyH2(p){ if(p<=0||p>=1) return 0; return -(p*Math.log2(p)+(1-p)*Math.log2(1-p)); }
+  function fmt(x, d){ if (Math.abs(x) < 0.5*Math.pow(10,-d)) x = 0; return x.toFixed(d).replace('.', ','); }
+  function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+  function clampPct(x){ return Math.min(98, Math.max(2, x)); }
 
-  function nivel(barra){
-    if (barra < 0.35) return 0;
-    if (barra <= 0.65) return 1;
-    return 2;
-  }
+  /* Waffle: build once */
+  var waffle = $('waffle'), waffleCells = [];
+  for (var wi=0; wi<81; wi++){ var cell=document.createElement('i'); waffle.appendChild(cell); waffleCells.push(cell); }
 
-  var TEXTOS = [
-    { r:"Baixa",
-      t:"No cálculo pontual, a decisão está folgada em relação ao limiar. A análise credal abaixo informa se essa folga sobrevive à incerteza de calibração; sem ela, baixa exigência não equivale a certeza." },
-    { r:"Intermediária",
-      t:"Exija evidência observacional de boa qualidade, diretriz explícita ou experiência consolidada. A margem tolera erro moderado, não erro sistemático." },
-    { r:"Alta",
-      t:"A decisão está no fio da navalha: um viés pequeno a inverte. Exija ensaio controlado ou revisão sistemática — ou desloque o problema, buscando informação que mova a probabilidade em vez de argumento que mova a conduta." }
-  ];
+  var sweeping = false;
 
-  // --- auditoria (Eixo 4) ---
-  function auditoriaOk(){
-    var c = el("contra").value.trim();
-    var a = el("achado").value.trim();
-    return c.length >= 25 && a.length >= 15 &&
-           el("ck1").checked && el("ck2").checked && el("ck3").checked;
-  }
+  function update(){
+    var dEvit=parseFloat(els.danoEvit.value), mDoenca=parseFloat(els.irrevDoenca.value), efic=parseFloat(els.eficacia.value)/100;
+    var dIatro=parseFloat(els.danoIatro.value), mIatro=parseFloat(els.irrevIatro.value), fIatro=parseFloat(els.freqIatro.value)/100;
+    var pPre=parseFloat(els.probPre.value)/100, adjJanela=parseFloat(els.janela.value);
 
-  // --- risco irrelevante: varredura de amplitude por fator ---
-  var VARREDURA = [
-    { k:"danoDoenca",  rot:"Dano evitável",     vals:[0,25,50,75,100] },
-    { k:"irrevDoenca", rot:"Irrev. doença",     vals:[1,1.5,2] },
-    { k:"eficacia",    rot:"Eficácia",          vals:[5,25,50,75,95] },
-    { k:"danoIatro",   rot:"Dano iatrogênico",  vals:[0,25,50,75,100] },
-    { k:"irrevIatro",  rot:"Irrev. iatrogênica",vals:[1,1.5,2] },
-    { k:"probIatro",   rot:"Freq. iatrogênica", vals:[1,15,30,45,60] },
-    { k:"prob",        rot:"Prob. pré-teste",   vals:[1,25,50,75,99] },
-    { k:"janela",      rot:"Janela",            vals:[0.10,-0.10,-0.25] }
-  ];
+    $('val-dano-evit').textContent = dEvit+' / 100';
+    $('val-eficacia').textContent = 'Evita '+Math.round(efic*100)+'% do dano';
+    $('val-dano-iatro').textContent = dIatro+' / 100';
+    $('val-freq-iatro').textContent = Math.round(fIatro*100)+'% dos expostos';
+    $('val-prob-pre').textContent = Math.round(pPre*100)+'%';
+    $('imp-dano-evit').style.width = dEvit+'%';
+    $('imp-eficacia').style.width = (efic*100)+'%';
+    $('imp-dano-iatro').style.width = dIatro+'%';
+    $('imp-freq-iatro').style.width = (fIatro*100)+'%';
+    $('imp-prob-pre').style.width = (pPre*100)+'%';
 
-  function sensibilidade(v, base){
-    return VARREDURA.map(function(f){
-      var viraConduta = false, viraBarra = false;
-      f.vals.forEach(function(x){
-        var alt = {}; for (var k in v) alt[k] = v[k];
-        alt[f.k] = x;
-        var r = calcular(alt);
-        if (r.agir !== base.agir) viraConduta = true;
-        if (nivel(r.barra) !== nivel(base.barra)) viraBarra = true;
-      });
-      return { rot:f.rot, conduta:viraConduta, barra:viraBarra };
-    });
-  }
+    var bc = calcThreshold(dEvit, mDoenca, efic, dIatro, mIatro, fIatro);
+    var B=bc.B, C=bc.C, Pt=bc.Pt;
+    var ptPct=Pt*100, pPct=pPre*100, margemPts=pPct-ptPct, treat=pPre>=Pt, dU=pPre*(B/100)-(1-pPre)*(C/100);
 
-  // --- incerteza conjunta: PSA em uma extensão credal exploratória ---
-  var PRIORS_CREDAL = [
-    { rot:"massa baixa",   p:[0.60,0.30,0.10] },
-    { rot:"massa central", p:[0.20,0.60,0.20] },
-    { rot:"massa alta",    p:[0.10,0.30,0.60] }
-  ];
-  var timerCredal = null;
-  var chaveCredal = "";
+    /* Formula anatomy */
+    $('big-b').textContent = fmt(B,1)+' u';
+    $('big-c').textContent = fmt(C,1)+' u';
+    $('calc-b').textContent = dEvit+' (dano) × '+fmt(mDoenca,1)+' (irreversib.) × '+Math.round(efic*100)+'% (eficácia)';
+    $('calc-c').textContent = dIatro+' (dano) × '+fmt(mIatro,1)+' (irreversib.) × '+Math.round(fIatro*100)+'% (frequência)';
+    $('seg-c').style.width = ptPct+'%';
+    $('seg-c-lab').textContent = 'C ocupa '+fmt(ptPct,1)+'% da balança → é o limiar';
+    $('seg-b-lab').textContent = 'B ocupa '+fmt(100-ptPct,1)+'%';
+    $('formula-line').innerHTML = 'Pt = C / (C + B) = '+fmt(C,1)+' / ('+fmt(C,1)+' + '+fmt(B,1)+') = <b>'+fmt(ptPct,1)+'%</b> &nbsp;·&nbsp; ΔU do paciente = p·(B/100) − (1−p)·(C/100) = <b>'+(dU>=0?'+':'')+fmt(dU,3)+' u</b> <span style="white-space:normal">(escala 0–1, como na v0.3.0)</span>';
 
-  function copiar(v){
-    var alt = {}; for (var k in v) alt[k] = v[k];
-    return alt;
-  }
+    /* Credal states — construção e calibração da v0.3.0 (ΔU na escala 0–1; corte de evidência alta em 0,35) */
+    var supIrrev=[1.0,1.5,2.0], supMargem=[20.0,40.0,60.0], supJanela=[adjJanela-0.10, adjJanela, adjJanela+0.10];
+    var states=[], minStatePt=1, maxStatePt=0, treatStates=0;
+    for (var i=0;i<3;i++) for (var j=0;j<3;j++) for (var k=0;k<3;k++) for (var l=0;l<3;l++){
+      var s = calcThreshold(dEvit, supIrrev[i], efic, dIatro, supIrrev[j], fIatro);
+      var sdU = pPre*(s.B/100) - (1-pPre)*(s.C/100);
+      var sMargemPts = Math.abs((pPre - s.Pt)*100);
+      var rScore = (sMargemPts/supMargem[k]) - supJanela[l] - 0.20*(supIrrev[j]-1.0);
+      states.push({ dU:sdU, treat: sdU>0?1:0, highEv: rScore<0.35?1:0, Pt:s.Pt });
+      if (s.Pt<minStatePt) minStatePt=s.Pt;
+      if (s.Pt>maxStatePt) maxStatePt=s.Pt;
+      if (sdU>0) treatStates++;
+    }
 
-  function entropiaBinaria(p){
-    if (p <= 0 || p >= 1) return 0;
-    return -p * (Math.log(p)/Math.LN2) - (1-p) * (Math.log(1-p)/Math.LN2);
-  }
-
-  function faixa(valores){
-    return { min:Math.min.apply(null,valores), max:Math.max.apply(null,valores) };
-  }
-
-  function suporteJanela(centro){
-    return [centro-0.10, centro, centro+0.10];
-  }
-
-  function analisarVertice(v, base, ids){
-    var sd = [1,1.5,2], si = [1,1.5,2];
-    var sm = [20,40,60], sj = suporteJanela(v.janela);
-    var pd = PRIORS_CREDAL[ids.d].p, pi = PRIORS_CREDAL[ids.i].p;
-    var pm = PRIORS_CREDAL[ids.m].p, pj = PRIORS_CREDAL[ids.j].p;
-    var somaDelta = 0, somaPerfeita = 0, tratar = 0, alta = 0;
-
-    for (var d=0; d<3; d++) for (var i=0; i<3; i++)
-      for (var m=0; m<3; m++) for (var j=0; j<3; j++){
-        var peso = pd[d] * pi[i] * pm[m] * pj[j];
-        var alt = copiar(v);
-        alt.irrevDoenca = sd[d];
-        alt.irrevIatro = si[i];
-        alt.janela = sj[j];
-        var r = calcular(alt,sm[m]);
-        var p = v.prob/100;
-        var delta = p*r.B - (1-p)*r.C;
-        somaDelta += peso*delta;
-        somaPerfeita += peso*Math.max(0,delta);
-        if (delta > 0) tratar += peso;
-        if (nivel(r.barra) === 2) alta += peso;
+    /* Credal vertices — agregação da v0.3.0, guardando os agregados por vértice para a busca de máximos interiores */
+    var minPtreat=1,maxPtreat=0,minPhigh=1,maxPhigh=0,maxEvppi=0,maxH2=0, vertexPts=[];
+    for (var v1=0;v1<3;v1++) for (var v2=0;v2<3;v2++) for (var v3=0;v3<3;v3++) for (var v4=0;v4<3;v4++){
+      var pT=0,pH=0,eDU=0,eMaxDU=0,idx=0;
+      for (var a=0;a<3;a++) for (var b=0;b<3;b++) for (var c=0;c<3;c++) for (var d=0;d<3;d++){
+        var w = VERTICES_PROB[v1][a]*VERTICES_PROB[v2][b]*VERTICES_PROB[v3][c]*VERTICES_PROB[v4][d];
+        var st = states[idx++];
+        pT += w*st.treat; pH += w*st.highEv; eDU += w*st.dU; eMaxDU += w*Math.max(0, st.dU);
       }
+      var evppi = eMaxDU - Math.max(0, eDU), h2 = entropyH2(pT);
+      vertexPts.push({pT:pT, pH:pH, eDU:eDU, eMaxDU:eMaxDU});
+      if (pT<minPtreat) minPtreat=pT; if (pT>maxPtreat) maxPtreat=pT;
+      if (pH<minPhigh) minPhigh=pH; if (pH>maxPhigh) maxPhigh=pH;
+      if (evppi>maxEvppi) maxEvppi=evppi; if (h2>maxH2) maxH2=h2;
+    }
 
-    var mediaDelta = somaDelta;
-    var pTratar = Math.max(0,Math.min(1,tratar));
-    var pAlta = Math.max(0,Math.min(1,alta));
-    return {
-      d:ids.d, i:ids.i, m:ids.m, j:ids.j,
-      mediaDelta:mediaDelta,
-      decisao:mediaDelta > 0,
-      pTratar:pTratar,
-      pVirar:base.agir ? 1-pTratar : pTratar,
-      evppi:Math.max(0,somaPerfeita - Math.max(0,mediaDelta)),
-      pAlta:pAlta,
-      entropia:entropiaBinaria(pTratar)
-    };
-  }
-
-  function analisarCredal(v, base){
-    var resultados = [];
-    for (var d=0; d<3; d++) for (var i=0; i<3; i++)
-      for (var m=0; m<3; m++) for (var j=0; j<3; j++){
-        resultados.push(analisarVertice(v,base,{d:d,i:i,m:m,j:j}));
+    /* Máximos interiores (v0.3.0): EVPPI e H₂ também são avaliados em misturas entre
+       vértices, não só nos vértices puros. Os agregados combinam linearmente:
+       E_mistura[max(0,ΔU)] e E_mistura[ΔU] são médias ponderadas dos agregados. */
+    (function(){
+      function evalMix(pTm, eDUm, eMaxDUm){
+        var ev = eMaxDUm - Math.max(0, eDUm), h = entropyH2(pTm);
+        if (ev>maxEvppi) maxEvppi=ev;
+        if (h>maxH2) maxH2=h;
       }
+      var n=vertexPts.length, sPT=0, sDU=0, sMD=0;
+      vertexPts.forEach(function(v){ sPT+=v.pT; sDU+=v.eDU; sMD+=v.eMaxDU; });
+      evalMix(sPT/n, sDU/n, sMD/n); /* mistura uniforme de todos os vértices */
+      for (var x=0;x<n;x++) for (var y=x+1;y<n;y++){
+        var A=vertexPts[x], Bv=vertexPts[y];
+        for (var li=1; li<=9; li++){
+          var lam=li/10;
+          evalMix(lam*A.pT+(1-lam)*Bv.pT, lam*A.eDU+(1-lam)*Bv.eDU, lam*A.eMaxDU+(1-lam)*Bv.eMaxDU);
+        }
+      }
+    })();
 
-    var fDelta = faixa(resultados.map(function(r){return r.mediaDelta;}));
-    var envelopes = envelopesNaoLineares(resultados);
-    return {
-      resultados:resultados,
-      delta:fDelta,
-      dominancia:fDelta.min > 0 ? "tratar" : (fDelta.max < 0 ? "não tratar" : "indeterminada"),
-      tratar:faixa(resultados.map(function(r){return r.pTratar;})),
-      virar:faixa(resultados.map(function(r){return r.pVirar;})),
-      evppi:envelopes.evppi,
-      alta:faixa(resultados.map(function(r){return r.pAlta;})),
-      entropia:envelopes.entropia
-    };
-  }
+    /* Decision badge + summary */
+    var badge=$('badge-action');
+    badge.className='badge-action '+(treat?'badge-treat':'badge-wait');
+    badge.innerHTML = treat ? 'ACIMA DO LIMIAR <span class="arr">→</span> TRATAR' : 'ABAIXO DO LIMIAR <span class="arr">→</span> NÃO TRATAR / TESTAR';
+    $('summary-line').innerHTML = 'Limiar de ação <strong>'+fmt(ptPct,1)+'%</strong> · probabilidade pré-teste <strong>'+fmt(pPct,0)+'%</strong> · margem <strong>'+(margemPts>=0?'+':'')+fmt(margemPts,1)+' pontos</strong>';
+    var insideBand = pPre>=minStatePt && pPre<=maxStatePt;
+    $('flip-line').textContent = insideBand
+      ? '⚠ O paciente está dentro da faixa de incerteza do limiar ('+fmt(minStatePt*100,1)+'%–'+fmt(maxStatePt*100,1)+'%): há estados admissíveis dos pesos em que a decisão é a oposta.'
+      : (treat
+        ? 'Para virar a decisão, a probabilidade teria de cair '+fmt(Math.abs(margemPts),1)+' pontos — até o limiar de '+fmt(ptPct,1)+'%.'
+        : 'Para virar a decisão, a probabilidade teria de subir '+fmt(Math.abs(margemPts),1)+' pontos — até o limiar de '+fmt(ptPct,1)+'%.');
 
-  // H2 e EVPPI são côncavos na distribuição: o máximo pode estar no interior.
-  // Para duas ações, EVPPI = min(E[delta+], E[(-delta)+]). Em cada lado
-  // de E[delta]=0 é linear. Basta testar vértices e misturas de pares
-  // com médias opostas que interceptam esse hiperplano.
-  function envelopesNaoLineares(resultados){
-    var probabilidades = faixa(resultados.map(function(r){return r.pTratar;}));
-    var entropias = [entropiaBinaria(probabilidades.min),entropiaBinaria(probabilidades.max)];
-    var valores = resultados.map(function(r){return r.evppi;});
-    var maior = Math.max.apply(null,valores);
-    for (var x=0;x<resultados.length;x++) for (var y=x+1;y<resultados.length;y++){
-      var a=resultados[x], b=resultados[y];
-      if (!((a.mediaDelta<0 && b.mediaDelta>0)||(a.mediaDelta>0 && b.mediaDelta<0))) continue;
-      var peso=-b.mediaDelta/(a.mediaDelta-b.mediaDelta);
-      var perfeitaA=a.evppi+Math.max(0,a.mediaDelta);
-      var perfeitaB=b.evppi+Math.max(0,b.mediaDelta);
-      maior=Math.max(maior,peso*perfeitaA+(1-peso)*perfeitaB);
+    /* Scale */
+    $('marker-th').style.left = clampPct(ptPct)+'%';
+    $('label-th').textContent = '↑ limiar '+fmt(ptPct,1)+'%';
+    var mp=$('marker-pt');
+    mp.style.left = clampPct(pPct)+'%';
+    mp.setAttribute('aria-valuenow', Math.round(pPct));
+    mp.setAttribute('aria-valuetext', Math.round(pPct)+'%');
+    $('label-pt').textContent = '● paciente '+fmt(pPct,0)+'%';
+    var band=$('scale-band');
+    band.style.left = (minStatePt*100)+'%';
+    band.style.width = Math.max(1.5,(maxStatePt-minStatePt)*100)+'%';
+    var fill=$('scale-fill');
+    fill.className='scale-fill '+(treat?'treat':'wait');
+    fill.style.left = Math.min(ptPct,pPct)+'%';
+    fill.style.width = Math.abs(pPct-ptPct)+'%';
+
+    /* Robustness + audit lock — limiares da v0.3.0 (Baixa ≥ 0,65 · Intermediária ≥ 0,35) */
+    var absMargem=Math.abs(margemPts);
+    var robustezScore=(absMargem/40.0) - adjJanela - 0.20*(mIatro-1.0);
+    var audit=auditState();
+    $('audit-bar').style.width = (audit.n/5*100)+'%';
+    $('audit-txt').textContent = audit.n+' de 5 itens';
+    var rawLevel='Alta', guidance='Decisão próxima ao limiar ou com alto risco iatrogênico irreversível. Exija ensaio clínico randomizado, meta-análise ou teste diagnóstico definitivo antes de agir.';
+    if (robustezScore>=0.65){ rawLevel='Baixa'; guidance='Margem ampla ou janela crítica: plausibilidade fisiopatológica, série de casos ou raciocínio estruturado bastam para sustentar a conduta.'; }
+    else if (robustezScore>=0.35){ rawLevel='Intermediária'; guidance='Exija evidência observacional de boa qualidade, diretriz explícita ou experiência consolidada. A margem tolera erro moderado, não erro sistemático.'; }
+    var finalLevel=rawLevel, chip=$('audit-chip');
+    if (audit.done){
+      chip.textContent='✓ Auditoria do Eixo 4 concluída · escala liberada';
+      chip.className='audit-chip done';
+    } else {
+      if (rawLevel==='Baixa'){ finalLevel='Intermediária'; guidance='O modelo calcularia robustez baixa aqui, mas ela fica retida até o Eixo 4 estar completo ('+audit.n+'/5). Complete a auditoria para liberar.'; }
+      chip.textContent='Auditoria pendente ('+audit.n+'/5) — robustez baixa retida até completar o Eixo 4';
+      chip.className='audit-chip';
     }
-    return {
-      evppi:{min:Math.min.apply(null,valores),max:maior},
-      entropia:{min:Math.min.apply(null,entropias),max:probabilidades.min<=0.5 && probabilidades.max>=0.5 ? 1 : Math.max.apply(null,entropias)}
-    };
-  }
-
-  function media(valores){
-    return valores.reduce(function(a,b){return a+b;},0)/valores.length;
-  }
-
-  function amplitudePorNo(resultados, chave, metrica){
-    var medias = [0,1,2].map(function(id){
-      return media(resultados.filter(function(r){return r[chave]===id;})
-        .map(function(r){return r[metrica];}));
+    $('evidence-display').textContent=finalLevel;
+    $('evidence-guidance').textContent=guidance;
+    var lvl = finalLevel==='Baixa'?1:(finalLevel==='Intermediária'?2:3);
+    ['m1','m2','m3'].forEach(function(id,n){
+      var el=$(id); el.className = n<lvl ? ('on-'+lvl) : '';
     });
-    var f = faixa(medias);
-    return f.max-f.min;
-  }
 
-  function numero(x, casas){
-    if (Math.abs(x) < Math.pow(10,-casas)/2) x = 0;
-    return x.toFixed(casas).replace(".",",");
-  }
+    /* KPIs — tolerância de ponto flutuante: somas de pesos podem dar 0,9999999999 */
+    var EPS=1e-9;
+    var domTreat = minPtreat > 1-EPS, domWait = maxPtreat < EPS;
+    var domEl=$('credal-dom');
+    if (domTreat){ domEl.textContent='Tratar domina'; $('credal-dom-sub').textContent='a mesma conduta vence em todos os vértices'; }
+    else if (domWait){ domEl.textContent='Não tratar domina'; $('credal-dom-sub').textContent='a mesma conduta vence em todos os vértices'; }
+    else { domEl.textContent='Indeterminada'; $('credal-dom-sub').textContent='a conduta vencedora depende da calibração'; }
+    $('credal-ptreat').textContent = (maxPtreat-minPtreat)<EPS ? fmt(clamp01(minPtreat)*100,1)+'%' : fmt(clamp01(minPtreat)*100,1)+'–'+fmt(clamp01(maxPtreat)*100,1)+'%';
+    var minInv = clamp01(treat ? (1-maxPtreat) : minPtreat), maxInv = clamp01(treat ? (1-minPtreat) : maxPtreat);
+    $('credal-pinv').textContent = (maxInv-minInv)<EPS ? fmt(minInv*100,1)+'%' : fmt(minInv*100,1)+'–'+fmt(maxInv*100,1)+'%';
+    $('credal-evppi').textContent = fmt(maxEvppi,4)+' u';
+    $('credal-phigh').textContent = fmt(minPhigh*100,1)+'–'+fmt(maxPhigh*100,1)+'%';
+    $('credal-h2').textContent = fmt(maxH2,2)+' bit';
 
-  function intervalo(f, escala, casas, sufixo){
-    var a = f.min*escala, b = f.max*escala;
-    if (Math.abs(a-b) < Math.pow(10,-casas)/2) return numero(a,casas)+sufixo;
-    return numero(a,casas)+"–"+numero(b,casas)+sufixo;
-  }
+    /* Waffle */
+    var sorted = states.slice().sort(function(x,y){ return y.dU-x.dU; });
+    sorted.forEach(function(st,n){ waffleCells[n].className = st.treat ? 't' : 'w'; });
+    $('waffle-t').textContent = treatStates;
+    $('waffle-w').textContent = 81-treatStates;
 
-  function renderCredal(v, base){
-    var a = analisarCredal(v,base);
-    var veredito = el("credalVeredito");
-    var rotAcao;
+    /* Intervals */
+    function setInterval(barId, dotId, rngId, lo, hi, point){
+      var bar=$(barId); var bw=Math.max(1.5,(hi-lo)*100); bar.style.left=Math.min(lo*100, 100-bw)+'%'; bar.style.width=bw+'%';
+      $(dotId).style.left=clampPct(point*100)+'%';
+      $(rngId).textContent = fmt(lo*100,1)+'% – '+fmt(hi*100,1)+'%';
+    }
+    setInterval('bar-pt','dot-pt','rng-pt', minStatePt, maxStatePt, Pt);
+    setInterval('bar-ptreat','dot-ptreat','rng-ptreat', clamp01(minPtreat), clamp01(maxPtreat), treat?clamp01(maxPtreat):clamp01(minPtreat));
+    setInterval('bar-phigh','dot-phigh','rng-phigh', minPhigh, maxPhigh, (minPhigh+maxPhigh)/2);
 
-    if (a.dominancia === "tratar"){
-      rotAcao = "Tratar domina";
-      veredito.className = "calib-veredito estavel";
-      veredito.textContent = "Conduta robusta no conjunto credal: tratar conserva maior utilidade esperada em todas as distribuições admissíveis examinadas. Ainda assim, o valor da informação pode ser positivo.";
-    } else if (a.dominancia === "não tratar"){
-      rotAcao = "Não tratar domina";
-      veredito.className = "calib-veredito estavel";
-      veredito.textContent = "Conduta robusta no conjunto credal: não tratar conserva maior utilidade esperada em todas as distribuições admissíveis examinadas. Ainda assim, o valor da informação pode ser positivo.";
+    /* Scatter: 81 vertices */
+    var W=320,H=240,padL=34,padB=26,padT=24,padR=10;
+    var svg='';
+    svg += '<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="var(--border)" stroke-width="1"/>';
+    svg += '<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(H-padB)+'" stroke="var(--border)" stroke-width="1"/>';
+    [0,0.5,1].forEach(function(g){
+      var gx=padL+g*(W-padL-padR), gy=padT+(1-g)*(H-padT-padB);
+      svg += '<line x1="'+gx+'" y1="'+padT+'" x2="'+gx+'" y2="'+(H-padB)+'" stroke="var(--border-soft)" stroke-width="1"/>';
+      svg += '<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="var(--border-soft)" stroke-width="1"/>';
+      svg += '<text x="'+gx+'" y="'+(H-padB+16)+'" font-size="9" fill="var(--faint)" text-anchor="'+(g===1?'end':(g===0?'start':'middle'))+'">'+Math.round(g*100)+'%</text>';
+      svg += '<text x="'+(padL-5)+'" y="'+(gy+3)+'" font-size="9" fill="var(--faint)" text-anchor="end">'+Math.round(g*100)+'%</text>';
+    });
+    svg += '<text x="'+((padL+W-padR)/2)+'" y="'+(H-2)+'" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="700">P(Tratar) no vértice →</text>';
+    svg += '<text x="'+padL+'" y="13" font-size="9.5" fill="var(--muted)" font-weight="700">↑ P(Evidência alta)</text>';
+    vertexPts.forEach(function(v){
+      var cx=padL+v.pT*(W-padL-padR), cy=padT+(1-v.pH)*(H-padT-padB);
+      var col = v.pT>=0.999 ? 'var(--green-mid)' : (v.pT<=0.001 ? 'var(--red-mid)' : 'var(--amber-mid)');
+      svg += '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4" fill="'+col+'" fill-opacity="0.75" stroke="var(--surface)" stroke-width="0.7"/>';
+    });
+    $('scatter').innerHTML = svg;
+
+    /* Callout */
+    var call=$('credal-callout'), txt=$('credal-callout-txt');
+    if (domTreat || domWait){
+      call.className='callout dom';
+      txt.textContent=' Dominância credal: mesmo variando todos os pesos arbitrados, a conduta não muda — e o EVPPI de '+fmt(maxEvppi,4)+' u confirma que um oráculo da calibração não acrescentaria nada à decisão. O que ainda varia é a exigência de evidência ('+fmt(minPhigh*100,1)+'%–'+fmt(maxPhigh*100,1)+'% de chance de ela ser “alta”): a incerteza migrou da decisão para o rigor, e é lá que ela deve ser vigiada.';
     } else {
-      rotAcao = "Indeterminada";
-      veredito.className = "calib-veredito sensivel";
-      veredito.textContent = "Sem dominância estrita no conjunto credal: a preferência depende da distribuição admissível ou há empate em alguma delas. A lista de influência abaixo é descritiva; não calcula o valor da informação por nó.";
+      call.className='callout indet';
+      txt.textContent=' Sem dominância: há vértices admissíveis em que a conduta oposta vence (P de inversão '+$('credal-pinv').textContent+'). Aqui a calibração está decidindo junto com você — o EVPPI de '+fmt(maxEvppi,4)+' u é o preço dessa dependência. Antes de agir, vale reduzir a incerteza que decide (veja a sensibilidade abaixo) ou explicitar qual vértice você está assumindo.';
     }
 
-    el("credalAcao").textContent = rotAcao;
-    el("credalTratar").textContent = intervalo(a.tratar,100,1,"%");
-    el("credalVirar").textContent = intervalo(a.virar,100,1,"%");
-    el("credalEvppi").textContent = intervalo(a.evppi,1,4," u");
-    el("credalAlta").textContent = intervalo(a.alta,100,1,"%");
-    el("credalEntropia").textContent = intervalo(a.entropia,1,2," bit");
-
-    var nos = [
-      {chave:"d", rot:"Irreversibilidade da doença", metrica:"pTratar", alvo:"P(tratar)"},
-      {chave:"i", rot:"Irreversibilidade iatrogênica", metrica:"pTratar", alvo:"P(tratar)"},
-      {chave:"m", rot:"Margem de robustez plena", metrica:"pAlta", alvo:"P(evidência alta)"},
-      {chave:"j", rot:"Coeficiente da janela", metrica:"pAlta", alvo:"P(evidência alta)"}
-    ].map(function(no){
-      no.amplitude = amplitudePorNo(a.resultados,no.chave,no.metrica);
-      return no;
-    }).sort(function(x,y){return y.amplitude-x.amplitude;});
-
-    var lista = el("credalSens");
-    lista.replaceChildren();
-    nos.forEach(function(no){
-      var classe = no.amplitude >= 0.20 ? "decide" : (no.amplitude >= 0.05 ? "modula" : "inerte");
-      var li = document.createElement("li");
-      var tag = document.createElement("span");
-      tag.className = "tag "+classe;
-      tag.textContent = classe === "decide" ? "priorize" : (classe === "modula" ? "modula" : "baixo");
-      var corpo = document.createElement("span");
-      var titulo = document.createElement("strong");
-      titulo.textContent = no.rot;
-      corpo.append(titulo,document.createTextNode(" — trocar apenas a distribuição local desloca "+no.alvo+" em "+numero(no.amplitude*100,1)+" pontos percentuais, em média sobre os demais vértices."));
-      li.append(tag,corpo);
-      lista.append(li);
+    /* Sensitivity sweep (mesmos fatores e grades do instrumento, com barras visuais) */
+    var sweepItems=[
+      { name:'Dano evitável', vals:[10,40,70,95], cap:'valores testados: 10 · 40 · 70 · 95', test:[10,40,70,95].map(function(v){ return calcThreshold(v,mDoenca,efic,dIatro,mIatro,fIatro).Pt<=pPre; }) },
+      { name:'Probabilidade pré-teste', vals:[2,15,40,80], cap:'valores testados: 2% · 15% · 40% · 80%', test:[0.02,0.15,0.40,0.80].map(function(v){ return Pt<=v; }) },
+      { name:'Eficácia da intervenção', vals:[10,50,90], cap:'valores testados: 10% · 50% · 90%', test:[0.10,0.50,0.90].map(function(v){ return calcThreshold(dEvit,mDoenca,v,dIatro,mIatro,fIatro).Pt<=pPre; }) },
+      { name:'Dano iatrogênico', vals:[5,25,60,90], cap:'valores testados: 5 · 25 · 60 · 90', test:[5,25,60,90].map(function(v){ return calcThreshold(dEvit,mDoenca,efic,v,mIatro,fIatro).Pt<=pPre; }) }
+    ];
+    var sensList=$('sens-list'); sensList.innerHTML='';
+    sweepItems.forEach(function(item){
+      var flips = item.test.indexOf(true)>=0 && item.test.indexOf(false)>=0;
+      var nTreat = item.test.filter(Boolean).length;
+      var li=document.createElement('li');
+      var segs = item.test.map(function(t){ return '<div class="'+(t?'t':'w')+'" style="flex:1"></div>'; }).join('');
+      li.innerHTML =
+        '<div class="sens-head"><span class="pill '+(flips?'pill-decide':'pill-modula')+'">'+(flips?'Decide':'Modula')+'</span>' +
+        '<span><strong>'+item.name+'</strong> — '+(flips?'varrer este fator inverte a conduta clínica.':'não inverte a conduta na grade testada, mas altera a margem de evidência.')+'</span></div>' +
+        '<div class="sens-bar">'+segs+'</div>' +
+        '<div class="sens-cap">'+item.cap+' · tratar vence em '+nTreat+' de '+item.test.length+'</div>';
+      sensList.appendChild(li);
     });
   }
 
-  function agendarCredal(v, base){
-    var novaChave = campos.map(function(k){return v[k];}).join("|");
-    if (novaChave === chaveCredal) return;
-    chaveCredal = novaChave;
-    if (timerCredal) clearTimeout(timerCredal);
-    var veredito = el("credalVeredito");
-    veredito.className = "calib-veredito";
-    veredito.textContent = "Recalculando 81 mundos probabilísticos admissíveis…";
-    timerCredal = setTimeout(function(){renderCredal(v,base);},80);
-  }
-
-  // mantem o rotulo dentro da caixa mesmo quando o valor encosta na borda
-  function posicionar(rot, pct){
-    var trilho = document.querySelector(".trilho");
-    var L = trilho ? trilho.clientWidth : 0;
-    var w = rot.offsetWidth;
-    if (!L || !w){ rot.style.left = pct + "%"; return; }
-    var x = Math.max(w/2 + 6, Math.min(L - w/2 - 6, (pct/100) * L));
-    rot.style.left = (x / L * 100) + "%";
-  }
-
-  function render(){
-    var v = ler(), r = calcular(v);
-
-    // leituras dos sliders
-    el("lDanoDoenca").innerHTML = "Perda: <b>"+v.danoDoenca+"</b>/100";
-    el("lEficacia").innerHTML   = "Evita <b>"+v.eficacia+"</b>% do dano";
-    el("lDanoIatro").innerHTML  = "Perda: <b>"+v.danoIatro+"</b>/100";
-    el("lProbIatro").innerHTML  = "Ocorre em <b>"+v.probIatro+"</b>% dos expostos";
-    el("lProb").innerHTML       = "<b>"+v.prob+"</b>% de chance de a hipótese estar certa";
-
-    // eixo visual
-    var ptPct = r.pt, pPct = v.prob;
-    el("zonaNao").style.width  = ptPct+"%";
-    el("zonaAgir").style.width = (100-ptPct)+"%";
-    el("reguaPt").style.left   = ptPct+"%";
-    el("marcaP").style.left    = pPct+"%";
-
-    var tPt = el("tickPt"), tP = el("tickP");
-    tPt.textContent = "↑ limiar " + r.pt.toFixed(1) + "%";
-    tP.textContent  = "● paciente " + v.prob + "%";
-    posicionar(tPt, ptPct);
-    posicionar(tP, pPct);
-
-    el("vPt").textContent = r.pt.toFixed(1)+"%";
-    el("vP").textContent  = v.prob+"%";
-    var sinal = r.margem >= 0 ? "+" : "−";
-    el("vMargem").textContent = sinal + Math.abs(r.margem).toFixed(1) + " pontos";
-
-    // conduta
-    var cond = el("conduta");
-    if (Math.abs(r.margem) < 5){
-      cond.textContent = "Fio da navalha";
-      cond.className = "conduta borda";
-    } else if (r.agir){
-      cond.textContent = "Acima do limiar → tratar";
-      cond.className = "conduta sim";
-    } else {
-      cond.textContent = "Abaixo do limiar → não tratar";
-      cond.className = "conduta nao";
-    }
-
-    // barra de evidência + trava da auditoria
-    var n = nivel(r.barra);
-    var ok = auditoriaOk();
-    var trava = el("trava");
-
-    if (n === 0 && !ok){
-      el("barraVal").textContent = "Intermediária";
-      el("barraTxt").textContent = TEXTOS[1].t;
-      trava.hidden = false;
-      trava.textContent = "O modelo calcularia robustez baixa aqui. Ela fica retida até o Eixo 4 estar completo: liberar ação sobre raciocínio sem auditar o raciocínio é o modo de falha que esta escala existe para bloquear.";
-    } else {
-      el("barraVal").textContent = TEXTOS[n].r;
-      el("barraTxt").textContent = TEXTOS[n].t;
-      trava.hidden = true;
-    }
-
-    // selo da auditoria
-    var selo = el("seloAudit");
-    selo.textContent = ok ? "Auditoria completa" : "Auditoria pendente";
-    selo.className = ok ? "selo ok" : "selo falta";
-    el("secAudit").className = ok ? "" : "pend";
-
-    // sensibilidade
-    var lista = sensibilidade(v, r);
-    el("sens").innerHTML = lista.map(function(f){
-      var tag = f.conduta ? "decide" : (f.barra ? "modula" : "inerte");
-      var txt = f.conduta
-        ? "varrer este fator inverte a conduta — é ele que decide."
-        : (f.barra
-            ? "não inverte a conduta, mas altera a evidência exigida."
-            : "nenhum ponto desta grade alterou as saídas. Isso não exclui efeitos entre pontos ou interações.");
-      return '<li><span class="tag '+tag+'">'+tag+'</span><span>'+
-             '<strong>'+f.rot+'</strong> — '+txt+'</span></li>';
-    }).join("");
-
-    agendarCredal(v,r);
-  }
-
-  campos.forEach(function(id){
-    var e = el(id);
-    e.addEventListener("input", render);
-    e.addEventListener("change", render);
+  /* Wiring */
+  Object.keys(els).forEach(function(k){
+    var el=els[k];
+    if (el && el.addEventListener){ el.addEventListener('input', function(){ clearPresets(); update(); }); el.addEventListener('change', update); }
   });
-  ["contra","achado"].forEach(function(id){ el(id).addEventListener("input", render); });
-  ["ck1","ck2","ck3"].forEach(function(id){ el(id).addEventListener("change", render); });
+  els.checks.forEach(function(c){ c.addEventListener('change', update); });
 
-  render();
-})();
+  function clearPresets(){
+    document.querySelectorAll('.preset-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+  }
+
+  /* Presets */
+  var PRESETS={
+    padrao:{ danoEvit:70, irrevDoenca:'1.5', eficacia:50, danoIatro:25, irrevIatro:'1.0', freqIatro:10, probPre:40, janela:'0.10' },
+    limiar:{ danoEvit:45, irrevDoenca:'1.0', eficacia:40, danoIatro:45, irrevIatro:'1.5', freqIatro:25, probPre:30, janela:'0.10' },
+    iatro:{ danoEvit:80, irrevDoenca:'1.5', eficacia:60, danoIatro:85, irrevIatro:'2.0', freqIatro:45, probPre:55, janela:'-0.10' },
+    critico:{ danoEvit:90, irrevDoenca:'2.0', eficacia:70, danoIatro:20, irrevIatro:'1.0', freqIatro:8, probPre:25, janela:'-0.25' }
+  };
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var p=PRESETS[btn.getAttribute('data-preset')]; if(!p) return;
+      els.danoEvit.value=p.danoEvit; els.irrevDoenca.value=p.irrevDoenca; els.eficacia.value=p.eficacia;
+      els.danoIatro.value=p.danoIatro; els.irrevIatro.value=p.irrevIatro; els.freqIatro.value=p.freqIatro;
+      els.probPre.value=p.probPre; els.janela.value=p.janela;
+      clearPresets(); btn.setAttribute('aria-pressed','true');
+      update();
+      document.querySelector('.stage').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  /* Draggable patient marker */
+  (function(){
+    var marker=$('marker-pt'), track=$('scale-track'), dragging=false;
+    function setFromClientX(x){
+      var r=track.getBoundingClientRect();
+      var pct=Math.round(Math.min(99, Math.max(1, (x-r.left)/r.width*100)));
+      els.probPre.value=pct; clearPresets(); update();
+    }
+    marker.addEventListener('pointerdown', function(e){ dragging=true; marker.setPointerCapture(e.pointerId); setFromClientX(e.clientX); e.preventDefault(); });
+    marker.addEventListener('pointermove', function(e){ if(dragging) setFromClientX(e.clientX); });
+    marker.addEventListener('pointerup', function(){ dragging=false; });
+    marker.addEventListener('pointercancel', function(){ dragging=false; });
+    marker.addEventListener('keydown', function(e){
+      var v=parseInt(els.probPre.value,10);
+      if (e.key==='ArrowRight'||e.key==='ArrowUp'){ els.probPre.value=Math.min(99,v+1); clearPresets(); update(); e.preventDefault(); }
+      if (e.key==='ArrowLeft'||e.key==='ArrowDown'){ els.probPre.value=Math.max(1,v-1); clearPresets(); update(); e.preventDefault(); }
+    });
+  })();
+
+  /* Sweep animation */
+  $('btn-sweep').addEventListener('click', function(){
+    if (sweeping) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){ els.probPre.value=99; update(); return; }
+    sweeping=true; var btn=this; btn.textContent='⏸ Varrendo… (toque num controle para parar)';
+    var start=performance.now(), dur=3800;
+    function frame(now){
+      if (!sweeping){ btn.textContent='▶ Varrer a probabilidade de 1% a 99%'; return; }
+      var t=(now-start)/dur;
+      if (t>=1){ sweeping=false; btn.textContent='▶ Varrer a probabilidade de 1% a 99%'; return; }
+      var tri = t<0.5 ? t*2 : (1-t)*2;
+      els.probPre.value = Math.round(1 + tri*98);
+      update();
+      requestAnimationFrame(frame);
+    }
+    ['in-dano-evit','in-prob-pre'].forEach(function(id){ $(id).addEventListener('pointerdown', function(){ sweeping=false; }, {once:true}); });
+    requestAnimationFrame(frame);
+  });
+
+  update();
 </script>
 </body>
 </html>
