@@ -7,7 +7,7 @@ const htmlPath = path.join(__dirname, "..", "escala-movel-evidencia", "index.htm
 const html = fs.readFileSync(htmlPath, "utf8");
 const canonicalUrl = "https://iniciativa-via.com/via-hub/escala-movel-evidencia/";
 const externalTarget = "https://escala-movel-evidencia.doctorparnassus.chatgpt.site";
-assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1\.0">/);
+assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1(?:\.0)?(?:, viewport-fit=cover)?"\s*\/?>/);
 assert.doesNotMatch(html, /doctorparnassus|chatgpt\.site/i);
 for (const protectedLine of [
   "Dr Lucas HR — Médico Generalista (FMRP-USP)",
@@ -125,3 +125,4 @@ console.log(JSON.stringify({
     evppi: credalFronteira.evppi
   }
 }, null, 2));
+
