@@ -2,6 +2,15 @@
 
 Repositório canônico do VIA Hub: reúne conteúdo institucional, educação médica, raciocínio clínico, regulação, saúde pública e ferramentas de saúde digital. As demonstrações devem explicitar seu estágio, escopo e limites.
 
+## Destaque: Revista Eletrônica VIA
+
+**[Saúde na Última Semana — Revista Eletrônica VIA](https://iniciativa-via.com/via-hub/revista/)** é a publicação editorial da Iniciativa: curadoria por relevância de saúde pública, ciência, cuidado e tecnologia, com cada alegação epidemiológica, regulatória ou quantitativa ligada à fonte primária correspondente.
+
+- **Edição corrente:** “Os muros e a tarefa”, ensaio de abertura da edição renovada (12/12/2026), de caráter ensaístico e sem alegação factual de resultado.
+- **Especial nº 001 — PARAR:** edição ampliada em HTML e PDF, com versões anteriores preservadas em `revista/arquivo/`.
+- **Transparência editorial:** [Método](https://iniciativa-via.com/via-hub/revista/metodo.html) e [Correções](https://iniciativa-via.com/via-hub/revista/correcoes.html) públicos; escopo e limites em [`revista/README.md`](revista/README.md).
+- **Limite:** conteúdo educativo e editorial; não substitui triagem, diagnóstico nem dados epidemiológicos em tempo real.
+
 ## Publicação
 
 | Endereço público | Código versionado | Escopo |
@@ -13,6 +22,7 @@ O `index.html` deste repositório é a entrada de `/via-hub/`, não da raiz `/` 
 
 ## Acesso aos módulos
 
+- [Saúde na Última Semana — Revista Eletrônica VIA](https://iniciativa-via.com/via-hub/revista/)
 - [Sobre — perfil do fundador](https://iniciativa-via.com/via-hub/sobre/)
 - [Mentoria Sincronismo Híbrido — oferta paga](https://iniciativa-via.com/via-hub/mentoria-sincronismo-hibrido/)
 - [VIA MENTE — MBRP-8](https://iniciativa-via.com/via-hub/via-mente-mbrp/)
@@ -22,7 +32,6 @@ O `index.html` deste repositório é a entrada de `/via-hub/`, não da raiz `/` 
 - [Bem-Estar Multissensorial](https://iniciativa-via.com/via-hub/bem-estar-multissensorial/)
 - [VIA Soberania Informacional](https://iniciativa-via.com/via-hub/soberania-informacional/), com [Soberania cognitiva](https://iniciativa-via.com/via-hub/soberania-informacional/soberania-cognitiva/) e [Autonomia operacional](https://iniciativa-via.com/via-hub/soberania-informacional/autonomia-operacional/)
 - [Regulação Federal de IA em Saúde](https://iniciativa-via.com/via-hub/regulacao-federal-ia/), com [EVAM Conversor](https://iniciativa-via.com/via-hub/regulacao-federal-ia/evam/) e um [laboratório sintético](regulacao-federal-ia/lab/) no repositório
-- [Saúde na Última Semana — Revista Eletrônica VIA](https://iniciativa-via.com/via-hub/revista/)
 
 ## Estrutura e manutenção
 
