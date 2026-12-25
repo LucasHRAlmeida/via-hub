@@ -1,79 +1,38 @@
-# Iniciativa VIA — portal institucional
+# Iniciativa VIA — hub institucional
 
-Hub canônico da Iniciativa VIA: arquitetura modular que transforma evidência em decisão e método em ferramenta — raciocínio clínico auditável, educação médica, regulação, saúde pública e tecnologia, com responsabilidade humana no centro.
+Repositório canônico do VIA Hub: reúne conteúdo institucional, educação médica, raciocínio clínico, regulação, saúde pública e ferramentas de saúde digital. As demonstrações devem explicitar seu estágio, escopo e limites.
 
-## Acesso
+## Publicação
 
-O portal é servido pelo GitHub Pages sob o domínio próprio `iniciativa-via.com`, com HTTPS ativo. As URLs canônicas do hub são as listadas abaixo.
+| Endereço público | Código versionado | Escopo |
+| --- | --- | --- |
+| <https://iniciativa-via.com/> | `LucasHRAlmeida/LucasHRAlmeida.github.io` | Raiz do domínio institucional |
+| <https://iniciativa-via.com/via-hub/> | `LucasHRAlmeida/via-hub` (este repositório) | Hub institucional e seus módulos |
 
-- Portal: <https://iniciativa-via.com/via-hub/>
-- Sobre (perfil do fundador): <https://iniciativa-via.com/via-hub/sobre/>
-- Mentoria Sincronismo Híbrido (oferta paga): <https://iniciativa-via.com/via-hub/mentoria-sincronismo-hibrido/>
-- VIA MENTE — MBRP-8: <https://iniciativa-via.com/via-hub/via-mente-mbrp/>
-- VIA Literacia — Programação, Git e GitHub: <https://iniciativa-via.com/via-hub/via-literacia-programacao-github/>
-- Ponte YouTube ↔ módulos: <https://iniciativa-via.com/via-hub/ponte/>
-- VIA Economia & Saúde: <https://iniciativa-via.com/via-hub/via-economia-saude/>
-- Bem-Estar Multissensorial: <https://iniciativa-via.com/via-hub/bem-estar-multissensorial/>
-- VIA Soberania Informacional: <https://iniciativa-via.com/via-hub/soberania-informacional/>
-- Soberania cognitiva (alicerce): <https://iniciativa-via.com/via-hub/soberania-informacional/soberania-cognitiva/>
-- Autonomia operacional (alicerce): <https://iniciativa-via.com/via-hub/soberania-informacional/autonomia-operacional/>
-- Regulação Federal de IA em Saúde: <https://iniciativa-via.com/via-hub/regulacao-federal-ia/>
-- EVAM Conversor: <https://iniciativa-via.com/via-hub/regulacao-federal-ia/evam/>
-- Saúde na Última Semana — Revista Eletrônica VIA: <https://iniciativa-via.com/via-hub/revista/>
+O `index.html` deste repositório é a entrada de `/via-hub/`, não da raiz `/` do domínio. Os dois endereços têm escopos distintos.
 
-## Estrutura
+## Acesso aos módulos
 
-**Raiz do site (GitHub Pages)**
+- [Sobre — perfil do fundador](https://iniciativa-via.com/via-hub/sobre/)
+- [Mentoria Sincronismo Híbrido — oferta paga](https://iniciativa-via.com/via-hub/mentoria-sincronismo-hibrido/)
+- [VIA MENTE — MBRP-8](https://iniciativa-via.com/via-hub/via-mente-mbrp/)
+- [VIA Literacia — Programação, Git e GitHub](https://iniciativa-via.com/via-hub/via-literacia-programacao-github/)
+- [Ponte YouTube ↔ módulos](https://iniciativa-via.com/via-hub/ponte/)
+- [VIA Economia & Saúde](https://iniciativa-via.com/via-hub/via-economia-saude/)
+- [Bem-Estar Multissensorial](https://iniciativa-via.com/via-hub/bem-estar-multissensorial/)
+- [VIA Soberania Informacional](https://iniciativa-via.com/via-hub/soberania-informacional/), com [Soberania cognitiva](https://iniciativa-via.com/via-hub/soberania-informacional/soberania-cognitiva/) e [Autonomia operacional](https://iniciativa-via.com/via-hub/soberania-informacional/autonomia-operacional/)
+- [Regulação Federal de IA em Saúde](https://iniciativa-via.com/via-hub/regulacao-federal-ia/), com [EVAM Conversor](https://iniciativa-via.com/via-hub/regulacao-federal-ia/evam/) e um [laboratório sintético](regulacao-federal-ia/lab/) no repositório
+- [Saúde na Última Semana — Revista Eletrônica VIA](https://iniciativa-via.com/via-hub/revista/)
 
-- `index.html` — conteúdo e semântica da página.
-- `styles.css` — sistema visual responsivo com a paleta institucional VIA.
-- `app.js` — navegação móvel, filtros e renderização segura do portfólio.
-- `projects.json` — fonte versionada das demonstrações e respectivos status.
-- `sitemap.xml` — mapa de URLs do hub para indexação em buscadores.
-- `robots.txt` — diretivas de rastreamento para crawlers, referenciando o sitemap.
-- `ai.txt` / `llms.txt` — mapa de conteúdo e política de uso para agentes de IA.
-- `humans.txt` — créditos.
-- `SECURITY.md` — política de segurança e canal de divulgação responsável.
-- `.well-known/security.txt` — política de segurança em formato padronizado (RFC 9116).
-- `.nojekyll` — publicação direta dos arquivos estáticos pelo GitHub Pages.
+## Estrutura e manutenção
 
-**Governança de repositório**
-
-- `.github/ISSUE_TEMPLATE/parceria.yml` — formulário para propostas institucionais.
-- `.github/ISSUE_TEMPLATE/config.yml` — configuração do seletor de templates de issue.
-- `.claude/settings.json` — configuração de sessão para agentes Claude Code operando neste repositório.
-- `assets/` — imagens institucionais (retrato do fundador, selo de marca, cartão social do hub).
-
-**Módulos**
-
-- `sobre/index.html` — página institucional "Sobre", com o perfil do fundador.
-- `mentoria-sincronismo-hibrido/` — landing pública da oferta de mentoria paga (calibração de juízo clínico).
-- `via-mente-mbrp/index.html` — webapp psicoeducacional MBRP-8.
-- `via-mente-mbrp/README.md` — escopo e documentação do módulo.
-- `via-literacia-programacao-github/index.html` — trilha web introdutória com progresso local.
-- `via-literacia-programacao-github/apostila.md` — fonte pedagógica versionada de programação, Git e GitHub.
-- `via-literacia-programacao-github/README.md` — documentação editorial e técnica do módulo.
-- `via-economia-saude/index.html` — trilha interativa com diagnóstico, simuladores locais e plano de ação.
-- `via-economia-saude/conteudo.md` — fonte editorial versionada de economia e saúde.
-- `via-economia-saude/EDITORIAL.md` — diretrizes editoriais do módulo.
-- `via-economia-saude/README.md` — escopo, privacidade, limites e manutenção do módulo.
-- `via-economia-saude/og.png` — cartão social alinhado ao branding VIA.
-- `bem-estar-multissensorial/index.html` — guia multissensorial de bem-estar (música, cores e aromas).
-- `bem-estar-multissensorial/README.md` — escopo, limitações e documentação do módulo.
-- `soberania-informacional/index.html` — frente de proteção de dados, autonomia e direitos digitais.
-- `soberania-informacional/README.md` — tese, escopo e limites editoriais do módulo.
-- `soberania-informacional/docs/` — protocolo de evidência, modelo de representação administrativa (ANPD) e tese do módulo.
-- `regulacao-federal-ia/index.html` — briefing interativo sobre governança federativa de transferências interestaduais de pacientes críticos no SUS.
-- `regulacao-federal-ia/README.md` — diagnóstico sistêmico, analogia operacional (CRM/AF447) e proposta técnica do módulo.
-- `regulacao-federal-ia/evam/` — conversor local de narrativa clínica para resumo e schema regulatório versionados.
-- `regulacao-federal-ia/lab/` — sandbox sintético de matching entre necessidade clínica e capacidade resolutiva.
-- `revista/index.html` — edição corrente da revista eletrônica semanal, com curadoria por relevância e fontes primárias.
-- `revista/README.md` — escopo, limites e regras editoriais do módulo.
-
-**Documentação interna**
-
-- `docs/decisoes/0001-tese-fundadora.md` — registro de decisão de arquitetura (ADR 0001): tese fundadora da Iniciativa VIA.
-- A raiz do domínio próprio é versionada exclusivamente em `LucasHRAlmeida/LucasHRAlmeida.github.io`; este repositório não mantém espelho publicável.
+- `index.html`, `styles.css`, `hub.css`, `app.js`, `projects.json` e `assets/` — entrada, apresentação, navegação e catálogo do hub.
+- `sitemap.xml` — [sitemap do hub](https://iniciativa-via.com/via-hub/sitemap.xml), distinto do [sitemap da raiz](https://iniciativa-via.com/sitemap.xml). Envio de sitemap não equivale a indexação; verifique cada URL no Search Console.
+- `robots.txt` — arquivo versionado no projeto; não confundir com o `robots.txt` da raiz do domínio.
+- `ai.txt`, `llms.txt` e `humans.txt` — documentação de conteúdo e créditos.
+- `SECURITY.md` e `.well-known/` — documentação de segurança no repositório.
+- `.github/`, `CONTRIBUTING.md` e `AGENTS.md` — contribuição e manutenção.
+- [`docs/decisoes/0001-tese-fundadora.md`](docs/decisoes/0001-tese-fundadora.md) — ADR 0001: tese fundadora da Iniciativa VIA.
 
 ## Princípios editoriais
 
@@ -84,22 +43,13 @@ O portal é servido pelo GitHub Pages sob o domínio próprio `iniciativa-via.co
 
 ## Desenvolvimento local
 
-Não há etapa de build nem dependências externas:
-
-```bash
-python -m http.server 8000
-```
-
-Depois, abra `http://localhost:8000`.
+A partir da raiz do repositório, sirva os arquivos estáticos com `python -m http.server 8000` e abra `http://localhost:8000/`. Essa visualização local não reproduz o prefixo público `/via-hub/`.
 
 ---
 
-**Dr Lucas HR — Médico Generalista (FMRP-USP)**
-
-CRM-SP: 226836 | CRM-MG: 109752
-
+Dr Lucas HR — Médico Generalista (FMRP-USP)  
+CRM-SP: 226836 | CRM-MG: 109752  
 [WhatsApp Business: +55 35 98441-0983](https://wa.me/5535984410983)
 
-**Iniciativa VIA — Vida Integrada e Autônoma**
-
+Iniciativa VIA — Vida Integrada e Autônoma  
 Ciência e Tecnologia a serviço do Cuidado.
