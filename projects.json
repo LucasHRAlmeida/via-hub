@@ -59,6 +59,18 @@
           "JSON/CSV",
           "PDF report"
         ]
+      },
+      "es": {
+        "name": "Vias de Sinalización Oncológica",
+        "kicker": "Oncología molecular · enseñanza",
+        "status": "estable",
+        "description": "Plataforma interactiva sobre los 14 Hallmarks del cáncer, vías de señalización, genes clave y terapias objetivo, con quiz y informe de desempeño.",
+        "tags": [
+          "14 hallmarks",
+          "Kiz comentado",
+          "JSON/CSV",
+          "informe PDF"
+        ]
       }
     },
     {
@@ -91,6 +103,19 @@
           "action threshold",
           "value of information",
           "credal network",
+          "v0.3.0"
+        ]
+      },
+      "es": {
+        "name": "Escala móvil de Evidencia",
+        "kicker": "Instrumento 01 · calibración de juicio clínico",
+        "status": "borrador público",
+        "description": "Instrumento interactivo que calcula el umbral de acción, audita el juicio y propaga la incertidumbre de los multiplicadores por valor de la información y sobre credal. Todavía sin validación prospectiva.",
+        "tags": [
+          "Pauker-Kassirer",
+          "umbral de acción",
+          "valor de la información",
+          "red credal",
           "v0.3.0"
         ]
       }
@@ -126,6 +151,18 @@
           "Mobile Scale",
           "cohort"
         ]
+      },
+      "es": {
+        "name": "Mentoria Sincronismo híbrido",
+        "kicker": "Educación médica · calibración de juicio",
+        "status": "bajo demanda",
+        "description": "Calibración de juicio clínico en régimen híbrido: sesiones síncronas densas + estructura asíncrona de templates, feedback y Escala Móvil de Evidencia. Oferta paga, cohort cerrada o 1:1.",
+        "tags": [
+          "phronesis",
+          "SBAR",
+          "Escala móvil",
+          "Cohort"
+        ]
       }
     },
     {
@@ -159,6 +196,18 @@
           "dashboard",
           "local feedback"
         ]
+      },
+      "es": {
+        "name": "Mentoria IA Literacy — OSCE",
+        "kicker": "Educación médica · simulación",
+        "status": "beta",
+        "description": "Simulador de estaciones clínicas con checklists estructurados y panel de progreso. El prototipo demuestra la interfaz educativa; no alega evaluación por IA en producción.",
+        "tags": [
+          "OSCE",
+          "checklists",
+          "dashboard",
+          "retroalimentación local"
+        ]
       }
     },
     {
@@ -190,6 +239,18 @@
           "prevention",
           "vaccination",
           "risk communication"
+        ]
+      },
+      "es": {
+        "name": "Salud en la última semana — Revista Electrónica VIA",
+        "kicker": "Salud pública · comunicación",
+        "status": "publicado",
+        "description": "Revista semanal que hierarquiza hechos de salud pública, ciencia, cuidado y tecnología, con fuentes primarias, implicaciones prácticas y límites declarados.",
+        "tags": [
+          "vigilancia",
+          "prevención",
+          "vacunación",
+          "Comunicación de riesgo"
         ]
       }
     },
@@ -226,6 +287,18 @@
           "56 days",
           "localStorage"
         ]
+      },
+      "es": {
+        "name": "VIA MENTE — MBRP-8",
+        "kicker": "Salud mental · prevención de recaídas",
+        "status": "beta · piloto de distribución",
+        "description": "Hoja de ruta psicoeducacional interactiva de 8 semanas, basada en el foco-Based Relapse Prevention, con prácticas diarias, herramientas de campo y registro local de progreso.",
+        "tags": [
+          "MBRP",
+          "mindfulness",
+          "56 días",
+          "localStorage"
+        ]
       }
     },
     {
@@ -258,6 +331,18 @@
           "Git and GitHub",
           "4–6 hours",
           "local progress"
+        ]
+      },
+      "es": {
+        "name": "VIA Literacia — Programación, Git y GitHub",
+        "kicker": "Literacia digital · aprendizaje práctica",
+        "status": "publicado",
+        "description": "Ruta introductiva en Python que conecta conceptos de programación a un proyecto con Git, publicado en branch e integrado por pull request.",
+        "tags": [
+          "Python",
+          "Git y GitHub",
+          "4-6 horas",
+          "progreso local"
         ]
       }
     },
@@ -294,6 +379,18 @@
           "reserve",
           "local data"
         ]
+      },
+      "es": {
+        "name": "VIA Economía y Salud",
+        "kicker": "Educación financiera · práctica médica",
+        "status": "MVP educacional · piloto de distribución",
+        "description": "Ruta interactiva para hacer caja, valor de referencia, punto de equilibrio y reserva más legibles en la práctica de profesionales de la salud, con diagnóstico, simuladores locales, casos y plan de acción.",
+        "tags": [
+          "flujo de caja",
+          "punto de equilibrio",
+          "reserva",
+          "datos locales"
+        ]
       }
     },
     {
@@ -326,6 +423,18 @@
           "profiling",
           "traceability",
           "data-subject rights"
+        ]
+      },
+      "es": {
+        "name": "VIA Soberanía Informacional",
+        "kicker": "Derechos digitales · Protección de datos",
+        "status": "en estructuración",
+        "description": "Frente público de alfabetización, documentación y defensa de la autonomía ante la recolección opaca, perfilamiento y uso de datos que puedan incidir sobre vulnerabilidades. No realiza análisis jurídico formal.",
+        "tags": [
+          "LGPD",
+          "perfilamiento",
+          "trazabilidad",
+          "Derechos del titular"
         ]
       }
     },
@@ -361,6 +470,19 @@
           "clinical CRM",
           "epistemology",
           "transfers"
+        ]
+      },
+      "es": {
+        "name": "Regulación Federal IA",
+        "kicker": "Gobernanza sistémica · transferencias interestatales",
+        "status": "propuesta conceptual",
+        "description": "Arquitectura de inteligencia federativa para orquestación de transferencias críticas entre estados del SUS. Integra diagnóstico sistémico (caso-sentinela), lecciones de seguridad aeronáutica (AF447), 3 pilares técnicos (IA, enrutamiento, corredores aeromédicos) y episteme clínica (Canguilhem, Nietzsche, phrónesis).",
+        "tags": [
+          "SUS",
+          "IA federativa",
+          "CRM clínico",
+          "epistemología",
+          "Transferencias"
         ]
       }
     }

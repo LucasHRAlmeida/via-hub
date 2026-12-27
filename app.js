@@ -36,7 +36,7 @@ function buildLink(label, href, className = "project-link") {
 }
 
 function createProjectCard(project, index) {
-  const loc = (state.lang === "en" && project.en) ? project.en : project;
+  const loc = (state.lang !== "pt" && project[state.lang]) ? project[state.lang] : project;
   const card = document.createElement("article");
   card.className = `project-card${project.featured ? " is-featured" : ""}`;
   card.dataset.categories = project.categories.join(" ");
@@ -434,7 +434,148 @@ const I18N = {
     "card.modulo": "Open module",
     "card.demo": "Open demo",
     "card.codigo": "View code",
-    "card.lock": "Access by institutional conversation"
+    "card.lock": "Access by institutional conversation",
+  /* es: traducción automática con Argos Translate, paquete translate-pt_es 1.0
+     (modelo OPUS/CTranslate2), generada el 2026-12-27. Revisión trilingüe pendiente. */
+  es: {
+    "skip": "Ir al contenido",
+    "brand.sub": "Vida Integrada y Autónoma",
+    "nav.tese": "Tesis",
+    "nav.metodo": "Método",
+    "nav.frentes": "Frentes",
+    "nav.piloto": "Piloto",
+    "nav.portfolio": "Portafolio",
+    "nav.parcerias": "Asociaciones",
+    "nav.sobre": "Sobre el fundador",
+    "nav.faq": "FAQ",
+    "cta": "Propor asociación",
+    "menu": "Abrir navegación",
+    "eyebrow": "Iniciativa médica científica independiente",
+    "hero.h1": "De la evidencia a la interfaz.<br><em>Del problema real a la herramienta.</em>",
+    "hero.lede": "La Iniciativa VIA conecta medicina, investigación y tecnología para transformar conocimiento validado en educación, apoyo a la decisión y soluciones de salud pública — con alcance explícito, trazabilidad y supervisión humana.",
+    "btn.piloto": "Abrir piloto",
+    "btn.metodo": "Conocer el método",
+    "fact.1": "series piloto",
+    "fact.2": "frentes conectados",
+    "fact.3": "criterio: utilidad verificable",
+    "sys.head": "VIA / sistema de trabajo",
+    "sys.live": "en construcción",
+    "sys.foot.a": "Conocimiento",
+    "sys.foot.b": "Estructura",
+    "sys.foot.c": "Decisión",
+    "node.a": "Evidencia",
+    "node.b": "Clínica",
+    "node.c": "Datos",
+    "node.d": "Interfaz",
+    "kicker.tese": "01 · La tesis",
+    "tese.h2": "El cuello rara vez es sólo falta de información.",
+    "tese.lead": "Es la distancia entre la información y la decisión: contenido sin estructura, sistemas que no conversan e interfaces que esconden sus propios límites.",
+    "tese.p2": "VIA nace para trabajar en esa distancia. El punto de partida no es “usar IA”, pero definir con precisión el problema clínico, educacional o sistémico; sólo entonces elegir la tecnología compatible con el riesgo y con el contexto de uso.",
+    "callout.span": "Principio operativo",
+    "callout.strong": "Autonomía con responsabilidad: tecnología al servicio del cuidado, con validación, transparencia y supervisión humana.",
+    "kicker.metodo": "02 · Método VIA",
+    "metodo.h2": "La tecnología entra después de la pregunta correcta.",
+    "metodo.p": "El proceso separa fuente, modelo, interfaz y validación. Misturálos produce demos vistosas y sistemas frágiles.",
+    "m1.t": "Problema y contexto",
+    "m1.p": "¿Quién decide, bajo qué presión y con qué consecuencia?",
+    "m2.t": "Conocimiento versionado",
+    "m2.p": "Fuentes, reglas, incertidumbres y límites de validez.",
+    "m3.t": "Representación estructurada",
+    "m3.p": "Datos y criterios transformados en componentes auditables.",
+    "m4.t": "Interfaz o modelo",
+    "m4.p": "La tecnología mínima suficiente para el trabajo real.",
+    "m5.t": "Validación e implantación",
+    "m5.p": "Prueba, registro de error, gobernanza y escala proporcional al riesgo.",
+    "mn1.span": "Separación crítica",
+    "mn1.h": "La fuente no es la herramienta.",
+    "mn1.p": "El conocimiento permanece reaprovechable y actualizable; cada interfaz declara cual versión utiliza.",
+    "mn2.span": "Criterio clínico",
+    "mn2.h": "Error útil es un error rastreable.",
+    "mn2.p": "El objetivo no es ocultar fallas, sino hacerlas legibles lo bastante para orientar calibración y gobernanza.",
+    "mn3.span": "Criterio técnico",
+    "mn3.h": "Complejidad necesita pagar alquiler.",
+    "mn3.p": "Una capa nueva solo entra cuando reduce el riesgo, el trabajo o la ambigüedad de forma demostrable.",
+    "kicker.frentes": "03 · Frentes de actuación",
+    "frentes.h2": "Una estructura única. Cinco puertas de entrada.",
+    "frentes.p": "La taxonomía preserva las diferencias entre cuidado, ciencia e ingeniería sin romper las conexiones entre ellas.",
+    "f1.label": "Actuación-fil",
+    "f1.h": "Medicina y educación clínica",
+    "f1.p": "Casos, simulaciones, razonamiento clínico y herramientas que traducen contenido denso en aprendizaje y decisión.",
+    "f1.li1": "Educación médica",
+    "f1.li2": "Oncología molecular",
+    "f1.li3": "Raciocinio clínico y OSCE",
+    "f2.label": "Escala poblacional",
+    "f2.h": "Salud pública",
+    "f2.p": "Vigilancia, prevención y comunicación de riesgo dirigidas a comunidades y sistemas de salud.",
+    "f3.label": "Habilidad transversal",
+    "f3.h": "Tecnología, datos y derechos",
+    "f3.p": "Aplicaciones web, IA aplicada y gobernanza que hacen el conocimiento operativo sin desproteger la autonomía del usuario.",
+    "f4.label": "Fuente",
+    "f4.h": "Producción de conocimiento",
+    "f4.p": "Referencias, síntesis y materiales didácticos versionados antes de abastecer cualquier herramienta.",
+    "f5.label": "Paso, no dirección",
+    "f5.h": "Laboratorio",
+    "kicker.piloto": "04 · Piloto de distribución",
+    "piloto.h2": "Dos módulos maduros vieron serie.",
+    "piloto.p": "MBRP-8 y Economía &amp; Salud ya tienen fuente, interfaz y límite. Lo que faltaba era la voz con packaging consistente y el enlace de vuelta.",
+    "piloto.c1.label": "VIA MENTE",
+    "piloto.c1.h": "MBRP-8",
+    "piloto.c1.p": "Ocho semanas. El video traduce la semana; el módulo opera la práctica.",
+    "piloto.c1.a": "Serie y guiones →",
+    "piloto.c2.label": "VIA ECONOMIA",
+    "piloto.c2.h": "Economía y salud",
+    "piloto.c2.p": "Caja, equilibrio, reserva. El número sirve a la decisión; no mercantiliza el cuidado.",
+    "piloto.c2.a": "Serie y guiones →",
+    "piloto.c3.label": "Contrato",
+    "piloto.c3.h": "via-bridge.json",
+    "piloto.c3.p": "Las ID de YouTube son campo. El acceso rápido /v/slug/ep no rompe.",
+    "piloto.c3.a": "Abrir el puente →",
+    "kicker.portfolio": "05 · Portafolio",
+    "portfolio.h2": "El resto, agrupado, no por recencia.",
+    "portfolio.p": "Proyectos pequeños por diseño, públicos cuando maduros y claros en cuanto a lo que hacen, y a lo que aún no hacen.",
+    "portfolio.loading": "Cargando cartera...",
+    "filter.aria": "Filtrar demostraciones",
+    "filter.all": "Todos",
+    "filter.medicina": "Medicina",
+    "filter.educacao": "Educación",
+    "filter.saude-publica": "Salud pública",
+    "filter.sistemas": "Sistemas",
+    "filter.direitos-digitais": "Derechos digitales",
+    "kicker.parcerias": "06 · Asociaciones",
+    "parcerias.h2": "Problemas difíciles piden alianzas específicas.",
+    "parcerias.p": "VIA busca instituciones de salud, grupos de investigación, universidades, gestores y equipos técnicos con un problema real, acceso legítimo al contexto y disposición para validar — no sólo para \"colocar IA\" en una presentación.",
+    "parcerias.cta": "Estructurar una propuesta",
+    "parcerias.panel": "Lo que una buena conversación inicial trae",
+    "parcerias.i1.t": "Un cuello observable",
+    "parcerias.i1.s": "proceso, público, frecuencia e impacto",
+    "parcerias.i2.t": "Una hipótesis de valor",
+    "parcerias.i2.s": "lo que debería mejorar y cómo medir",
+    "parcerias.i3.t": "Un campo de validación",
+    "parcerias.i3.s": "quien prueba, supervisa y puede interrumpir",
+    "parcerias.i4.t": "Fronteras honestas",
+    "parcerias.i4.s": "datos disponibles, riesgos y restricciones reales",
+    "kicker.fundador": "Fundador y dirección clínica",
+    "fundador.role": "Médico Generalista · FMRP-USP",
+    "fundador.p": "VIA parte de una posición deliberadamente híbrida: el problema es leído por dentro de la medicina y traducido hasta una forma que investigadores, ingenieros, gestores y usuarios puedan interrogar en conjunto.",
+    "fundador.sobre": "Sobre el fundador",
+    "fundador.portfolio": "Portafolio público",
+    "fundador.alt": "Sello personal LA 31 de Dr Lucas HR Almeida",
+    "footer.identity": "Dr Lucas HR Almeida — Médico Generalista (FMRP-USP) CRM-SP: 226836 | CRM-MG: 109752",
+    "footer.whatsapp": "WhatsApp Business: +55 35 98441-0983",
+    "footer.initiative": "Iniciativa VIA — Vida Integrada y Autónoma",
+    "footer.tagline": "Ciencia y Tecnología al servicio del Cuidado.",
+    "footer.code": "Código y versiones  ⁇ ",
+    "footer.copy": "Iniciativa VIA",
+    "footer.built": "Construido como parte del propio portafolio.",
+    "cross.role": "Médico Generalista (FMRP-USP) · CRM-SP 226836 | CRM-MG 109752",
+    "cross.line": "Iniciativa VIA — Vida Integrada y Autónoma · Ciencia y Tecnología al servicio del Cuidado.",
+    "cross.sobre": "Sobre el fundador",
+    "card.serie": "Abrir serie",
+    "card.modulo": "Abrir módulo",
+    "card.demo": "Abrir demostración",
+    "card.codigo": "Ver código",
+    "card.lock": "Acceso bajo conversación institucional"
+  }
   }
 };
 
@@ -450,8 +591,8 @@ function setHtml(selector, value) {
 
 function applyLang(lang) {
   const t = I18N[lang] || I18N.pt;
-  state.lang = lang === "en" ? "en" : "pt";
-  document.documentElement.lang = state.lang === "en" ? "en" : "pt-BR";
+  state.lang = (lang === "en" || lang === "es") ? lang : "pt";
+  document.documentElement.lang = state.lang === "pt" ? "pt-BR" : state.lang;
 
   setText(".skip-link", t.skip);
   setText(".brand-copy small", t["brand.sub"]);
@@ -786,13 +927,90 @@ const I18N_ATTR = { en: {
   "nh.pf.fund.a": "About the founder →",
   "nh.pf.faq.h": "Questions",
   "nh.pf.faq.p": "Answers about VIA, its modules and the limits of each."
+},
+  es: {
+  "nh.nav.frentes": "Frentes",
+  "nh.nav.revista": "Revista",
+  "nh.nav.projetos": "Proyectos",
+  "nh.hero.h1": "De la evidencia a la interfaz. <em>Del problema real a la herramienta.",
+  "nh.hero.lede": "La VIA conecta medicina, investigación y tecnología para transformar conocimiento validado en educación, apoyo a la decisión y salud pública, con alcance explícito y supervisión humana.",
+  "nh.hero.b1": "Ver los frentes",
+  "nh.hero.consult": "Consultas y consultoría en salud →",
+  "nh.metodo.k": "Tese y método",
+  "nh.metodo.h2": "La fuente no es la herramienta.",
+  "nh.metodo.lead": "El cuello rara vez es falta de información. Es la distancia entre la información y la decisión, y VIA trabaja en esa distancia.",
+  "nh.p1.h": "Error útil es un error rastreable.",
+  "nh.p1.p": "Cada afirmación apunta la fuente; cada corrección queda a la vista.",
+  "nh.p2.h": "Complejidad paga alquiler.",
+  "nh.p2.p": "Sólo entra lo que mejora una decisión real.",
+  "nh.p3.h": "Humano en la puerta.",
+  "nh.p3.p": "Nada es publicado o decidido sin responsable identificado.",
+  "nh.dest.k": "En destaque",
+  "nh.dest.h2": "Lo que VIA tiene más importante ahora",
+  "nh.rev.idx": "01 · Revista",
+  "nh.rev.pill": "Revista Electrónica VIA",
+  "nh.rev.status": "Edición renovada en el aire",
+  "nh.rev.h3": "Una edición renovada, en texto y audio",
+  "nh.rev.p": "La Revista volvió, en un formato que se puede leer o escuchar sin perder el camino de vuelta a las fuentes.",
+  "nh.rev.small": "Fuentes declaradas, correcciones a la vista, revisión independiente antes de publicar.",
+  "nh.rev.b1": "Bastidores",
+  "nh.rev.b2": "Leer la edición renovada",
+  "nh.c2.idx": "02 · Gobernanza",
+  "nh.c2.pill": "Propuesta conceptual",
+  "nh.c2.meta": "Gobernanza sistémica · SUS",
+  "nh.c2.h3": "Regulación Federal IA",
+  "nh.c2.p": "Arquitectura de inteligencia federativa para orquestar transferencias críticas entre estados del SUS, con lecciones de la seguridad aérea y supervisión humana.",
+  "nh.c2.go": "Abrir la propuesta →",
+  "nh.c3.idx": "03 · Derechos digitales",
+  "nh.c3.pill": "En estructuración",
+  "nh.c3.meta": "Derechos digitales · Protección de datos",
+  "nh.c3.h3": "Soberanía Informacional",
+  "nh.c3.p": "Literacia, documentación y defensa de la autonomía delante de recolección opaca de datos, perfilamiento y uso que incida sobre vulnerabilidades.",
+  "nh.c3.go": "Conocer al frente →",
+  "nh.c4.idx": "04 · Juicio clínico",
+  "nh.c4.pill": "Borrador público",
+  "nh.c4.meta": "Instrumento 01 · juicio clínico",
+  "nh.c4.h3": "Escala móvil de Evidencia",
+  "nh.c4.p": "Calcula el umbral de acción, añade el juicio y propaga la incertidumbre por valor de la información.",
+  "nh.c4.go": "Usar el instrumento →",
+  "nh.c5.idx": "05 · Salud mental",
+  "nh.c5.pill": "Piloto de distribución",
+  "nh.c5.meta": "Salud mental · prevención de recaídas",
+  "nh.c5.p": "Ruta psicoeducacional de 8 semanas con prácticas diarias y registro local de progreso.",
+  "nh.c5.go": "Abrir piloto →",
+  "nh.proj.h2": "Otros proyectos",
+  "nh.pr1.a": "Vias de Sinalización Oncológica",
+  "nh.pr1.s": "Oncología molecular · enseñanza",
+  "nh.pr2.a": "VIA Economía y Salud",
+  "nh.pr2.s": "Educación financiera · práctica médica",
+  "nh.pr3.a": "VIA Literacia — Programación, Git y GitHub",
+  "nh.pr3.s": "Literacia digital · aprendizaje práctica",
+  "nh.pr4.a": "Mentoria IA Literacy — OSCE",
+  "nh.pr4.s": "Educación médica · simulación",
+  "nh.pr5.a": "Puente YouTube ↔ módulos",
+  "nh.pr5.s": "Serie MBRP-8 y Economía y Salud",
+  "nh.aut.k": "Autor y responsabilidad",
+  "nh.aut.role": "Médico Generalista (FMRP-USP)",
+  "nh.aut.p": "Fundador y responsable editorial de la Iniciativa VIA. Cada frente, ensayo y instrumento publicado aquí pasa por su decisión.",
+  "nh.aut.go": "Acerca del fundador →",
+  "nh.cons.k": "Consultas y consultoría en salud",
+  "nh.cons.h2": "Atención médica y asesoramiento para instituciones",
+  "nh.cons.wa": "Planificar por WhatsApp",
+  "nh.pf.parc.h": "Asociaciones",
+  "nh.pf.parc.p": "Instituciones con un problema real, acceso legítimo al contexto y disposición para validar.",
+  "nh.pf.parc.a": "Estructurar una propuesta →",
+  "nh.pf.fund.h": "Fundador",
+  "nh.pf.fund.p": "Trajetoria, formación y principios.",
+  "nh.pf.fund.a": "Acerca del fundador →",
+  "nh.pf.faq.h": "Preguntas",
+  "nh.pf.faq.p": "Respuestas sobre VIA, módulos y límites de cada uno."
 } };
 
 function applyAttrLang(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     if (el.dataset.i18nPt === undefined) el.dataset.i18nPt = el.innerHTML;
     const key = el.dataset.i18n;
-    const value = lang === "en" ? (I18N_ATTR.en[key] ?? (I18N.en || {})[key]) : null;
+    const value = lang !== "pt" ? ((I18N_ATTR[lang] || {})[key] ?? (I18N[lang] || {})[key]) : null;
     el.innerHTML = value ?? el.dataset.i18nPt;
   });
 }
@@ -820,7 +1038,7 @@ function injectLangToggle() {
   wrap.setAttribute("data-lang-toggle", "");
   wrap.setAttribute("role", "group");
   wrap.setAttribute("aria-label", "Language");
-  wrap.innerHTML = `<button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button>`;
+  wrap.innerHTML = `<button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button>`;
   const cta = inner.querySelector(".header-cta");
   if (cta) inner.insertBefore(wrap, cta);
   else inner.append(wrap);
@@ -828,7 +1046,7 @@ function injectLangToggle() {
   wrap.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-lang]");
     if (!btn) return;
-    const next = btn.dataset.lang === "en" ? "en" : "pt";
+    const next = (btn.dataset.lang === "en" || btn.dataset.lang === "es") ? btn.dataset.lang : "pt";
     try { localStorage.setItem("via-lang", next); } catch (_) {}
     applyLang(next);
   });
@@ -839,9 +1057,9 @@ injectLangToggle();
   let initial = "pt";
   try {
     const stored = localStorage.getItem("via-lang");
-    if (stored === "en") initial = "en";
+    if (stored === "en" || stored === "es") initial = stored;
   } catch (_) {}
-  if (initial === "en") applyLang("en");
+  if (initial !== "pt") applyLang(initial);
 }
 
 loadProjects();

@@ -467,13 +467,14 @@
 (function(){
   var T={
     pt:{s:"Edição renovada no ar",p:"A Revista voltou, num formato que se pode ler ou escutar sem perder o caminho de volta às fontes.",a:"Bastidores",b:"Ler a edição renovada"},
-    en:{s:"Renewed edition live",p:"The Magazine is back, in a format you can read or listen to without losing the path back to the sources.",a:"Behind the scenes",b:"Read the renewed edition"}
+    en:{s:"Renewed edition live",p:"The Magazine is back, in a format you can read or listen to without losing the path back to the sources.",a:"Behind the scenes",b:"Read the renewed edition"},
+    es:{s:"Edición renovada en el aire",p:"La Revista volvió, en un formato que se puede leer o escuchar sin perder el camino de vuelta a las fuentes.",a:"Bastidores",b:"Leer la edición renovada"}
   };
   var K={"nh.rev.status":"s","nh.rev.p":"p","nh.rev.b1":"a","nh.rev.b2":"b"};
   function apply(){
     var card=document.getElementById("revista");
     if(!card)return;
-    var l=document.documentElement.lang==="en"?"en":"pt";
+    var l=document.documentElement.lang==="en"?"en":(document.documentElement.lang==="es"?"es":"pt");
     Object.keys(K).forEach(function(k){
       var el=card.querySelector('[data-i18n="'+k+'"]');
       if(el&&el.textContent!==T[l][K[k]])el.textContent=T[l][K[k]];
