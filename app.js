@@ -291,6 +291,7 @@ const I18N = {
     "cross.role": "Médico Generalista (FMRP-USP) · CRM-SP 226836 | CRM-MG 109752",
     "cross.line": "Iniciativa VIA — Vida Integrada e Autônoma · Ciência e Tecnologia a serviço do Cuidado.",
     "cross.sobre": "Sobre o fundador",
+    "cross.doctoralia": "Doctoralia · avaliações ↗",
     "card.serie": "Abrir série",
     "card.modulo": "Abrir módulo",
     "card.demo": "Abrir demonstração",
@@ -430,6 +431,7 @@ const I18N = {
     "cross.role": "General Practitioner (FMRP-USP) · CRM-SP 226836 | CRM-MG 109752",
     "cross.line": "VIA Initiative — Integrated and Autonomous Life · Science and Technology in service of Care.",
     "cross.sobre": "About the founder",
+    "cross.doctoralia": "Doctoralia · avaliações ↗",
     "card.serie": "Open series",
     "card.modulo": "Open module",
     "card.demo": "Open demo",
@@ -448,9 +450,9 @@ const I18N = {
     "nav.parcerias": "Asociaciones",
     "nav.sobre": "Sobre el fundador",
     "nav.faq": "FAQ",
-    "cta": "Propor asociación",
+    "cta": "Proponer asociación",
     "menu": "Abrir navegación",
-    "eyebrow": "Iniciativa médica científica independiente",
+    "eyebrow": "Iniciativa médico-científica independiente",
     "hero.h1": "De la evidencia a la interfaz.<br><em>Del problema real a la herramienta.</em>",
     "hero.lede": "La Iniciativa VIA conecta medicina, investigación y tecnología para transformar conocimiento validado en educación, apoyo a la decisión y soluciones de salud pública — con alcance explícito, trazabilidad y supervisión humana.",
     "btn.piloto": "Abrir piloto",
@@ -470,12 +472,12 @@ const I18N = {
     "kicker.tese": "01 · La tesis",
     "tese.h2": "El cuello rara vez es sólo falta de información.",
     "tese.lead": "Es la distancia entre la información y la decisión: contenido sin estructura, sistemas que no conversan e interfaces que esconden sus propios límites.",
-    "tese.p2": "VIA nace para trabajar en esa distancia. El punto de partida no es “usar IA”, pero definir con precisión el problema clínico, educacional o sistémico; sólo entonces elegir la tecnología compatible con el riesgo y con el contexto de uso.",
+    "tese.p2": "VIA nace para trabajar en esa distancia. El punto de partida no es “usar IA”, sino definir con precisión el problema clínico, educacional o sistémico; sólo entonces elegir la tecnología compatible con el riesgo y con el contexto de uso.",
     "callout.span": "Principio operativo",
     "callout.strong": "Autonomía con responsabilidad: tecnología al servicio del cuidado, con validación, transparencia y supervisión humana.",
     "kicker.metodo": "02 · Método VIA",
     "metodo.h2": "La tecnología entra después de la pregunta correcta.",
-    "metodo.p": "El proceso separa fuente, modelo, interfaz y validación. Misturálos produce demos vistosas y sistemas frágiles.",
+    "metodo.p": "El proceso separa fuente, modelo, interfaz y validación. Al mezclarlos, produce demos vistosas y sistemas frágiles.",
     "m1.t": "Problema y contexto",
     "m1.p": "¿Quién decide, bajo qué presión y con qué consecuencia?",
     "m2.t": "Conocimiento versionado",
@@ -498,7 +500,7 @@ const I18N = {
     "kicker.frentes": "03 · Frentes de actuación",
     "frentes.h2": "Una estructura única. Cinco puertas de entrada.",
     "frentes.p": "La taxonomía preserva las diferencias entre cuidado, ciencia e ingeniería sin romper las conexiones entre ellas.",
-    "f1.label": "Actuación-fil",
+    "f1.label": "Actuación final",
     "f1.h": "Medicina y educación clínica",
     "f1.p": "Casos, simulaciones, razonamiento clínico y herramientas que traducen contenido denso en aprendizaje y decisión.",
     "f1.li1": "Educación médica",
@@ -513,10 +515,10 @@ const I18N = {
     "f4.label": "Fuente",
     "f4.h": "Producción de conocimiento",
     "f4.p": "Referencias, síntesis y materiales didácticos versionados antes de abastecer cualquier herramienta.",
-    "f5.label": "Paso, no dirección",
+    "f5.label": "Pasaje, no morada",
     "f5.h": "Laboratorio",
     "kicker.piloto": "04 · Piloto de distribución",
-    "piloto.h2": "Dos módulos maduros vieron serie.",
+    "piloto.h2": "Dos módulos maduros se vuelven serie.",
     "piloto.p": "MBRP-8 y Economía &amp; Salud ya tienen fuente, interfaz y límite. Lo que faltaba era la voz con packaging consistente y el enlace de vuelta.",
     "piloto.c1.label": "VIA MENTE",
     "piloto.c1.h": "MBRP-8",
@@ -528,12 +530,12 @@ const I18N = {
     "piloto.c2.a": "Serie y guiones →",
     "piloto.c3.label": "Contrato",
     "piloto.c3.h": "via-bridge.json",
-    "piloto.c3.p": "Las ID de YouTube son campo. El acceso rápido /v/slug/ep no rompe.",
+    "piloto.c3.p": "Los ID de YouTube son un campo. El acceso rápido /v/slug/ep no rompe.",
     "piloto.c3.a": "Abrir el puente →",
     "kicker.portfolio": "05 · Portafolio",
     "portfolio.h2": "El resto, agrupado, no por recencia.",
     "portfolio.p": "Proyectos pequeños por diseño, públicos cuando maduros y claros en cuanto a lo que hacen, y a lo que aún no hacen.",
-    "portfolio.loading": "Cargando cartera...",
+    "portfolio.loading": "Cargando el portafolio…",
     "filter.aria": "Filtrar demostraciones",
     "filter.all": "Todos",
     "filter.medicina": "Medicina",
@@ -560,21 +562,22 @@ const I18N = {
     "fundador.sobre": "Sobre el fundador",
     "fundador.portfolio": "Portafolio público",
     "fundador.alt": "Sello personal LA 31 de Dr Lucas HR Almeida",
-    "footer.identity": "Dr Lucas HR Almeida — Médico Generalista (FMRP-USP) CRM-SP: 226836 | CRM-MG: 109752",
+    "footer.identity": "Dr Lucas HR Almeida — Médico Generalista (FMRP-USP)\nCRM-SP: 226836 | CRM-MG: 109752",
     "footer.whatsapp": "WhatsApp Business: +55 35 98441-0983",
     "footer.initiative": "Iniciativa VIA — Vida Integrada y Autónoma",
     "footer.tagline": "Ciencia y Tecnología al servicio del Cuidado.",
-    "footer.code": "Código y versiones  ⁇ ",
+    "footer.code": "Código y versiones ↗",
     "footer.copy": "Iniciativa VIA",
     "footer.built": "Construido como parte del propio portafolio.",
     "cross.role": "Médico Generalista (FMRP-USP) · CRM-SP 226836 | CRM-MG 109752",
     "cross.line": "Iniciativa VIA — Vida Integrada y Autónoma · Ciencia y Tecnología al servicio del Cuidado.",
     "cross.sobre": "Sobre el fundador",
+    "cross.doctoralia": "Doctoralia · evaluaciones ↗",
     "card.serie": "Abrir serie",
     "card.modulo": "Abrir módulo",
     "card.demo": "Abrir demostración",
     "card.codigo": "Ver código",
-    "card.lock": "Acceso bajo conversación institucional"
+    "card.lock": "Acceso mediante conversación institucional"
   }
   }
 };
@@ -595,7 +598,7 @@ function applyLang(lang) {
   document.documentElement.lang = state.lang === "pt" ? "pt-BR" : state.lang;
 
   setText(".skip-link", t.skip);
-  setText(".brand-copy small", t["brand.sub"]);
+  document.querySelectorAll(".brand-copy small").forEach((el) => { el.textContent = t["brand.sub"]; });
   setText('.site-nav a[href="#tese"]', t["nav.tese"]);
   setText('.site-nav a[href="#metodo"]', t["nav.metodo"]);
   setText('.site-nav a[href="#frentes"]', t["nav.frentes"]);
@@ -816,7 +819,7 @@ function applyLang(lang) {
   }
   if (footerBase[1]) footerBase[1].textContent = t["footer.built"];
 
-  const hubLink = document.querySelector('a[href="https://iniciativa-via.com/via-hub/"]');
+  const hubLink = document.querySelector('aside a[href="https://iniciativa-via.com/via-hub/"]');
   const cross = hubLink?.closest("aside");
   if (cross && hubLink) {
     const linkDiv = hubLink.parentElement;
@@ -833,6 +836,8 @@ function applyLang(lang) {
     const sobreLink = linkDiv?.querySelector('a[href="https://iniciativa-via.com/via-hub/sobre/"]');
     hubLink.textContent = t["footer.copy"];
     if (sobreLink) sobreLink.textContent = t["cross.sobre"];
+    const doctoraliaLink = cross.querySelector('a[href*="doctoralia.com.br"]');
+    if (doctoraliaLink && t["cross.doctoralia"]) doctoraliaLink.textContent = t["cross.doctoralia"];
   }
 
   document.querySelectorAll("[data-lang-toggle] button").forEach((btn) => {
@@ -932,11 +937,11 @@ const I18N_ATTR = { en: {
   "nh.nav.frentes": "Frentes",
   "nh.nav.revista": "Revista",
   "nh.nav.projetos": "Proyectos",
-  "nh.hero.h1": "De la evidencia a la interfaz. <em>Del problema real a la herramienta.",
+  "nh.hero.h1": "De la evidencia a la interfaz. <em>Del problema real a la herramienta.</em>",
   "nh.hero.lede": "La VIA conecta medicina, investigación y tecnología para transformar conocimiento validado en educación, apoyo a la decisión y salud pública, con alcance explícito y supervisión humana.",
   "nh.hero.b1": "Ver los frentes",
   "nh.hero.consult": "Consultas y consultoría en salud →",
-  "nh.metodo.k": "Tese y método",
+  "nh.metodo.k": "Tesis y método",
   "nh.metodo.h2": "La fuente no es la herramienta.",
   "nh.metodo.lead": "El cuello rara vez es falta de información. Es la distancia entre la información y la decisión, y VIA trabaja en esa distancia.",
   "nh.p1.h": "Error útil es un error rastreable.",
@@ -945,7 +950,7 @@ const I18N_ATTR = { en: {
   "nh.p2.p": "Sólo entra lo que mejora una decisión real.",
   "nh.p3.h": "Humano en la puerta.",
   "nh.p3.p": "Nada es publicado o decidido sin responsable identificado.",
-  "nh.dest.k": "En destaque",
+  "nh.dest.k": "Elementos destacados",
   "nh.dest.h2": "Lo que VIA tiene más importante ahora",
   "nh.rev.idx": "01 · Revista",
   "nh.rev.pill": "Revista Electrónica VIA",
@@ -965,13 +970,13 @@ const I18N_ATTR = { en: {
   "nh.c3.pill": "En estructuración",
   "nh.c3.meta": "Derechos digitales · Protección de datos",
   "nh.c3.h3": "Soberanía Informacional",
-  "nh.c3.p": "Literacia, documentación y defensa de la autonomía delante de recolección opaca de datos, perfilamiento y uso que incida sobre vulnerabilidades.",
-  "nh.c3.go": "Conocer al frente →",
+  "nh.c3.p": "Literacia, documentación y defensa de la autonomía frente a la recolección opaca de datos, perfilamiento y uso que incida sobre vulnerabilidades.",
+  "nh.c3.go": "Conocer el frente →",
   "nh.c4.idx": "04 · Juicio clínico",
   "nh.c4.pill": "Borrador público",
   "nh.c4.meta": "Instrumento 01 · juicio clínico",
   "nh.c4.h3": "Escala móvil de Evidencia",
-  "nh.c4.p": "Calcula el umbral de acción, añade el juicio y propaga la incertidumbre por valor de la información.",
+  "nh.c4.p": "Calcula el umbral de acción, audita el juicio y propaga la incertidumbre por valor de la información.",
   "nh.c4.go": "Usar el instrumento →",
   "nh.c5.idx": "05 · Salud mental",
   "nh.c5.pill": "Piloto de distribución",
@@ -979,28 +984,28 @@ const I18N_ATTR = { en: {
   "nh.c5.p": "Ruta psicoeducacional de 8 semanas con prácticas diarias y registro local de progreso.",
   "nh.c5.go": "Abrir piloto →",
   "nh.proj.h2": "Otros proyectos",
-  "nh.pr1.a": "Vias de Sinalización Oncológica",
+  "nh.pr1.a": "Vías de señalización oncológica",
   "nh.pr1.s": "Oncología molecular · enseñanza",
   "nh.pr2.a": "VIA Economía y Salud",
   "nh.pr2.s": "Educación financiera · práctica médica",
   "nh.pr3.a": "VIA Literacia — Programación, Git y GitHub",
-  "nh.pr3.s": "Literacia digital · aprendizaje práctica",
-  "nh.pr4.a": "Mentoria IA Literacy — OSCE",
+  "nh.pr3.s": "Literacia digital · aprendizaje práctico",
+  "nh.pr4.a": "Mentoría IA Literacy — OSCE",
   "nh.pr4.s": "Educación médica · simulación",
   "nh.pr5.a": "Puente YouTube ↔ módulos",
-  "nh.pr5.s": "Serie MBRP-8 y Economía y Salud",
-  "nh.aut.k": "Autor y responsabilidad",
+  "nh.pr5.s": "Series de MBRP-8 y Economía y Salud",
+  "nh.aut.k": "Autoría y responsabilidad",
   "nh.aut.role": "Médico Generalista (FMRP-USP)",
   "nh.aut.p": "Fundador y responsable editorial de la Iniciativa VIA. Cada frente, ensayo y instrumento publicado aquí pasa por su decisión.",
   "nh.aut.go": "Acerca del fundador →",
   "nh.cons.k": "Consultas y consultoría en salud",
   "nh.cons.h2": "Atención médica y asesoramiento para instituciones",
-  "nh.cons.wa": "Planificar por WhatsApp",
+  "nh.cons.wa": "Programar por WhatsApp",
   "nh.pf.parc.h": "Asociaciones",
   "nh.pf.parc.p": "Instituciones con un problema real, acceso legítimo al contexto y disposición para validar.",
   "nh.pf.parc.a": "Estructurar una propuesta →",
   "nh.pf.fund.h": "Fundador",
-  "nh.pf.fund.p": "Trajetoria, formación y principios.",
+  "nh.pf.fund.p": "Trayectoria, formación y principios.",
   "nh.pf.fund.a": "Acerca del fundador →",
   "nh.pf.faq.h": "Preguntas",
   "nh.pf.faq.p": "Respuestas sobre VIA, módulos y límites de cada uno."
