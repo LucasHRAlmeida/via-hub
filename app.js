@@ -436,7 +436,8 @@ const I18N = {
     "card.modulo": "Open module",
     "card.demo": "Open demo",
     "card.codigo": "View code",
-    "card.lock": "Access by institutional conversation",
+    "card.lock": "Access by institutional conversation"
+  },
   /* es: traducción automática con Argos Translate, paquete translate-pt_es 1.0
      (modelo OPUS/CTranslate2), generada el 2026-12-27. Revisión trilingüe pendiente. */
   es: {
@@ -578,7 +579,6 @@ const I18N = {
     "card.demo": "Abrir demostración",
     "card.codigo": "Ver código",
     "card.lock": "Acceso mediante conversación institucional"
-  }
   }
 };
 
