@@ -1,8 +1,8 @@
-# Iniciativa VIA — hub institucional
+<div align="center"><h1>🌐 VIA Hub</h1><h3>Iniciativa VIA — Hub institucional</h3>  <img alt="Público" src="https://img.shields.io/badge/P%C3%9ABLICO-SIM-2ea44f"> <img alt="Idioma" src="https://img.shields.io/badge/IDIOMA-PORTUGU%C3%8AS-0969da"> <img alt="Iniciativa VIA" src="https://img.shields.io/badge/INICIATIVA-VIA-8250df"> <img alt="Hub" src="https://img.shields.io/badge/HUB-INSTITUCIONAL-bf8700"></div>
 
-Repositório canônico do VIA Hub: reúne conteúdo institucional, educação médica, raciocínio clínico, regulação, saúde pública e ferramentas de saúde digital. As demonstrações devem explicitar seu estágio, escopo e limites.
+Repositório canônico do VIA Hub: reúne conteúdo institucional, educação médica, raciocínio clínico, regulação, saúde pública e ferramentas de saúde digital. As demonstrações devem explicitar seu estágio, escopo e limites. <blockquote><strong>Kalos kaghatos</strong> — o belo e o bom juntos: forma cuidada a serviço de conteúdo verdadeiro, verificável e útil. Progressão desta página: Destaque → Publicação → Módulos → Estrutura → Princípios → Desenvolvimento.</blockquote>
 
-## Destaque: Revista Eletrônica VIA
+## 📰 Destaque: Revista Eletrônica VIA
 
 **[Saúde na Última Semana — Revista Eletrônica VIA](https://iniciativa-via.com/via-hub/revista/)** é a publicação editorial da Iniciativa: curadoria por relevância de saúde pública, ciência, cuidado e tecnologia, com cada alegação epidemiológica, regulatória ou quantitativa ligada à fonte primária correspondente.
 
@@ -11,7 +11,7 @@ Repositório canônico do VIA Hub: reúne conteúdo institucional, educação m�
 - **Transparência editorial:** [Método](https://iniciativa-via.com/via-hub/revista/metodo.html) e [Correções](https://iniciativa-via.com/via-hub/revista/correcoes.html) públicos; escopo e limites em [`revista/README.md`](revista/README.md).
 - **Limite:** conteúdo educativo e editorial; não substitui triagem, diagnóstico nem dados epidemiológicos em tempo real.
 
-## Publicação
+## 🌐 Publicação
 
 | Endereço público | Código versionado | Escopo |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Repositório canônico do VIA Hub: reúne conteúdo institucional, educação m�
 
 O `index.html` deste repositório é a entrada de `/via-hub/`, não da raiz `/` do domínio. Os dois endereços têm escopos distintos.
 
-## Acesso aos módulos
+## 🧭 Acesso aos módulos
 
 - [Saúde na Última Semana — Revista Eletrônica VIA](https://iniciativa-via.com/via-hub/revista/)
 - [Sobre — perfil do fundador](https://iniciativa-via.com/via-hub/sobre/)
@@ -33,24 +33,24 @@ O `index.html` deste repositório é a entrada de `/via-hub/`, não da raiz `/` 
 - [VIA Soberania Informacional](https://iniciativa-via.com/via-hub/soberania-informacional/), com [Soberania cognitiva](https://iniciativa-via.com/via-hub/soberania-informacional/soberania-cognitiva/) e [Autonomia operacional](https://iniciativa-via.com/via-hub/soberania-informacional/autonomia-operacional/)
 - [Regulação Federal de IA em Saúde](https://iniciativa-via.com/via-hub/regulacao-federal-ia/), com [EVAM Conversor](https://iniciativa-via.com/via-hub/regulacao-federal-ia/evam/) e um [laboratório sintético](regulacao-federal-ia/lab/) no repositório
 
-## Estrutura e manutenção
+## 🗂️ Estrutura e manutenção
 
-- `index.html`, `styles.css`, `hub.css`, `app.js`, `projects.json` e `assets/` — entrada, apresentação, navegação e catálogo do hub.
-- `sitemap.xml` — [sitemap do hub](https://iniciativa-via.com/via-hub/sitemap.xml), distinto do [sitemap da raiz](https://iniciativa-via.com/sitemap.xml). Envio de sitemap não equivale a indexação; verifique cada URL no Search Console.
+- `index.html`, `styles.css`, `hub.css`, `app.js`, `projects.json` e `assets/` — entrada, apresentação, navegação e catálogo do Hub.
+- `sitemap.xml` — [sitemap do Hub](https://iniciativa-via.com/via-hub/sitemap.xml), distinto do [sitemap da raiz](https://iniciativa-via.com/sitemap.xml). Envio de sitemap não equivale a indexação; verifique cada URL no Search Console.
 - `robots.txt` — arquivo versionado no projeto; não confundir com o `robots.txt` da raiz do domínio.
 - `ai.txt`, `llms.txt` e `humans.txt` — documentação de conteúdo e créditos.
 - `SECURITY.md` e `.well-known/` — documentação de segurança no repositório.
 - `.github/`, `CONTRIBUTING.md` e `AGENTS.md` — contribuição e manutenção.
 - [`docs/decisoes/0001-tese-fundadora.md`](docs/decisoes/0001-tese-fundadora.md) — ADR 0001: tese fundadora da Iniciativa VIA.
 
-## Princípios editoriais
+## 📜 Princípios editoriais
 
 1. Separar a fonte científica da ferramenta que a utiliza.
 2. Declarar estágio, escopo e limitações de cada demonstração.
 3. Evitar alegações de capacidade que o protótipo ainda não implementa.
 4. Tratar software como argumento verificável, não como peça cenográfica.
 
-## Desenvolvimento local
+## 🛠️ Desenvolvimento local
 
 A partir da raiz do repositório, sirva os arquivos estáticos com `python -m http.server 8000` e abra `http://localhost:8000/`. Essa visualização local não reproduz o prefixo público `/via-hub/`.
 
