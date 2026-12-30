@@ -1,6 +1,6 @@
 <div align="center"><img alt="Selo LA31" src="assets/brand/selo-la31.svg" width="96"><h1>🌐 VIA Hub</h1><h3>Iniciativa VIA — Hub institucional</h3>  <img alt="Público" src="https://img.shields.io/badge/P%C3%9ABLICO-SIM-2ea44f"> <img alt="Idioma" src="https://img.shields.io/badge/IDIOMA-PORTUGU%C3%8AS-0969da"> <img alt="Iniciativa VIA" src="https://img.shields.io/badge/INICIATIVA-VIA-8250df"> <img alt="Hub" src="https://img.shields.io/badge/HUB-INSTITUCIONAL-bf8700"></div>
 
-Repositório canônico do VIA Hub: reúne conteúdo institucional, educação médica, raciocínio clínico, regulação, saúde pública e ferramentas de saúde digital. As demonstrações devem explicitar seu estágio, escopo e limites. <blockquote><strong>Kalos kaghatos</strong> — o belo e o bom juntos: forma cuidada a serviço de conteúdo verdadeiro, verificável e útil. Progressão desta página: Destaque → Publicação → Módulos → Estrutura → Princípios → Desenvolvimento.</blockquote>
+Repositório canônico do VIA Hub: reúne conteúdo institucional, educação médica, raciocínio clínico, regulação, saúde pública e ferramentas de saúde digital. As demonstrações devem explicitar seu estágio, escopo e limites. <blockquote><strong>kàlos kaghatós</strong> — o belo e o bom juntos: forma cuidada a serviço de conteúdo verdadeiro, verificável e útil. Progressão desta página: Destaque → Publicação → Módulos → Estrutura → Princípios → Desenvolvimento.</blockquote>
 
 ## 📰 Destaque: Revista Eletrônica VIA
 
