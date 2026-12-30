@@ -306,7 +306,7 @@ const I18N = {
     "nav.frentes": "Fronts",
     "nav.piloto": "Pilot",
     "nav.portfolio": "Portfolio",
-    "nav.parcerias": "Institutional Partnerships",
+    "nav.parcerias": "Partnerships",
     "nav.sobre": "About the founder",
     "nav.faq": "FAQ",
     "cta": "Propose partnership",
