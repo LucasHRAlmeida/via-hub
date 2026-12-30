@@ -920,7 +920,7 @@ const I18N_ATTR = { en: {
   "nh.aut.k": "Authorship and responsibility",
   "nh.aut.role": "General Practitioner (FMRP-USP)",
   "nh.aut.p": "Founder and editor-in-charge of the VIA Initiative. Every front, essay and instrument published here goes through his decision.",
-  "nh.aut.go": "About the founder →",
+  "nh.aut.go": "About the founder →", "nh.aut.parcerias": "Partnerships", "nh.aut.whatsapp": "WhatsApp", "nh.aut.email": "Email",
   "nh.cons.k": "Consultations and health advisory",
   "nh.cons.h2": "Medical care and advisory for institutions",
   "nh.cons.wa": "Book via WhatsApp",
