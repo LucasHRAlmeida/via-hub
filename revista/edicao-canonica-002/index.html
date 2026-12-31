@@ -333,7 +333,7 @@
       <p class="font-meta text-[11px] sm:text-xs uppercase tracking-[0.25em] text-accent font-semibold mb-2" data-i18n="masthead_kicker">INICIATIVA VIA · PUBLICAÇÃO DE CLÍNICA, CRÍTICA TÉCNICA &amp; CULTURA</p>
       <h1 class="font-editorial text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-none mb-3" data-i18n="masthead_title">REVISTA ELETRÔNICA VIA</h1>
       <p class="font-editorial italic text-base sm:text-xl text-ink-secondary max-w-3xl mx-auto" data-i18n="masthead_subtitle">Da evidência à interface · Fontes declaradas, correções à vista, humano no portão</p>
-      <p class="font-meta text-xs text-ink-muted mt-3" data-i18n="masthead_author">Dr. Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA</p>
+      <p class="font-meta text-xs text-ink-muted mt-3" data-i18n="masthead_author">Dr Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA</p>
     </div>
 
     <div class="rule-double-top"></div>
@@ -456,7 +456,7 @@
           </div>
           <div class="p-3 rounded-lg surface-card border border-hairline">
             <p class="font-mono-tech text-[11px] font-semibold text-accent mb-1" data-i18n="arch_step3_title">3. BUILD ESTÁTICO · ZERO CHAVE NO CLIENTE</p>
-            <p data-i18n="arch_step3_desc">Em produção, o áudio neural PT/ES é pré-gerado no build como mídia estática cacheável (custo zero por clique e zero chave exposta), com Web Speech local como contingência ativa neste protótipo.</p>
+            <p data-i18n="arch_step3_desc">Neste protótipo, a leitura é feita pela Web Speech do seu navegador (voz do aparelho) — não é a voz Alex/Kokoro nem áudio pré-gerado. Áudio pré-gerado só entra se e quando for incluído no build, declarado aqui.</p>
           </div>
         </div>
       </div>
@@ -481,7 +481,7 @@
     <section id="sector-00" data-sector="00" class="editorial-sector">
       <div class="flex items-center justify-between border-b border-subtle pb-2 mb-6 font-meta">
         <span class="text-xs uppercase tracking-[0.18em] font-semibold text-accent" data-i18n="s00_kicker">00 · VISÃO DA EDIÇÃO &amp; CARTA DO EDITOR</span>
-        <span class="text-xs text-ink-muted font-mono-tech" data-i18n="s00_meta">6 FRENTES ATIVAS · ÍNDICE NAVEGÁVEL</span>
+        <span class="text-xs text-ink-muted font-mono-tech" data-i18n="s00_meta">8 FRENTES ATIVAS · ÍNDICE NAVEGÁVEL</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -625,8 +625,8 @@
           <p data-i18n="s01_p2">Deslocar a atenção do desfecho incontrolável para a tarefa delimitada ao alcance das mãos não é resignação; é a passagem da passividade ao governo racional da obra. É nesse ponto exato que a leitura clínica encontra a crônica cívica de Neemias por volta de 445 a.C.</p>
 
           <blockquote class="my-6 pl-5 border-l-4 py-1 italic text-xl text-ink-secondary" style="border-color: var(--accent);">
-            <span data-i18n="s01_quote">“Grande obra fazemos, e não poderei descer; por que cessaria esta obra, enquanto eu a deixasse, e descesse a vós?”</span>
-            <footer class="font-meta not-italic text-xs text-ink-muted mt-2" data-i18n="s01_quote_ref">— Neemias 6:3 (Tradução João Ferreira de Almeida, ed. 1911)</footer>
+            <span data-i18n="s01_quote">“Faço uma grande obra, de modo que não poderei descer: porque cessaria esta obra, emquanto eu a deixasse, e fosse ter comvosco?”</span>
+            <footer class="font-meta not-italic text-xs text-ink-muted mt-2" data-i18n="s01_quote_ref">— Neemias 6:3 (João Ferreira de Almeida, Revista e Corrigida, ed. 1911)</footer>
           </blockquote>
 
           <div id="essay-part-2" class="space-y-4">
@@ -812,7 +812,7 @@
         </div>
       </div>
 
-      <!-- Grid das 7 Frentes Reais da Sala VIA & VIA Hub -->
+      <!-- Grid das 8 Frentes Reais da Sala VIA & VIA Hub -->
       <div id="hub-fronts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
@@ -834,8 +834,7 @@
         <div class="lg:col-span-7 rounded-2xl border border-subtle surface-elevated p-5 sm:p-6 font-meta">
           <div class="flex items-center justify-between border-b border-subtle pb-3 mb-4">
             <h3 class="text-xs uppercase tracking-widest font-semibold text-ink-primary" data-i18n="s05_log_title">REGISTRO AUDITÁVEL DE REVISÕES &amp; ERRATAS DESTA EDIÇÃO</h3>
-            <span class="text-[11px] font-mono-tech text-accent">CHANGELOG · SHA-AUDIT</span>
-          </div>
+            </div>
 
           <div class="space-y-4 text-xs">
             <!-- Item 1: Diff arquitetural real -->
@@ -847,7 +846,7 @@
               <p class="text-ink-primary font-medium mb-2" data-i18n="err_1_context">Precisão sobre papéis de API na camada de voz e pesquisa da Revista:</p>
               <div class="space-y-1.5 font-mono-tech text-[11px] leading-relaxed">
                 <p><span class="diff-del" data-i18n="err_1_before">- Uso direto da API Perplexity como motor de síntese de voz (TTS) no navegador.</span></p>
-                <p><span class="diff-add" data-i18n="err_1_after">+ API Perplexity (Sonar) circunscrita à pesquisa citada no backstage; áudio pré-gerado por motor TTS dedicado no build estático + fallback Web Speech local.</span></p>
+                <p><span class="diff-add" data-i18n="err_1_after">+ API Perplexity (Sonar) circunscrita à pesquisa citada no backstage; neste protótipo a voz é a Web Speech do navegador, sem áudio Alex/Kokoro pré-gerado incluído.</span></p>
               </div>
             </div>
 
@@ -887,7 +886,7 @@
               <span class="text-xs text-ink-muted" data-i18n="spk_langs">Disponível em PT · ES · EN</span>
             </div>
 
-            <h3 class="font-editorial text-2xl sm:text-3xl font-bold mb-2" data-i18n="spk_title">Leve Dr. Lucas HR Almeida ao palco da sua instituição</h3>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold mb-2" data-i18n="spk_title">Leve Dr Lucas HR Almeida ao palco da sua instituição</h3>
             <p class="text-ink-secondary text-base mb-5" data-i18n="spk_desc">Exposições desenhadas para fazer plateias técnicas, acadêmicas e decisores pararem para ouvir com atenção — unindo medicina generalista (FMRP-USP), higiene cognitiva e governança sóbria de tecnologia.</p>
 
             <!-- Seletor Interativo de Formato de Evento -->
@@ -966,7 +965,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div>
         <p class="font-editorial text-base font-bold text-ink-primary" data-i18n="footer_brand">REVISTA ELETRÔNICA VIA · INICIATIVA VIA</p>
-        <p class="mt-1" data-i18n="masthead_author">Dr. Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA</p>
+        <p class="mt-1" data-i18n="masthead_author">Dr Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA</p>
         <p class="text-[11px] text-ink-muted mt-1" data-i18n="footer_note">Caráter informativo, crítico e educativo; a leitura não substitui consulta médica individualizada. Nada toca sozinho.</p>
       </div>
       <div class="flex flex-wrap gap-3 text-xs">
@@ -1011,7 +1010,7 @@
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeCorrectionModal()" class="btn-outline-editorial px-4 py-2 rounded-lg font-medium" data-i18n="modal_cancel">Cancelar</button>
-          <button type="submit" class="btn-accent px-4 py-2 rounded-lg font-semibold" data-i18n="modal_corr_submit">Registrar no Portão Editorial</button>
+          <button type="submit" class="btn-accent px-4 py-2 rounded-lg font-semibold" data-i18n="modal_corr_submit">Gerar texto da retificação</button>
         </div>
       </form>
       <div id="correction-receipt" class="hidden mt-4 p-4 rounded-xl surface-accent-soft text-xs space-y-2"></div>
@@ -1053,7 +1052,7 @@
           <a href="https://iniciativa-via.com" target="_blank" rel="noopener noreferrer" class="text-accent underline text-[11px]" data-i18n="inv_direct_link">Abrir canal Nexo em iniciativa-via.com ↗</a>
           <div class="flex gap-2">
             <button type="button" onclick="closeInviteModal()" class="btn-outline-editorial px-4 py-2 rounded-lg font-medium" data-i18n="modal_cancel">Fechar</button>
-            <button type="submit" class="btn-accent px-4 py-2 rounded-lg font-semibold" data-i18n="inv_submit_btn">Gerar Protocolo de Convite</button>
+            <button type="submit" class="btn-accent px-4 py-2 rounded-lg font-semibold" data-i18n="inv_submit_btn">Gerar texto do convite</button>
           </div>
         </div>
       </form>
@@ -1098,7 +1097,7 @@
         masthead_kicker: "INICIATIVA VIA · PUBLICAÇÃO DE CLÍNICA, CRÍTICA TÉCNICA & CULTURA",
         masthead_title: "REVISTA ELETRÔNICA VIA",
         masthead_subtitle: "Da evidência à interface · Fontes declaradas, correções à vista, humano no portão",
-        masthead_author: "Dr. Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA",
+        masthead_author: "Dr Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA",
         nav_00: "Visão da Edição",
         nav_01: "Ensaio de Capa",
         nav_02: "Triagem de Imprensa",
@@ -1124,9 +1123,9 @@
         arch_step2_title: "2. HUMAN GATE · PORTÃO EDITORIAL",
         arch_step2_desc: "Nenhuma síntese automatizada vai ao ar crua. O responsável editorial confere a fonte primária, assina o corte com carimbo de data e registra revisões.",
         arch_step3_title: "3. BUILD ESTÁTICO · ZERO CHAVE NO CLIENTE",
-        arch_step3_desc: "Em produção, o áudio neural PT/ES é pré-gerado no build como mídia estática cacheável (custo zero por clique e zero chave exposta), com Web Speech local como contingência ativa neste protótipo.",
+        arch_step3_desc: "Neste protótipo, a leitura é feita pela Web Speech do seu navegador (voz do aparelho) — não é a voz Alex/Kokoro nem áudio pré-gerado. Áudio pré-gerado só entra se e quando for incluído no build, declarado aqui.",
         s00_kicker: "00 · VISÃO DA EDIÇÃO & CARTA DO EDITOR",
-        s00_meta: "6 FRENTES ATIVAS · ÍNDICE NAVEGÁVEL",
+        s00_meta: "8 FRENTES ATIVAS · ÍNDICE NAVEGÁVEL",
         s00_lead_tag: "TESE CENTRAL DA SEMANA",
         s00_lead_title: "Antes do entusiasmo e do pânico tecnológico, há a inspeção noturna dos escombros e o trecho diante de cada porta.",
         s00_lead_desc: "Nesta edição canônica, articulamos a anatomia dos afetos de Spinoza e a engenharia cívica de Neemias com três cortes diretos no noticiário de saúde, uma mesa médica sem falsa conciliação sobre IA no SUS e nosso protocolo aberto de errata pública.",
@@ -1157,8 +1156,8 @@
         s01_listen_btn: "Ouvir síntese falada",
         s01_p1: "Na Parte III da Ética, Baruch de Spinoza demonstra um parentesco incômodo para quem vive de promessas: não há esperança sem medo, nem medo sem esperança. Ambos os afetos nascem da mesma imaginação instável presa a um desfecho futuro ou passado do qual ainda duvidamos. Quando o debate público sobre medicina e tecnologia oscila entre o messianismo de fornecedores e o catastrofismo paralisante, não estamos diante de dois campos opostos — estamos diante da mesma flutuação passiva da mente.",
         s01_p2: "Deslocar a atenção do desfecho incontrolável para a tarefa delimitada ao alcance das mãos não é resignação; é a passagem da passividade ao governo racional da obra. É nesse ponto exato que a leitura clínica encontra a crônica cívica de Neemias por volta de 445 a.C.",
-        s01_quote: "“Grande obra fazemos, e não poderei descer; por que cessaria esta obra, enquanto eu a deixasse, e descesse a vós?”",
-        s01_quote_ref: "— Neemias 6:3 (Tradução João Ferreira de Almeida, ed. 1911)",
+        s01_quote: "“Faço uma grande obra, de modo que não poderei descer: porque cessaria esta obra, emquanto eu a deixasse, e fosse ter comvosco?”",
+        s01_quote_ref: "— Neemias 6:3 (João Ferreira de Almeida, Revista e Corrigida, ed. 1911)",
         s01_h2_2: "A inspeção silenciosa antes da convocação",
         s01_p3: "Antes de anunciar qualquer plano, Neemias sai à noite com poucos homens e examina pessoalmente os muros fendidos e as portas consumidas pelo fogo. Na clínica generalista, chamamos esse gesto de anamnese rigorosa: ninguém prescreve nem anuncia reforma antes de medir a extensão real do dano. Só depois da inspeção vem a divisão operacional — cada família repara o trecho situado defronte da própria casa, segundo capacidade instalada, com uma das mãos na obra e a outra segurando a arma.",
         s01_h2_3: "Os quatro convites para o vale de Ono",
@@ -1225,7 +1224,7 @@
         err_1_date: "2026-12-26 · RETIFICAÇÃO TÉCNICA DE ARQUITETURA",
         err_1_context: "Precisão sobre papéis de API na camada de voz e pesquisa da Revista:",
         err_1_before: "- Uso direto da API Perplexity como motor de síntese de voz (TTS) no navegador.",
-        err_1_after: "+ API Perplexity (Sonar) circunscrita à pesquisa citada no backstage; áudio pré-gerado por motor TTS dedicado no build estático + fallback Web Speech local.",
+        err_1_after: "+ API Perplexity (Sonar) circunscrita à pesquisa citada no backstage; neste protótipo a voz é a Web Speech do navegador, sem áudio Alex/Kokoro pré-gerado incluído.",
         err_2_date: "2026-12-12 · CONFERÊNCIA FILOLÓGICA E CITAÇÃO",
         err_2_context: "Padronização das referências de Neemias e Spinoza no Ensaio de Capa:",
         err_2_before: "- Citação livre de Neemias 6:3 sem indicação da tradução utilizada.",
@@ -1234,7 +1233,7 @@
         s06_title: "Quando a discussão pede rigor de cátedra, clareza clínica e zero verniz corporativo",
         spk_badge: "SPEAKER KIT OFICIAL · PALESTRAS & AULAS MAGNAS",
         spk_langs: "Disponível em PT · ES · EN",
-        spk_title: "Leve Dr. Lucas HR Almeida ao palco da sua instituição",
+        spk_title: "Leve Dr Lucas HR Almeida ao palco da sua instituição",
         spk_desc: "Exposições desenhadas para fazer plateias técnicas, acadêmicas e decisores pararem para ouvir com atenção — unindo medicina generalista (FMRP-USP), higiene cognitiva e governança sóbria de tecnologia.",
         spk_fmt_label: "Selecione o formato do seu evento para ver o recorte recomendado:",
         spk_fmt_1: "Congresso Médico",
@@ -1270,12 +1269,12 @@
         modal_corr_claim: "O que precisa ser retificado?",
         modal_corr_source: "Fonte primária verificável (DOI, documento oficial, edição/página)",
         modal_cancel: "Cancelar",
-        modal_corr_submit: "Registrar no Portão Editorial",
+        modal_corr_submit: "Gerar texto da retificação",
         inv_org_label: "Nome / Instituição ou Evento",
         inv_topic_label: "Frente pretendida",
         inv_notes_label: "Contexto, data estimada e cidade/formato",
         inv_direct_link: "Abrir canal Nexo em iniciativa-via.com ↗",
-        inv_submit_btn: "Gerar Protocolo de Convite"
+        inv_submit_btn: "Gerar texto do convite"
       },
 
       es: {
@@ -1291,7 +1290,7 @@
         masthead_kicker: "INICIATIVA VIA · PUBLICACIÓN DE CLÍNICA, CRÍTICA TÉCNICA Y CULTURA",
         masthead_title: "REVISTA ELECTRÓNICA VIA",
         masthead_subtitle: "De la evidencia a la interfaz · Fuentes declaradas, fe de erratas a la vista, humano en el portón",
-        masthead_author: "Dr. Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador y Responsable Editorial de Iniciativa VIA",
+        masthead_author: "Dr Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador y Responsable Editorial de Iniciativa VIA",
         nav_00: "Visión de la Edición",
         nav_01: "Ensayo de Portada",
         nav_02: "Cribado de Prensa",
@@ -1317,9 +1316,9 @@
         arch_step2_title: "2. HUMAN GATE · PORTÓN EDITORIAL",
         arch_step2_desc: "Ninguna síntesis automatizada se publica sin filtro. El responsable editorial verifica la fuente primaria, firma el corte con fecha y documenta revisiones.",
         arch_step3_title: "3. BUILD ESTÁTICO · CERO CREDENCIALES EN CLIENTE",
-        arch_step3_desc: "En producción, el audio neural PT/ES se pre-genera en el build como archivo estático en caché (costo cero por clic y sin exponer claves), usando Web Speech local como contingencia activa.",
+        arch_step3_desc: "En este prototipo, la lectura la hace la Web Speech de su navegador (voz del dispositivo) — no es la voz Alex/Kokoro ni audio pregenerado. El audio pregenerado solo entrará si se incluye en el build, declarado aquí.",
         s00_kicker: "00 · VISIÓN DE LA EDICIÓN Y CARTA EDITORIAL",
-        s00_meta: "6 FRENTES ACTIVOS · ÍNDICE NAVEGABLE",
+        s00_meta: "8 FRENTES ACTIVAS · ÍNDICE NAVEGABLE",
         s00_lead_tag: "TESIS CENTRAL DE LA SEMANA",
         s00_lead_title: "Antes del entusiasmo y del pánico tecnológico, está la inspección nocturna de los escombros y el tramo frente a cada puerta.",
         s00_lead_desc: "En esta edición canónica articulamos la anatomía de los afectos en Spinoza y la ingeniería cívica de Nehemías con tres cortes directos sobre la prensa sanitaria, una mesa médica sin falso consenso sobre IA pública y nuestro protocolo abierto de rectificación.",
@@ -1350,8 +1349,8 @@
         s01_listen_btn: "Escuchar síntesis hablada",
         s01_p1: "En la Parte III de la Ética, Baruch de Spinoza demuestra un parentesco incómodo para quienes viven de promesas: no hay esperanza sin miedo, ni miedo sin esperanza. Ambos afectos nacen de la misma imaginación inestable atada a un desenlace futuro o pasado del cual aún dudamos. Cuando el debate público sobre medicina y tecnología oscila entre el mesianismo comercial y el catastrofismo paralizante, no estamos ante dos bandos opuestos, sino ante la misma fluctuación pasiva de la mente.",
         s01_p2: "Desplazar la atención desde el desenlace incontrolable hacia la tarea delimitada al alcance de las manos no es resignación; es el paso de la pasividad al gobierno racional de la obra. En ese punto exacto la mirada clínica encuentra la crónica cívica de Nehemías hacia el 445 a. C.",
-        s01_quote: "«Yo hago una gran obra, y no puedo descender; ¿por qué cesaría la obra, dejándola yo para ir a vosotros?»",
-        s01_quote_ref: "— Nehemías 6:3 (Cotejado con edición clásica de 1911)",
+        s01_quote: "«Yo hago una grande obra, y no puedo ir; porque cesaría la obra, dejándola yo para ir á vosotros.»",
+        s01_quote_ref: "— Nehemías 6:3 (Reina-Valera 1909)",
         s01_h2_2: "La inspección silenciosa antes de la convocatoria",
         s01_p3: "Antes de anunciar cualquier plan, Nehemías sale de noche con pocos hombres y examina personalmente los muros hendidos y las puertas consumidas por el fuego. En la clínica generalista llamamos a ese gesto anamnesis rigurosa: nadie prescribe ni anuncia reformas antes de medir la extensión real del daño. Solo tras la inspección llega el reparto operativo: cada familia repara el tramo situado frente a su propia casa, según su capacidad instalada, con una mano en la obra y la otra sosteniendo el arma.",
         s01_h2_3: "Las cuatro invitaciones al valle de Ono",
@@ -1418,7 +1417,7 @@
         err_1_date: "2026-12-26 · RECTIFICACIÓN TÉCNICA DE ARQUITECTURA",
         err_1_context: "Precisión sobre las funciones de API en la capa de voz e investigación:",
         err_1_before: "- Uso directo de la API Perplexity como motor de síntesis de voz (TTS) en el navegador.",
-        err_1_after: "+ API Perplexity (Sonar) delimitada a búsqueda citada en bastidores; audio pre-generado por motor TTS dedicado en el build estático + contingencia Web Speech local.",
+        err_1_after: "+ API Perplexity (Sonar) delimitada a búsqueda citada en bastidores; en este prototipo la voz es la Web Speech del navegador, sin audio Alex/Kokoro pregenerado incluido.",
         err_2_date: "2026-12-12 · COTEJO FILOLÓGICO Y CITAS",
         err_2_context: "Estandarización de referencias de Nehemías y Spinoza en el Ensayo de Portada:",
         err_2_before: "- Cita libre de Nehemías 6:3 sin indicación explícita de la edición cotejada.",
@@ -1427,7 +1426,7 @@
         s06_title: "Cuando la discusión exige rigor académico, claridad clínica y cero barniz corporativo",
         spk_badge: "SPEAKER KIT OFICIAL · CONFERENCIAS Y CLASES MAGISTRALES",
         spk_langs: "Disponible en PT · ES · EN",
-        spk_title: "Invite al Dr. Lucas HR Almeida al escenario de su institución",
+        spk_title: "Invite al Dr Lucas HR Almeida al escenario de su institución",
         spk_desc: "Conferencias concebidas para que audiencias médicas, universitarias y consejos directivos se detengan a escuchar con atención — integrando medicina generalista (FMRP-USP), higiene cognitiva y gobernanza sobria de la tecnología.",
         spk_fmt_label: "Seleccione el formato de su encuentro para ver el enfoque recomendado:",
         spk_fmt_1: "Congreso Médico",
@@ -1463,12 +1462,12 @@
         modal_corr_claim: "¿Qué afirmación requiere rectificación?",
         modal_corr_source: "Fuente primaria verificable (DOI, documento oficial, edición/página)",
         modal_cancel: "Cancelar",
-        modal_corr_submit: "Registrar en el Portón Editorial",
+        modal_corr_submit: "Generar texto de la rectificación",
         inv_org_label: "Nombre / Institución o Evento",
         inv_topic_label: "Frente solicitada",
         inv_notes_label: "Contexto, fecha estimada y ciudad/modalidad",
         inv_direct_link: "Abrir canal Nexo en iniciativa-via.com ↗",
-        inv_submit_btn: "Generar Protocolo de Invitación"
+        inv_submit_btn: "Generar texto de la invitación"
       },
 
       en: {
@@ -1484,7 +1483,7 @@
         masthead_kicker: "VIA INITIATIVE · CLINICAL PRACTICE, TECHNICAL CRITIQUE & CULTURE",
         masthead_title: "VIA ELECTRONIC JOURNAL",
         masthead_subtitle: "From evidence to interface · Declared sources, public errata, human at the gate",
-        masthead_author: "Dr. Lucas HR Almeida · Generalist Physician (FMRP-USP) · Founder & Editorial Lead of Iniciativa VIA",
+        masthead_author: "Dr Lucas HR Almeida · Generalist Physician (FMRP-USP) · Founder & Editorial Lead of Iniciativa VIA",
         nav_00: "Issue Overview",
         nav_01: "Cover Essay",
         nav_02: "Press Triage",
@@ -1510,9 +1509,9 @@
         arch_step2_title: "2. HUMAN GATE · EDITORIAL SIGN-OFF",
         arch_step2_desc: "No automated synthesis ships raw. The editorial lead inspects the primary source, signs the cut with a timestamp, and logs revisions.",
         arch_step3_title: "3. STATIC BUILD · ZERO CLIENT KEYS",
-        arch_step3_desc: "In production, PT/ES neural audio is pre-rendered at build time as cacheable static media (zero per-click cost, zero exposed keys), with local Web Speech active here as contingency.",
+        arch_step3_desc: "In this prototype, reading is done by your browser’s Web Speech (device voice) — not the Alex/Kokoro voice and not pre-rendered audio. Pre-rendered audio only enters if and when it is included in the build, declared here.",
         s00_kicker: "00 · ISSUE OVERVIEW & EDITOR'S NOTE",
-        s00_meta: "6 ACTIVE FRONTS · NAVIGABLE INDEX",
+        s00_meta: "8 ACTIVE FRONTS · NAVIGABLE INDEX",
         s00_lead_tag: "CORE THESIS OF THE WEEK",
         s00_lead_title: "Before technological hype and panic comes the quiet night inspection of the rubble and the stretch in front of each door.",
         s00_lead_desc: "In this canonical issue, we connect Spinoza's anatomy of hope and fear and Nehemiah's civic reconstruction with three sharp cuts on health coverage, an unvarnished medical debate on public-sector AI, and our open errata ledger.",
@@ -1544,7 +1543,7 @@
         s01_p1: "In Part III of the Ethics, Baruch de Spinoza demonstrates an inconvenient kinship for anyone trading in promises: there is no hope without fear, nor fear without hope. Both affects arise from the same unstable imagination tethered to a future or past outcome still in doubt. When public debate on medicine and technology swings between vendor messianism and paralyzing catastrophism, we are not witnessing two opposing camps — we are watching the same passive fluctuation of the mind.",
         s01_p2: "Shifting attention from uncontrollable outcomes to the bounded task within reach is not resignation; it is the transition from passivity to rational governance of the work. At that exact juncture, clinical judgment meets Nehemiah's civic chronicle around 445 BCE.",
         s01_quote: "“I am doing a great work, so that I cannot come down: why should the work cease, whilst I leave it, and come down to you?”",
-        s01_quote_ref: "— Nehemiah 6:3 (Verified against classic 1911 edition)",
+        s01_quote_ref: "— Nehemiah 6:3 (King James Version)",
         s01_h2_2: "Silent inspection before public summons",
         s01_p3: "Before announcing any plan, Nehemiah rides out at night with a few men to inspect the breached walls and fire-gutted gates firsthand. In generalist medicine we call that rigorous anamnesis: nobody prescribes or proclaims reform before measuring the true extent of damage. Only after inspection comes operational division — each household repairs the stretch directly in front of its own house, matched to installed capacity, one hand on the trowel and the other holding a weapon.",
         s01_h2_3: "Four invitations to the plain of Ono",
@@ -1611,7 +1610,7 @@
         err_1_date: "2026-12-26 · TECHNICAL ARCHITECTURE CLARIFICATION",
         err_1_context: "Clarifying API responsibilities across voice synthesis and cited search:",
         err_1_before: "- Direct client-side use of Perplexity API as a browser Text-to-Speech (TTS) engine.",
-        err_1_after: "+ Perplexity API (Sonar) scoped to backstage cited research; audio pre-rendered via dedicated TTS at static build + local Web Speech contingency.",
+        err_1_after: "+ Perplexity API (Sonar) scoped to backstage cited research; in this prototype the voice is the browser’s Web Speech, with no pre-rendered Alex/Kokoro audio included.",
         err_2_date: "2026-12-12 · PHILOLOGICAL & CITATION CHECK",
         err_2_context: "Standardizing Nehemiah and Spinoza citations in the Cover Essay:",
         err_2_before: "- Paraphrased Nehemiah 6:3 quote without explicit edition attribution.",
@@ -1620,7 +1619,7 @@
         s06_title: "When the room requires academic rigor, clinical clarity, and zero corporate varnish",
         spk_badge: "OFFICIAL SPEAKER KIT · KEYNOTES & GRAND ROUNDS",
         spk_langs: "Delivered in PT · ES · EN",
-        spk_title: "Bring Dr. Lucas HR Almeida to your institution's stage",
+        spk_title: "Bring Dr Lucas HR Almeida to your institution's stage",
         spk_desc: "Talks structured to make medical audiences, university faculties, and executive boards stop and listen closely — uniting generalist medicine (FMRP-USP), cognitive hygiene, and sober technology governance.",
         spk_fmt_label: "Select your event setting to view the recommended framing:",
         spk_fmt_1: "Medical Congress",
@@ -1656,12 +1655,12 @@
         modal_corr_claim: "What requires correction?",
         modal_corr_source: "Verifiable primary source (DOI, official filing, edition/page)",
         modal_cancel: "Cancel",
-        modal_corr_submit: "Log in Editorial Gate",
+        modal_corr_submit: "Generate correction text",
         inv_org_label: "Name / Institution or Event",
         inv_topic_label: "Requested front",
         inv_notes_label: "Context, target dates, and city/format",
         inv_direct_link: "Open Nexo gateway at iniciativa-via.com ↗",
-        inv_submit_btn: "Generate Invitation Ticket"
+        inv_submit_btn: "Generate invitation text"
       }
     };
 
@@ -1783,60 +1782,60 @@
       }
     ];
 
-    // Dados do Setor 04: As 7 Frentes Reais conectadas à Sala VIA & VIA Hub
+    // Dados do Setor 04: As 8 Frentes Reais conectadas à Sala VIA & VIA Hub
     const HUB_FRONTS = [
       {
         code: "HUB · 01",
-        url: "https://iniciativa-via.com",
+        url: "https://iniciativa-via.com/textos/lei-seca-algoritmica.html",
         pt: { t: "Lei Seca Algorítmica", d: "Protocolo prático de sobriedade digital, proteção da atenção profunda e retomada de agência cognitiva." },
         es: { t: "Ley Seca Algorítmica", d: "Protocolo práctico de sobriedad digital, resguardo de la atención profunda y agencia cognitiva." },
         en: { t: "Algorithmic Prohibition", d: "Practical protocol for digital sobriety, deep-focus protection, and cognitive agency." }
       },
       {
-        code: "MANIFESTO · 02",
-        url: "https://iniciativa-via.com",
+        code: "SALA VIA · 02",
+        url: "https://iniciativa-via.com/capex-ia-o-esbanjamento/",
         pt: { t: "O Título e o Capex.", d: "Crítica estrutural à corrida de gastos de capital em IA desconectada de desfecho humano mensurável." },
         es: { t: "El Título y el Capex.", d: "Crítica estructural a la fiebre de gasto de capital en IA desconectada de desenlaces humanos medibles." },
         en: { t: "Credentials & Capex.", d: "Structural critique of AI capital expenditure divorced from measurable human outcomes." }
       },
       {
         code: "EDIÇÃO CÍVICA · 03",
-        url: "https://iniciativa-via.com",
+        url: "https://iniciativa-via.com/via-hub/revista/especial-2026-10-04.html",
         pt: { t: "Parar. (Edição Especial nº 001)", d: "Caderno inaugural de interrupção deliberada: quando frear antecede qualquer diagnóstico honesto." },
         es: { t: "Parar. (Edición Especial n.º 001)", d: "Cuaderno inaugural de interrupción deliberada: cuando frenar precede a todo diagnóstico honesto." },
         en: { t: "Stop. (Special Issue No. 001)", d: "Inaugural civic issue on deliberate interruption: why pausing precedes honest diagnosis." }
       },
       {
         code: "REGULAÇÃO · 04",
-        url: "https://iniciativa-via.com/via-hub",
+        url: "https://iniciativa-via.com/via-hub/regulacao-federal-ia/",
         pt: { t: "Regulação Federal de IA no SUS", d: "Acompanhamento técnico de marcos normativos, responsabilidade médica e proteção de dados públicos." },
         es: { t: "Regulación Pública de IA Sanitaria", d: "Seguimiento técnico de marcos normativos, responsabilidad clínica y resguardo de datos públicos." },
         en: { t: "Public-Health AI Regulation", d: "Technical tracking of federal frameworks, clinical liability, and public health data safeguards." }
       },
       {
         code: "ARQUITETURA · 05",
-        url: "https://iniciativa-via.com/via-hub",
+        url: "https://iniciativa-via.com/via-hub/soberania-informacional/",
         pt: { t: "Soberania Informacional", d: "Memória versionada em texto aberto, independência de fornecedor e portões auditáveis." },
         es: { t: "Soberanía Informacional", d: "Memoria versionada en texto abierto, independencia de proveedores y portones auditables." },
         en: { t: "Informational Sovereignty", d: "Open-text versioned memory, vendor independence, and auditable human gates." }
       },
       {
         code: "MÉTODO · 06",
-        url: "https://iniciativa-via.com/via-hub",
+        url: "https://iniciativa-via.com/via-hub/escala-movel-evidencia/",
         pt: { t: "Escala Móvel de Evidência", d: "Régua proporcional ao risco para decidir quando aguardar, restringir ou incorporar condutas." },
         es: { t: "Escala Móvil de Evidencia", d: "Regla proporcional al riesgo para decidir cuándo aguardar, restringir o incorporar conductas." },
         en: { t: "Sliding Evidence Scale", d: "Risk-proportioned ruler deciding when to await trials, restrict under supervision, or adopt." }
       },
       {
         code: "VIA MENTE · 07",
-        url: "https://iniciativa-via.com/via-hub",
+        url: "https://iniciativa-via.com/via-hub/via-mente-mbrp/",
         pt: { t: "VIA MENTE — MBRP-8", d: "Percurso estruturado de oito semanas voltado à prevenção de recaídas, presença e autorregulação." },
         es: { t: "VIA MENTE — MBRP-8", d: "Programa estructurado de ocho semanas orientado a prevención de recaídas y autorregulación." },
         en: { t: "VIA MENTE — MBRP-8", d: "Eight-week structured pathway supporting relapse prevention, presence, and self-regulation." }
       },
       {
         code: "CLÍNICA ABERTA · 08",
-        url: "https://iniciativa-via.com",
+        url: "https://iniciativa-via.com/via-hub/saude/",
         pt: { t: "VIA Saúde & EVAM", d: "Instrumentos abertos de apoio à consulta, preparação do paciente e educação em saúde." },
         es: { t: "VIA Salud y EVAM", d: "Instrumentos abiertos de apoyo a la consulta, preparación del paciente y educación sanitaria." },
         en: { t: "VIA Saúde & EVAM", d: "Open patient-preparation and health-literacy tools built for unhurried consultations." }
@@ -1890,9 +1889,9 @@
     };
 
     const OFFICIAL_BIO = {
-      pt: "Dr. Lucas HR Almeida é Médico Generalista formado pela Faculdade de Medicina de Ribeirão Preto da Universidade de São Paulo (FMRP-USP), fundador e responsável editorial da Iniciativa VIA e da Revista Eletrônica VIA (iniciativa-via.com). Atua na interseção entre clínica generalista centrada em evidências, higiene da atenção (Lei Seca Algorítmica) e governança sóbria de tecnologia e inteligência artificial em saúde.",
-      es: "El Dr. Lucas HR Almeida es Médico Generalista graduado por la Facultad de Medicina de Ribeirão Preto de la Universidad de São Paulo (FMRP-USP), fundador y responsable editorial de Iniciativa VIA y de la Revista Electrónica VIA (iniciativa-via.com). Trabaja en la intersección entre clínica generalista basada en evidencia, higiene de la atención (Ley Seca Algorítmica) y gobernanza sobria de tecnología e inteligencia artificial en salud.",
-      en: "Dr. Lucas HR Almeida is a Generalist Physician trained at the Ribeirão Preto Medical School of the University of São Paulo (FMRP-USP), and Founder & Editorial Lead of Iniciativa VIA and the VIA Electronic Journal (iniciativa-via.com). His work bridges evidence-centered generalist medicine, attention hygiene (Algorithmic Prohibition), and sober human-gated governance of healthcare artificial intelligence."
+      pt: "Dr Lucas HR Almeida é Médico Generalista formado pela Faculdade de Medicina de Ribeirão Preto da Universidade de São Paulo (FMRP-USP), fundador e responsável editorial da Iniciativa VIA e da Revista Eletrônica VIA (iniciativa-via.com). Atua na interseção entre clínica generalista centrada em evidências, higiene da atenção (Lei Seca Algorítmica) e governança sóbria de tecnologia e inteligência artificial em saúde.",
+      es: "El Dr Lucas HR Almeida es Médico Generalista graduado por la Facultad de Medicina de Ribeirão Preto de la Universidad de São Paulo (FMRP-USP), fundador y responsable editorial de Iniciativa VIA y de la Revista Electrónica VIA (iniciativa-via.com). Trabaja en la intersección entre clínica generalista basada en evidencia, higiene de la atención (Ley Seca Algorítmica) y gobernanza sobria de tecnología e inteligencia artificial en salud.",
+      en: "Dr Lucas HR Almeida is a Generalist Physician trained at the Ribeirão Preto Medical School of the University of São Paulo (FMRP-USP), and Founder & Editorial Lead of Iniciativa VIA and the VIA Electronic Journal (iniciativa-via.com). His work bridges evidence-centered generalist medicine, attention hygiene (Algorithmic Prohibition), and sober human-gated governance of healthcare artificial intelligence."
     };
 
     /* ========================================================================
@@ -2325,22 +2324,105 @@
       modal.classList.remove('flex');
     }
 
+    // Formulários geram texto apenas: nada é enviado nem guardado nesta página.
+    // O leitor copia o texto e envia ele mesmo pelo Nexo (WhatsApp Business),
+    // acessível pela Sala VIA. Campos digitados entram só via textContent/value.
+    function renderGeneratedTextReceipt(receipt, generatedText) {
+      const strings = {
+        pt: {
+          opening: 'Nada foi enviado nem guardado.',
+          instruction: 'Esta página só gerou o texto abaixo. Copie e envie você mesmo pelo Nexo (WhatsApp Business), acessível pela ',
+          linkLabel: 'Sala VIA (iniciativa-via.com) ↗',
+          copy: 'Copiar texto',
+          copied: 'Texto copiado ✓'
+        },
+        es: {
+          opening: 'Nada fue enviado ni guardado.',
+          instruction: 'Esta página solo generó el texto siguiente. Cópielo y envíelo usted mismo por Nexo (WhatsApp Business), accesible desde la ',
+          linkLabel: 'Sala VIA (iniciativa-via.com) ↗',
+          copy: 'Copiar texto',
+          copied: 'Texto copiado ✓'
+        },
+        en: {
+          opening: 'Nothing was sent or stored.',
+          instruction: 'This page only generated the text below. Copy it and send it yourself through Nexo (WhatsApp Business), reachable from ',
+          linkLabel: 'Sala VIA (iniciativa-via.com) ↗',
+          copy: 'Copy text',
+          copied: 'Text copied ✓'
+        }
+      }[state.lang];
+
+      receipt.replaceChildren();
+
+      const opening = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = strings.opening;
+      opening.appendChild(strong);
+      receipt.appendChild(opening);
+
+      const instruction = document.createElement('p');
+      instruction.appendChild(document.createTextNode(strings.instruction));
+      const link = document.createElement('a');
+      link.href = 'https://iniciativa-via.com';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'underline font-semibold';
+      link.textContent = strings.linkLabel;
+      instruction.appendChild(link);
+      instruction.appendChild(document.createTextNode('.'));
+      receipt.appendChild(instruction);
+
+      const area = document.createElement('textarea');
+      area.readOnly = true;
+      area.rows = 8;
+      area.className = 'w-full rounded-lg border border-subtle surface-card px-3 py-2 text-ink-primary';
+      area.value = generatedText;
+      receipt.appendChild(area);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn-accent px-4 py-2 rounded-lg font-semibold';
+      copyBtn.textContent = strings.copy;
+      copyBtn.addEventListener('click', () => {
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        try { document.execCommand('copy'); } catch (e) { /* seleção fica pronta para copiar manualmente */ }
+        copyBtn.textContent = strings.copied;
+        setTimeout(() => { copyBtn.textContent = strings.copy; }, 2600);
+      });
+      receipt.appendChild(copyBtn);
+
+      receipt.classList.remove('hidden');
+    }
+
     function submitCorrectionForm(event) {
       event.preventDefault();
-      const sector = document.getElementById('corr-sector').value;
+      const sectorSelect = document.getElementById('corr-sector');
+      const sectorLabel = sectorSelect.options[sectorSelect.selectedIndex].textContent.trim();
+      const claim = document.getElementById('corr-claim').value.trim();
       const source = document.getElementById('corr-source').value.trim();
-      const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
       const receipt = document.getElementById('correction-receipt');
 
-      const msg = {
-        pt: `<strong>Protocolo Human Gate gerado (${stamp} UTC)</strong><br/>Setor [${sector}] encaminhado para conferência da fonte primária (<em>${source}</em>). Se confirmada a procedência, a correção entra no registro aberto desta edição com diff anterior/posterior.`,
-        es: `<strong>Protocolo Human Gate generado (${stamp} UTC)</strong><br/>Sección [${sector}] enviada a verificación contra la fuente primaria (<em>${source}</em>). De confirmarse, la rectificación quedará publicada a la vista con diff antes/después.`,
-        en: `<strong>Human Gate Ticket logged (${stamp} UTC)</strong><br/>Section [${sector}] queued for primary-source verification (<em>${source}</em>). Once confirmed, the correction is permanently logged in the public diff ledger.`
+      const headers = {
+        pt: 'Retificação — Revista Eletrônica VIA, Edição Canônica nº 002',
+        es: 'Rectificación — Revista Electrónica VIA, Edición Canónica n.º 002',
+        en: 'Correction — VIA Electronic Journal, Canonical Issue No. 002'
       };
+      const labels = {
+        pt: ['Setor/trecho', 'O que precisa ser retificado', 'Fonte primária'],
+        es: ['Sección/pasaje', 'Qué debe rectificarse', 'Fuente primaria'],
+        en: ['Section/passage', 'What requires correction', 'Primary source']
+      }[state.lang];
+
+      const generatedText = [
+        headers[state.lang],
+        `${labels[0]}: ${sectorLabel}`,
+        `${labels[1]}: ${claim}`,
+        `${labels[2]}: ${source}`
+      ].join('\n');
 
       document.getElementById('correction-form').classList.add('hidden');
-      receipt.innerHTML = msg[state.lang];
-      receipt.classList.remove('hidden');
+      renderGeneratedTextReceipt(receipt, generatedText);
     }
 
     function openInviteModal(mode) {
@@ -2375,18 +2457,31 @@
     function submitInviteForm(event) {
       event.preventDefault();
       const org = document.getElementById('inv-org').value.trim();
+      const topicSelect = document.getElementById('inv-topic');
+      const topicLabel = topicSelect.options[topicSelect.selectedIndex].textContent.trim();
+      const notes = document.getElementById('inv-notes').value.trim();
       const receipt = document.getElementById('invite-receipt');
-      const stamp = new Date().toISOString().slice(0, 10);
 
-      const msg = {
-        pt: `<strong>Resumo de convite estruturado (${stamp})</strong><br/>Solicitante: <em>${org}</em>. Para concluir o envio oficial sem intermediários opacos, utilize o canal triado Nexo diretamente na <a href="https://iniciativa-via.com" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Sala VIA (iniciativa-via.com) ↗</a>.`,
-        es: `<strong>Resumen de invitación estructurado (${stamp})</strong><br/>Solicitante: <em>${org}</em>. Para completar el envío oficial sin intermediarios opacos, utilice el canal Nexo directamente en <a href="https://iniciativa-via.com" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Sala VIA (iniciativa-via.com) ↗</a>.`,
-        en: `<strong>Structured Invitation Summary (${stamp})</strong><br/>Requester: <em>${org}</em>. To complete official submission directly through Sala VIA's triaged gateway, proceed to <a href="https://iniciativa-via.com" target="_blank" rel="noopener noreferrer" class="underline font-semibold">iniciativa-via.com ↗</a>.`
+      const headers = {
+        pt: 'Convite/conversa — Revista Eletrônica VIA, Edição Canônica nº 002',
+        es: 'Invitación/conversación — Revista Electrónica VIA, Edición Canónica n.º 002',
+        en: 'Invitation/conversation — VIA Electronic Journal, Canonical Issue No. 002'
       };
+      const labels = {
+        pt: ['Nome/instituição ou evento', 'Frente pretendida', 'Contexto, data estimada e cidade/formato'],
+        es: ['Nombre/institución o evento', 'Frente solicitado', 'Contexto, fecha estimada y ciudad/formato'],
+        en: ['Name/institution or event', 'Requested front', 'Context, target dates, and city/format']
+      }[state.lang];
+
+      const generatedText = [
+        headers[state.lang],
+        `${labels[0]}: ${org}`,
+        `${labels[1]}: ${topicLabel}`,
+        `${labels[2]}: ${notes}`
+      ].join('\n');
 
       document.getElementById('invite-form').classList.add('hidden');
-      receipt.innerHTML = msg[state.lang];
-      receipt.classList.remove('hidden');
+      renderGeneratedTextReceipt(receipt, generatedText);
     }
 
     /* ========================================================================
