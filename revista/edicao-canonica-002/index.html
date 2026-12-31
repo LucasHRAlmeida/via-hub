@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="papel">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revista Eletrônica VIA · Edição Canônica nº 002 — Iniciativa VIA</title>
+  <!-- Tailwind CSS via CDN para estrutura responsiva fluida combinada com Design Tokens editoriais -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS EDITORIAIS — TRÊS MODOS CANÔNICOS (PAPEL, GRAFITE, HUB)
+       ========================================================================== */
+    :root,
+    [data-theme="papel"] {
+      --bg-primary: #F6F3EC;
+      --bg-elevated: #EFECE3;
+      --bg-card: #FAF8F3;
+      --bg-accent-soft: rgba(140, 45, 35, 0.08);
+      --ink-primary: #1B1A18;
+      --ink-secondary: #4A4741;
+      --ink-muted: #6E6A61;
+      --accent: #8C2D23;
+      --accent-hover: #6E2119;
+      --accent-contrast: #FAF8F3;
+      --rule-strong: #1B1A18;
+      --rule-subtle: rgba(27, 26, 24, 0.16);
+      --rule-hairline: rgba(27, 26, 24, 0.09);
+      --diff-del-bg: rgba(163, 42, 42, 0.11);
+      --diff-del-ink: #7D1E1E;
+      --diff-add-bg: rgba(31, 107, 63, 0.12);
+      --diff-add-ink: #175431;
+      --badge-wait: #8A5A19;
+      --badge-restrict: #8C2D23;
+      --badge-practice: #1E5E3A;
+      --shadow-soft: 0 10px 28px -12px rgba(27, 26, 24, 0.14);
+    }
+
+    [data-theme="grafite"] {
+      --bg-primary: #141619;
+      --bg-elevated: #1C1F24;
+      --bg-card: #191C20;
+      --bg-accent-soft: rgba(201, 106, 91, 0.13);
+      --ink-primary: #E8E4DC;
+      --ink-secondary: #B9B4AA;
+      --ink-muted: #8C877E;
+      --accent: #C96A5B;
+      --accent-hover: #DB7E6F;
+      --accent-contrast: #141619;
+      --rule-strong: #D6D1C7;
+      --rule-subtle: rgba(232, 228, 220, 0.17);
+      --rule-hairline: rgba(232, 228, 220, 0.09);
+      --diff-del-bg: rgba(217, 95, 95, 0.16);
+      --diff-del-ink: #F2A7A7;
+      --diff-add-bg: rgba(76, 175, 118, 0.16);
+      --diff-add-ink: #9FE0B8;
+      --badge-wait: #D9A45B;
+      --badge-restrict: #DF8070;
+      --badge-practice: #6BC492;
+      --shadow-soft: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="hub"] {
+      --bg-primary: #F8FAFC;
+      --bg-elevated: #EEF2F6;
+      --bg-card: #FFFFFF;
+      --bg-accent-soft: rgba(30, 58, 95, 0.08);
+      --ink-primary: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+      --accent: #1E3A5F;
+      --accent-hover: #152A47;
+      --accent-contrast: #FFFFFF;
+      --rule-strong: #0F172A;
+      --rule-subtle: rgba(15, 23, 42, 0.15);
+      --rule-hairline: rgba(15, 23, 42, 0.08);
+      --diff-del-bg: rgba(185, 28, 28, 0.09);
+      --diff-del-ink: #991B1B;
+      --diff-add-bg: rgba(21, 128, 61, 0.10);
+      --diff-add-ink: #166534;
+      --badge-wait: #92400E;
+      --badge-restrict: #1E3A5F;
+      --badge-practice: #166534;
+      --shadow-soft: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Tipografia Editorial Clássica + Metadados Técnicos Limpos */
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--ink-primary);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--ink-primary);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+
+    .font-meta {
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Regras de linha estilo editorial suíço / The Lancet / Aeon */
+    .rule-double-top {
+      border-top: 3px solid var(--rule-strong);
+      position: relative;
+    }
+    .rule-double-top::after {
+      content: "";
+      display: block;
+      border-top: 1px solid var(--rule-subtle);
+      margin-top: 3px;
+    }
+
+    .border-subtle {
+      border-color: var(--rule-subtle);
+    }
+    .border-hairline {
+      border-color: var(--rule-hairline);
+    }
+    .border-strong {
+      border-color: var(--rule-strong);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+    }
+    .surface-card {
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-soft);
+    }
+    .surface-accent-soft {
+      background-color: var(--bg-accent-soft);
+    }
+
+    .text-ink-primary { color: var(--ink-primary); }
+    .text-ink-secondary { color: var(--ink-secondary); }
+    .text-ink-muted { color: var(--ink-muted); }
+    .text-accent { color: var(--accent); }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-accent:active {
+      transform: translateY(1px);
+    }
+
+    .btn-outline-editorial {
+      border: 1px solid var(--rule-subtle);
+      color: var(--ink-primary);
+      background-color: transparent;
+      transition: all 0.18s ease;
+    }
+    .btn-outline-editorial:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--bg-accent-soft);
+    }
+
+    /* Capitular (Drop Cap) do Ensaio de Capa */
+    .drop-cap::first-letter {
+      float: left;
+      font-size: 3.9rem;
+      line-height: 0.82;
+      padding-right: 0.65rem;
+      padding-top: 0.22rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: "Iowan Old Style", Georgia, serif;
+    }
+
+    /* Barra superior de progresso de leitura */
+    #reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 70;
+    }
+    #reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Botão ativo de idioma / tema / aba */
+    .pill-active {
+      background-color: var(--accent) !important;
+      color: var(--accent-contrast) !important;
+      border-color: var(--accent) !important;
+      font-weight: 600;
+    }
+
+    .nav-sector-btn {
+      border-bottom: 2px solid transparent;
+      color: var(--ink-secondary);
+      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-sector-btn:hover {
+      color: var(--ink-primary);
+    }
+    .nav-sector-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Ocultar barra de rolagem horizontal em menus mobile mantendo toque fluido */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animação sutil para barras de onda sonora quando em reprodução */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+    .is-playing .wave-bar {
+      animation: eqPulse 1.05s ease-in-out infinite;
+    }
+    .is-playing .wave-bar:nth-child(2n) { animation-duration: 0.85s; }
+    .is-playing .wave-bar:nth-child(3n) { animation-duration: 1.25s; }
+    .is-playing .wave-bar:nth-child(4n) { animation-duration: 0.95s; }
+
+    /* Diff editorial de errata */
+    .diff-del {
+      background-color: var(--diff-del-bg);
+      color: var(--diff-del-ink);
+      text-decoration: line-through;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+    }
+    .diff-add {
+      background-color: var(--diff-add-bg);
+      color: var(--diff-add-ink);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-weight: 500;
+    }
+
+    /* Transição suave ao filtrar setores */
+    .editorial-sector {
+      animation: sectorFade 0.24s ease-out;
+    }
+    @keyframes sectorFade {
+      from { opacity: 0.3; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-800/20">
+
+  <!-- 1. BARRA DE PROGRESSO DE LEITURA -->
+  <div id="reading-progress-track" aria-hidden="true">
+    <div id="reading-progress-bar"></div>
+  </div>
+
+  <!-- 1B. BARRA SUPERIOR DO ECOSSISTEMA SALA VIA / VIA HUB -->
+  <header class="border-b border-subtle surface-elevated font-meta text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Breadcrumb Institucional -->
+      <nav aria-label="Breadcrumb Ecossistema VIA" class="flex items-center flex-wrap gap-1.5 text-ink-secondary">
+        <a href="https://iniciativa-via.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-ink-primary hover:underline tracking-tight" data-i18n="bc_sala">Sala VIA</a>
+        <span class="text-ink-muted" aria-hidden="true">→</span>
+        <a href="https://iniciativa-via.com/via-hub" target="_blank" rel="noopener noreferrer" class="hover:underline" data-i18n="bc_hub">VIA Hub</a>
+        <span class="text-ink-muted" aria-hidden="true">→</span>
+        <span class="font-medium text-accent" data-i18n="bc_issue">Revista Eletrônica VIA · Edição Canônica nº 002</span>
+      </nav>
+
+      <!-- Controles Funcionais: Idioma (PT | ES | EN) e Tema (Papel | Grafite | Hub) -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Seletor de Idioma -->
+        <div class="inline-flex items-center rounded-full border border-subtle p-0.5 surface-card" role="group" aria-label="Seletor de idioma">
+          <button type="button" onclick="setLanguage('pt')" id="lang-pt" class="lang-btn px-2.5 py-1 rounded-full text-[11px] tracking-wide transition pill-active">PT</button>
+          <button type="button" onclick="setLanguage('es')" id="lang-es" class="lang-btn px-2.5 py-1 rounded-full text-[11px] tracking-wide transition text-ink-secondary">ES</button>
+          <button type="button" onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-full text-[11px] tracking-wide transition text-ink-secondary">EN</button>
+        </div>
+
+        <!-- Seletor de Tema -->
+        <div class="inline-flex items-center rounded-full border border-subtle p-0.5 surface-card" role="group" aria-label="Seletor de tema visual">
+          <button type="button" onclick="setTheme('papel')" id="theme-papel" class="theme-btn px-2.5 py-1 rounded-full text-[11px] transition pill-active" data-i18n="theme_papel">Papel</button>
+          <button type="button" onclick="setTheme('grafite')" id="theme-grafite" class="theme-btn px-2.5 py-1 rounded-full text-[11px] transition text-ink-secondary" data-i18n="theme_grafite">Grafite</button>
+          <button type="button" onclick="setTheme('hub')" id="theme-hub" class="theme-btn px-2.5 py-1 rounded-full text-[11px] transition text-ink-secondary" data-i18n="theme_hub">Hub</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. CABEÇALHO EDITORIAL CANÔNICO (MASTHEAD) -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-7 pb-5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-subtle">
+      <div class="font-meta text-xs uppercase tracking-[0.16em] text-ink-muted flex flex-wrap items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+        <span data-i18n="meta_volume">ANO I · EDIÇÃO CANÔNICA Nº 002 · DEZEMBRO 2026</span>
+      </div>
+      <div class="font-meta text-xs flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-1 rounded-md border border-subtle surface-elevated text-ink-secondary font-medium" data-i18n="meta_readtime">Leitura estimada: 14 min · Revisão independente</span>
+        <span class="px-2.5 py-1 rounded-md surface-accent-soft text-accent font-mono-tech text-[11px]" data-i18n="meta_motto_badge">MÉTODO: COMPLEXIDADE PAGA ALUGUEL</span>
+      </div>
+    </div>
+
+    <!-- Título Principal da Revista -->
+    <div class="py-6 sm:py-8 text-center">
+      <p class="font-meta text-[11px] sm:text-xs uppercase tracking-[0.25em] text-accent font-semibold mb-2" data-i18n="masthead_kicker">INICIATIVA VIA · PUBLICAÇÃO DE CLÍNICA, CRÍTICA TÉCNICA &amp; CULTURA</p>
+      <h1 class="font-editorial text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-none mb-3" data-i18n="masthead_title">REVISTA ELETRÔNICA VIA</h1>
+      <p class="font-editorial italic text-base sm:text-xl text-ink-secondary max-w-3xl mx-auto" data-i18n="masthead_subtitle">Da evidência à interface · Fontes declaradas, correções à vista, humano no portão</p>
+      <p class="font-meta text-xs text-ink-muted mt-3" data-i18n="masthead_author">Dr Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA</p>
+    </div>
+
+    <div class="rule-double-top"></div>
+  </section>
+
+  <!-- 2B. BARRA STICKY DE NAVEGAÇÃO POR SETORES EDITORIAIS + MODO DE VISUALIZAÇÃO -->
+  <div class="sticky top-0 z-40 border-y border-subtle backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-primary) 93%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+      <!-- Lista horizontal dos 7 pontos de navegação (00 a 06) -->
+      <nav aria-label="Setores Editoriais" class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-1 font-meta text-xs sm:text-[13px]">
+        <button type="button" onclick="navigateSector('00')" data-sector-nav="00" class="nav-sector-btn active px-2.5 py-2.5 rounded-t-md">
+          <span class="font-mono-tech text-[11px] opacity-75 mr-1">[00]</span><span data-i18n="nav_00">Visão da Edição</span>
+        </button>
+        <button type="button" onclick="navigateSector('01')" data-sector-nav="01" class="nav-sector-btn px-2.5 py-2.5 rounded-t-md">
+          <span class="font-mono-tech text-[11px] opacity-75 mr-1">[01]</span><span data-i18n="nav_01">Ensaio de Capa</span>
+        </button>
+        <button type="button" onclick="navigateSector('02')" data-sector-nav="02" class="nav-sector-btn px-2.5 py-2.5 rounded-t-md">
+          <span class="font-mono-tech text-[11px] opacity-75 mr-1">[02]</span><span data-i18n="nav_02">Triagem de Imprensa</span>
+        </button>
+        <button type="button" onclick="navigateSector('03')" data-sector-nav="03" class="nav-sector-btn px-2.5 py-2.5 rounded-t-md">
+          <span class="font-mono-tech text-[11px] opacity-75 mr-1">[03]</span><span data-i18n="nav_03">Tese &amp; Antítese</span>
+        </button>
+        <button type="button" onclick="navigateSector('04')" data-sector-nav="04" class="nav-sector-btn px-2.5 py-2.5 rounded-t-md">
+          <span class="font-mono-tech text-[11px] opacity-75 mr-1">[04]</span><span data-i18n="nav_04">Frentes &amp; Aula Hub</span>
+        </button>
+        <button type="button" onclick="navigateSector('05')" data-sector-nav="05" class="nav-sector-btn px-2.5 py-2.5 rounded-t-md">
+          <span class="font-mono-tech text-[11px] opacity-75 mr-1">[05]</span><span data-i18n="nav_05">Método &amp; Correções</span>
+        </button>
+        <button type="button" onclick="navigateSector('06')" data-sector-nav="06" class="nav-sector-btn px-2.5 py-2.5 rounded-t-md">
+          <span class="font-mono-tech text-[11px] opacity-75 mr-1">[06]</span><span data-i18n="nav_06">Palco &amp; Clínica</span>
+        </button>
+      </nav>
+
+      <!-- Alternador Edição Completa vs Leitura Focada por Setor -->
+      <div class="hidden lg:flex items-center gap-1.5 font-meta text-[11px] shrink-0 py-1.5">
+        <span class="text-ink-muted" data-i18n="view_mode_label">Modo:</span>
+        <button type="button" id="mode-full-btn" onclick="setViewMode('full')" class="px-2.5 py-1 rounded-md border border-subtle pill-active transition" data-i18n="view_mode_full">Edição Completa</button>
+        <button type="button" id="mode-focus-btn" onclick="setViewMode('focus')" class="px-2.5 py-1 rounded-md border border-subtle text-ink-secondary transition" data-i18n="view_mode_focus">Foco por Setor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PLAYER DE ÁUDIO / TTS FUNCIONAL ("NADA TOCA SOZINHO") -->
+  <section aria-label="Leitura em Voz da Edição" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-5">
+    <div id="tts-container" class="rounded-xl border border-subtle surface-elevated px-4 py-3.5 font-meta transition">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Esquerda: Controles Play/Pause, Stop e Seleção de Faixa -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="tts-play-btn" onclick="toggleTTS()" class="btn-accent w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm" aria-label="Ouvir faixa selecionada">
+            <svg id="tts-icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4.27v11.46a1 1 0 001.53.85l9.17-5.73a1 1 0 000-1.7L6.53 3.42A1 1 0 005 4.27z"/></svg>
+            <svg id="tts-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5.5 4h3v12h-3V4zm6 0h3v12h-3V4z"/></svg>
+          </button>
+          <button type="button" id="tts-stop-btn" onclick="stopTTS()" class="btn-outline-editorial w-9 h-9 rounded-full flex items-center justify-center shrink-0" title="Parar leitura" aria-label="Parar leitura">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="1.5"/></svg>
+          </button>
+
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-accent" data-i18n="tts_label">Ouvir Edição · Nada toca sozinho</span>
+              <span id="tts-status-badge" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded border border-subtle text-ink-muted" data-i18n="tts_idle">PARADO</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <label for="tts-track-select" class="sr-only">Faixa para escuta</label>
+              <select id="tts-track-select" onchange="changeTTSTrack()" class="text-xs rounded-md border border-subtle surface-card text-ink-primary px-2.5 py-1 focus:outline-none">
+                <option value="essay" data-i18n="tts_track_essay">01 · Ensaio de Capa — Os muros e a tarefa</option>
+                <option value="triage" data-i18n="tts_track_triage">02 · Triagem de Imprensa — O Corte da Semana</option>
+                <option value="debate" data-i18n="tts_track_debate">03 · Tese &amp; Antítese — IA na Triagem Clínica</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centro: Onda Visual & Barra de Progresso -->
+        <div class="flex-1 max-w-xl flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-0.5 h-6 shrink-0" aria-hidden="true">
+            <span class="wave-bar w-0.5 h-3 rounded-full bg-current text-accent"></span>
+            <span class="wave-bar w-0.5 h-5 rounded-full bg-current text-accent"></span>
+            <span class="wave-bar w-0.5 h-4 rounded-full bg-current text-accent"></span>
+            <span class="wave-bar w-0.5 h-6 rounded-full bg-current text-accent"></span>
+            <span class="wave-bar w-0.5 h-3.5 rounded-full bg-current text-accent"></span>
+            <span class="wave-bar w-0.5 h-5 rounded-full bg-current text-accent"></span>
+            <span class="wave-bar w-0.5 h-2.5 rounded-full bg-current text-accent"></span>
+          </div>
+          <div class="w-full">
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--rule-subtle);">
+              <div id="tts-progress-fill" class="h-full w-0 transition-all duration-200" style="background-color: var(--accent);"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-ink-muted mt-1 font-mono-tech">
+              <span id="tts-lang-indicator">VOZ: PT-BR</span>
+              <span id="tts-time-indicator">00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direita: Velocidade e Popover Técnico de Arquitetura -->
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <div class="inline-flex rounded-lg border border-subtle surface-card p-0.5 text-[11px] font-mono-tech" role="group" aria-label="Velocidade da fala">
+            <button type="button" onclick="setTTSRate(1)" id="rate-1" class="tts-rate-btn px-2 py-1 rounded-md pill-active">1x</button>
+            <button type="button" onclick="setTTSRate(1.25)" id="rate-1.25" class="tts-rate-btn px-2 py-1 rounded-md text-ink-secondary">1.25x</button>
+            <button type="button" onclick="setTTSRate(1.5)" id="rate-1.5" class="tts-rate-btn px-2 py-1 rounded-md text-ink-secondary">1.5x</button>
+          </div>
+
+          <button type="button" onclick="toggleArchPopover()" class="btn-outline-editorial px-2.5 py-1.5 rounded-lg text-xs inline-flex items-center gap-1.5">
+            <span class="font-mono-tech font-bold text-accent">(i)</span>
+            <span data-i18n="tts_arch_btn">Arquitetura de Voz &amp; Pesquisa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Popover Técnico: Pipeline Auditável (Perplexity Sonar no Backstage + Build TTS Estático + Web Speech Fallback) -->
+      <div id="arch-popover" class="hidden mt-3 pt-3 border-t border-subtle text-xs text-ink-secondary leading-relaxed">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-lg surface-card border border-hairline">
+            <p class="font-mono-tech text-[11px] font-semibold text-accent mb-1" data-i18n="arch_step1_title">1. BACKSTAGE · PESQUISA CITADA</p>
+            <p data-i18n="arch_step1_desc">A triagem de manchetes é assistida no bastidor por busca fundamentada em citações (API Perplexity Sonar), cruzando imprensa com o artigo ou balanço primário.</p>
+          </div>
+          <div class="p-3 rounded-lg surface-card border border-hairline">
+            <p class="font-mono-tech text-[11px] font-semibold text-accent mb-1" data-i18n="arch_step2_title">2. HUMAN GATE · PORTÃO EDITORIAL</p>
+            <p data-i18n="arch_step2_desc">Nenhuma síntese automatizada vai ao ar crua. O responsável editorial confere a fonte primária, assina o corte com carimbo de data e registra revisões.</p>
+          </div>
+          <div class="p-3 rounded-lg surface-card border border-hairline">
+            <p class="font-mono-tech text-[11px] font-semibold text-accent mb-1" data-i18n="arch_step3_title">3. BUILD ESTÁTICO · ZERO CHAVE NO CLIENTE</p>
+            <p data-i18n="arch_step3_desc">Neste protótipo, a leitura é feita pela Web Speech do seu navegador (voz do aparelho) — não é a voz Alex/Kokoro nem áudio pré-gerado. Áudio pré-gerado só entra se e quando for incluído no build, declarado aqui.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO EDITORIAL PRINCIPAL -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-14 flex-1">
+
+    <!-- Barra Mobile de Alternância Edição Completa vs Foco por Setor -->
+    <div class="flex lg:hidden items-center justify-between p-2.5 rounded-lg border border-subtle surface-elevated font-meta text-xs">
+      <span class="text-ink-secondary font-medium" data-i18n="view_mode_mobile">Visualização da revista:</span>
+      <div class="inline-flex gap-1">
+        <button type="button" id="mode-full-btn-m" onclick="setViewMode('full')" class="px-2.5 py-1 rounded-md border border-subtle pill-active" data-i18n="view_mode_full">Edição Completa</button>
+        <button type="button" id="mode-focus-btn-m" onclick="setViewMode('focus')" class="px-2.5 py-1 rounded-md border border-subtle text-ink-secondary" data-i18n="view_mode_focus">Foco por Setor</button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SETOR [00] · VISÃO DA EDIÇÃO (SUMÁRIO EXECUTIVO & DESTAQUES)
+         ====================================================================== -->
+    <section id="sector-00" data-sector="00" class="editorial-sector">
+      <div class="flex items-center justify-between border-b border-subtle pb-2 mb-6 font-meta">
+        <span class="text-xs uppercase tracking-[0.18em] font-semibold text-accent" data-i18n="s00_kicker">00 · VISÃO DA EDIÇÃO &amp; CARTA DO EDITOR</span>
+        <span class="text-xs text-ink-muted font-mono-tech" data-i18n="s00_meta">8 FRENTES ATIVAS · ÍNDICE NAVEGÁVEL</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Destaque Principal do Sumário -->
+        <div class="lg:col-span-7 p-6 sm:p-7 rounded-2xl surface-card border border-subtle flex flex-col justify-between">
+          <div>
+            <span class="inline-block font-meta text-[11px] uppercase tracking-widest px-2.5 py-1 rounded surface-accent-soft text-accent font-semibold mb-3" data-i18n="s00_lead_tag">TESE CENTRAL DA SEMANA</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold leading-snug mb-3" data-i18n="s00_lead_title">Antes do entusiasmo e do pânico tecnológico, há a inspeção noturna dos escombros e o trecho diante de cada porta.</h2>
+            <p class="text-base sm:text-lg text-ink-secondary leading-relaxed mb-5" data-i18n="s00_lead_desc">Nesta edição canônica, articulamos a anatomia dos afetos de Spinoza e a engenharia cívica de Neemias com três cortes diretos no noticiário de saúde, uma mesa médica sem falsa conciliação sobre IA no SUS e nosso protocolo aberto de errata pública.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-hairline font-meta text-xs">
+            <button type="button" onclick="navigateSector('01')" class="btn-accent px-4 py-2.5 rounded-lg font-medium" data-i18n="s00_btn_essay">Ler Ensaio de Capa →</button>
+            <button type="button" onclick="navigateSector('02')" class="btn-outline-editorial px-4 py-2.5 rounded-lg font-medium" data-i18n="s00_btn_triage">Ir para O Corte na Imprensa</button>
+            <button type="button" onclick="navigateSector('06')" class="btn-outline-editorial px-4 py-2.5 rounded-lg font-medium" data-i18n="s00_btn_stage">Speaker Kit &amp; Palestras</button>
+          </div>
+        </div>
+
+        <!-- Índice Rápido Clicável dos Setores -->
+        <div class="lg:col-span-5 rounded-2xl border border-subtle surface-elevated p-5 flex flex-col justify-between">
+          <h3 class="font-meta text-xs uppercase tracking-widest text-ink-muted font-semibold mb-3" data-i18n="s00_toc_title">SUMÁRIO DESTA EDIÇÃO</h3>
+          <ul class="divide-y divide-stone-400/20 font-meta text-sm">
+            <li class="py-2.5 flex items-start justify-between gap-3 cursor-pointer hover:text-accent transition" onclick="navigateSector('01')">
+              <div>
+                <span class="font-mono-tech text-xs text-accent font-semibold mr-1.5">01</span>
+                <strong data-i18n="toc_01_t">Os muros e a tarefa</strong>
+                <p class="text-xs text-ink-muted mt-0.5" data-i18n="toc_01_d">Spinoza, Neemias e a arquitetura de soberania da VIA</p>
+              </div>
+              <span class="text-xs text-ink-muted shrink-0">→</span>
+            </li>
+            <li class="py-2.5 flex items-start justify-between gap-3 cursor-pointer hover:text-accent transition" onclick="navigateSector('02')">
+              <div>
+                <span class="font-mono-tech text-xs text-accent font-semibold mr-1.5">02</span>
+                <strong data-i18n="toc_02_t">Triagem de Imprensa — O Corte</strong>
+                <p class="text-xs text-ink-muted mt-0.5" data-i18n="toc_02_d">3 manchetes confrontadas com o dado primário e a régua clínica</p>
+              </div>
+              <span class="text-xs text-ink-muted shrink-0">→</span>
+            </li>
+            <li class="py-2.5 flex items-start justify-between gap-3 cursor-pointer hover:text-accent transition" onclick="navigateSector('03')">
+              <div>
+                <span class="font-mono-tech text-xs text-accent font-semibold mr-1.5">03</span>
+                <strong data-i18n="toc_03_t">Tese &amp; Antítese (Worker Imprensa)</strong>
+                <p class="text-xs text-ink-muted mt-0.5" data-i18n="toc_03_d">IA generativa na porta de entrada do SUS: duas leituras médicas</p>
+              </div>
+              <span class="text-xs text-ink-muted shrink-0">→</span>
+            </li>
+            <li class="py-2.5 flex items-start justify-between gap-3 cursor-pointer hover:text-accent transition" onclick="navigateSector('04')">
+              <div>
+                <span class="font-mono-tech text-xs text-accent font-semibold mr-1.5">04</span>
+                <strong data-i18n="toc_04_t">Frentes VIA Hub &amp; Aula Deus sive Natura</strong>
+                <p class="text-xs text-ink-muted mt-0.5" data-i18n="toc_04_d">Lei Seca Algorítmica, Capex, MBRP-8 e caderno formativo</p>
+              </div>
+              <span class="text-xs text-ink-muted shrink-0">→</span>
+            </li>
+            <li class="py-2.5 flex items-start justify-between gap-3 cursor-pointer hover:text-accent transition" onclick="navigateSector('05')">
+              <div>
+                <span class="font-mono-tech text-xs text-accent font-semibold mr-1.5">05</span>
+                <strong data-i18n="toc_05_t">Método &amp; Correções à Vista</strong>
+                <p class="text-xs text-ink-muted mt-0.5" data-i18n="toc_05_d">Histórico auditável com diff aberto e submissão de retificação</p>
+              </div>
+              <span class="text-xs text-ink-muted shrink-0">→</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SETOR [01] · ENSAIO DE CAPA — "OS MUROS E A TAREFA"
+         ====================================================================== -->
+    <article id="sector-01" data-sector="01" class="editorial-sector pt-4">
+      <div class="rule-double-top mb-6"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 font-meta">
+        <span class="text-xs uppercase tracking-[0.18em] font-semibold text-accent" data-i18n="s01_kicker">01 · ENSAIO DE CAPA · DEMARCAÇÃO: ENSAIO AUTORAL (NÃO MATÉRIA FACTUAL)</span>
+        <span class="text-xs font-mono-tech text-ink-muted" data-i18n="s01_dates">Publicado: Dez 2026 · Fontes conferidas: Ética III/IV &amp; Almeida 1911</span>
+      </div>
+
+      <!-- Cabeçalho do Ensaio -->
+      <header class="max-w-4xl mb-8">
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-3" data-i18n="s01_title">Os muros e a tarefa</h2>
+        <p class="font-editorial italic text-lg sm:text-2xl text-ink-secondary leading-relaxed" data-i18n="s01_subtitle">A anatomia da esperança e do medo em Spinoza, a reconstrução sob vigilância em Neemias e o desenho institucional de uma obra que recusa descer ao vale de Ono.</p>
+      </header>
+
+      <!-- Ilustração Vetorial Arquitetônica Editorial (SVG próprio, zero dependência externa) -->
+      <figure class="mb-9 rounded-2xl border border-subtle surface-card p-4 sm:p-6">
+        <svg viewBox="0 0 960 220" class="w-full h-auto" role="img" aria-label="Diagrama arquitetônico editorial: Os Muros, as Portas e a Praça Pública">
+          <defs>
+            <pattern id="stoneGrid" width="32" height="16" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 16" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <g class="text-ink-primary">
+            <!-- Linha de horizonte e muralha -->
+            <rect x="30" y="55" width="900" height="120" rx="4" fill="url(#stoneGrid)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+            <!-- Ameias superiores -->
+            <path d="M30 55 V40 H70 V55 H110 V40 H150 V55 H190 V40 H230 V55 H730 V40 H770 V55 H810 V40 H850 V55 H890 V40 H930 V55" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
+            <!-- Portal Central (Human Gate) -->
+            <rect x="395" y="34" width="170" height="141" rx="3" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="2"/>
+            <path d="M430 175 V98 A50 50 0 0 1 530 98 V175" fill="var(--bg-primary)" stroke="var(--accent)" stroke-width="2"/>
+            <!-- Rótulos técnicos -->
+            <text x="195" y="112" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="currentColor" opacity="0.85">O MURO · SOBERANIA INFORMACIONAL</text>
+            <text x="195" y="130" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="currentColor" opacity="0.65">Versionamento próprio · Memória intacta</text>
+            <text x="480" y="62" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="bold" fill="var(--accent)">A PORTA · HUMAN GATE</text>
+            <text x="480" y="152" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="currentColor" opacity="0.8">Responsável &amp; hora</text>
+            <text x="760" y="112" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="currentColor" opacity="0.85">A PRAÇA · LEITURA PÚBLICA</text>
+            <text x="760" y="130" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="currentColor" opacity="0.65">Fontes abertas · Errata à vista</text>
+            <line x1="20" y1="175" x2="940" y2="175" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+          </g>
+        </svg>
+        <figcaption class="font-meta text-xs text-ink-muted mt-3 flex flex-wrap justify-between gap-2">
+          <span data-i18n="s01_fig_cap">Fig. 1 — Tradução estrutural entre o relato de reconstrução (Neemias 1–8) e a arquitetura operacional da Iniciativa VIA.</span>
+          <span class="font-mono-tech">ESQUEMA CANÔNICO VIA-002</span>
+        </figcaption>
+      </figure>
+
+      <!-- Corpo em Grid Editorial 12 Colunas: Índice Lateral + Texto Longo + Notas de Fonte -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Coluna Esquerda (3 cols): Navegação Interna do Ensaio -->
+        <aside class="lg:col-span-3 font-meta">
+          <div class="lg:sticky lg:top-20 p-4 rounded-xl border border-subtle surface-elevated space-y-3">
+            <p class="text-[11px] uppercase tracking-widest font-semibold text-accent" data-i18n="s01_idx_title">ROTEIRO DO ENSAIO</p>
+            <ol class="space-y-2 text-xs text-ink-secondary">
+              <li><a href="#essay-part-1" class="hover:text-accent block py-0.5" data-i18n="s01_idx_1">I. Esperança e medo como servidão ao desfecho</a></li>
+              <li><a href="#essay-part-2" class="hover:text-accent block py-0.5" data-i18n="s01_idx_2">II. A anamnese noturna e o trecho defronte da casa</a></li>
+              <li><a href="#essay-part-3" class="hover:text-accent block py-0.5" data-i18n="s01_idx_3">III. Recusar o vale de Ono na era do hype</a></li>
+              <li><a href="#essay-part-4" class="hover:text-accent block py-0.5" data-i18n="s01_idx_4">IV. Seis correspondências na arquitetura VIA</a></li>
+            </ol>
+            <div class="pt-3 border-t border-hairline">
+              <button type="button" onclick="playSpecificTrack('essay')" class="w-full btn-outline-editorial py-2 px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5">
+                <span>▶</span> <span data-i18n="s01_listen_btn">Ouvir síntese falada</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Coluna Central (6 cols): Texto Principal -->
+        <div class="lg:col-span-6 space-y-6 text-lg leading-[1.82] text-ink-primary">
+          <div id="essay-part-1">
+            <p class="drop-cap" data-i18n="s01_p1">Na Parte III da Ética, Baruch de Spinoza demonstra um parentesco incômodo para quem vive de promessas: não há esperança sem medo, nem medo sem esperança. Ambos os afetos nascem da mesma imaginação instável presa a um desfecho futuro ou passado do qual ainda duvidamos. Quando o debate público sobre medicina e tecnologia oscila entre o messianismo de fornecedores e o catastrofismo paralisante, não estamos diante de dois campos opostos — estamos diante da mesma flutuação passiva da mente.</p>
+          </div>
+
+          <p data-i18n="s01_p2">Deslocar a atenção do desfecho incontrolável para a tarefa delimitada ao alcance das mãos não é resignação; é a passagem da passividade ao governo racional da obra. É nesse ponto exato que a leitura clínica encontra a crônica cívica de Neemias por volta de 445 a.C.</p>
+
+          <blockquote class="my-6 pl-5 border-l-4 py-1 italic text-xl text-ink-secondary" style="border-color: var(--accent);">
+            <span data-i18n="s01_quote">“Faço uma grande obra, de modo que não poderei descer: porque cessaria esta obra, emquanto eu a deixasse, e fosse ter comvosco?”</span>
+            <footer class="font-meta not-italic text-xs text-ink-muted mt-2" data-i18n="s01_quote_ref">— Neemias 6:3 (João Ferreira de Almeida, Revista e Corrigida, ed. 1911)</footer>
+          </blockquote>
+
+          <div id="essay-part-2" class="space-y-4">
+            <h3 class="font-editorial text-2xl font-bold pt-2" data-i18n="s01_h2_2">A inspeção silenciosa antes da convocação</h3>
+            <p data-i18n="s01_p3">Antes de anunciar qualquer plano, Neemias sai à noite com poucos homens e examina pessoalmente os muros fendidos e as portas consumidas pelo fogo. Na clínica generalista, chamamos esse gesto de anamnese rigorosa: ninguém prescreve nem anuncia reforma antes de medir a extensão real do dano. Só depois da inspeção vem a divisão operacional — cada família repara o trecho situado defronte da própria casa, segundo capacidade instalada, com uma das mãos na obra e a outra segurando a arma.</p>
+          </div>
+
+          <div id="essay-part-3" class="space-y-4">
+            <h3 class="font-editorial text-2xl font-bold pt-2" data-i18n="s01_h2_3">Os quatro convites para o vale de Ono</h3>
+            <p data-i18n="s01_p4">Quatro vezes chegam mensageiros convidando o construtor a largar a muralha para parlamentar no vale de Ono. Hoje, o vale de Ono veste crachá de tendência: é o convite diário para abandonar o prontuário bem feito, o estudo primário e a infraestrutura sóbria em troca da última vitrine algorítmica anunciada antes de medição independente.</p>
+          </div>
+
+          <!-- Quadro das 6 Correspondências da Arquitetura VIA -->
+          <div id="essay-part-4" class="pt-3">
+            <h3 class="font-editorial text-2xl font-bold mb-4" data-i18n="s01_h2_4">Tradução para a arquitetura da Iniciativa VIA</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-meta text-sm">
+              <div class="p-3.5 rounded-xl border border-subtle surface-card">
+                <p class="font-mono-tech text-xs font-bold text-accent" data-i18n="map_1_t">01 · O MURO → SOBERANIA</p>
+                <p class="text-xs text-ink-secondary mt-1" data-i18n="map_1_d">Versionamento próprio fora do cativeiro de fornecedores, sem apagar rastro histórico.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-subtle surface-card">
+                <p class="font-mono-tech text-xs font-bold text-accent" data-i18n="map_2_t">02 · AS PORTAS → HUMAN GATE</p>
+                <p class="text-xs text-ink-secondary mt-1" data-i18n="map_2_d">Toda decisão crítica exige responsável humano identificado e registro temporal.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-subtle surface-card">
+                <p class="font-mono-tech text-xs font-bold text-accent" data-i18n="map_3_t">03 · DEFRONTE DA CASA → ESCOPO</p>
+                <p class="text-xs text-ink-secondary mt-1" data-i18n="map_3_d">Delegação proporcional à capacidade instalada: complexidade paga aluguel.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-subtle surface-card">
+                <p class="font-mono-tech text-xs font-bold text-accent" data-i18n="map_4_t">04 · A OUTRA MÃO → ERRATA ABERTA</p>
+                <p class="text-xs text-ink-secondary mt-1" data-i18n="map_4_d">Vigilância metodológica sobre a própria obra, revisão cega e retificação publicada.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita (3 cols): Notas Primárias Interativas -->
+        <aside class="lg:col-span-3 font-meta space-y-4">
+          <div class="p-4 rounded-xl border border-subtle surface-card">
+            <p class="text-[11px] font-mono-tech uppercase tracking-wider text-accent font-semibold mb-2" data-i18n="note_box_title">FONTES PRIMÁRIAS VERIFICADAS</p>
+            <div class="space-y-3 text-xs text-ink-secondary">
+              <details class="group border-b border-hairline pb-2.5" open>
+                <summary class="cursor-pointer font-semibold text-ink-primary flex justify-between items-center">
+                  <span data-i18n="note_1_t">Nota [A] · Spinoza, Ética III &amp; IV</span>
+                  <span class="text-accent font-mono-tech">+</span>
+                </summary>
+                <p class="mt-1.5 leading-relaxed" data-i18n="note_1_d">Definições dos Afetos XII, XIII e XIV (Parte III) e Proposição 47 com Escólio (Parte IV): os afetos de esperança e medo não são bons em si mesmos e indicam falta de conhecimento pleno, devendo ceder lugar à condução pela razão.</p>
+              </details>
+              <details class="group pb-1">
+                <summary class="cursor-pointer font-semibold text-ink-primary flex justify-between items-center">
+                  <span data-i18n="note_2_t">Nota [B] · Neemias 1–8 (Almeida 1911)</span>
+                  <span class="text-accent font-mono-tech">+</span>
+                </summary>
+                <p class="mt-1.5 leading-relaxed" data-i18n="note_2_d">Inspeção noturna dos muros (Ne 2:12–15), repartição por famílias e ofícios (Ne 3), vigilância armada na obra (Ne 4:17), recusa ao vale de Ono (Ne 6:1–4) e leitura pública por Esdras na Porta das Águas (Ne 8:1–8).</p>
+              </details>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         SETOR [02] · TRIAGEM DE IMPRENSA — O CORTE
+         ====================================================================== -->
+    <section id="sector-02" data-sector="02" class="editorial-sector pt-4">
+      <div class="rule-double-top mb-6"></div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-meta text-xs uppercase tracking-[0.18em] font-semibold text-accent block mb-1" data-i18n="s02_kicker">02 · TRIAGEM DE IMPRENSA — O CORTE</span>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold" data-i18n="s02_title">Onde a manchete infla e o que o dado primário sustenta</h2>
+          <p class="text-ink-secondary text-base mt-1 max-w-3xl" data-i18n="s02_desc">Sem corporativismo e sem deslumbramento: confrontamos a chamada da mídia tradicional com o estudo ou balanço de origem e aplicamos a Escala Móvel de Evidência do VIA Hub.</p>
+        </div>
+
+        <!-- Filtros por Tema da Triagem -->
+        <div class="flex flex-wrap gap-1.5 font-meta text-xs shrink-0" role="group" aria-label="Filtrar triagem por frente">
+          <button type="button" onclick="filterTriage('all')" data-triage-btn="all" class="triage-filter-btn px-3 py-1.5 rounded-full border border-subtle pill-active" data-i18n="tf_all">Todas (3)</button>
+          <button type="button" onclick="filterTriage('capex')" data-triage-btn="capex" class="triage-filter-btn px-3 py-1.5 rounded-full border border-subtle text-ink-secondary" data-i18n="tf_capex">IA &amp; Capex em Saúde</button>
+          <button type="button" onclick="filterTriage('attention')" data-triage-btn="attention" class="triage-filter-btn px-3 py-1.5 rounded-full border border-subtle text-ink-secondary" data-i18n="tf_attention">Higiene da Atenção</button>
+          <button type="button" onclick="filterTriage('clinical')" data-triage-btn="clinical" class="triage-filter-btn px-3 py-1.5 rounded-full border border-subtle text-ink-secondary" data-i18n="tf_clinical">Evidência Clínica</button>
+        </div>
+      </div>
+
+      <!-- Cards Estruturados em 4 Camadas (Renderizados dinamicamente pelo idioma/filtro) -->
+      <div id="triage-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ======================================================================
+         SETOR [03] · MESA DE CONTRASTE — TESE & ANTÍTESE (WORKER IMPRENSA)
+         ====================================================================== -->
+    <section id="sector-03" data-sector="03" class="editorial-sector pt-4">
+      <div class="rule-double-top mb-6"></div>
+      <div class="mb-6">
+        <span class="font-meta text-xs uppercase tracking-[0.18em] font-semibold text-accent block mb-1" data-i18n="s03_kicker">03 · MESA DE CONTRASTE · WORKER IMPRENSA</span>
+        <h2 class="font-editorial text-2xl sm:text-4xl font-bold" data-i18n="s03_title">Dois médicos, duas leituras opostas da mesma pauta. Quem decide é você.</h2>
+        <p class="text-ink-secondary text-base mt-1 max-w-3xl" data-i18n="s03_desc">Pauta da semana: Adoção acelerada de modelos generativos na pré-triagem de Atenção Primária e pronto-atendimento no SUS. Nenhuma coluna cede para fabricar consenso artificial.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Coluna I: TESE -->
+        <div class="rounded-2xl border border-subtle surface-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4 font-meta">
+              <span class="text-xs font-mono-tech font-bold uppercase px-2.5 py-1 rounded surface-accent-soft text-accent" data-i18n="s03_t_badge">LEITURA I · TESE (IMPLANTAÇÃO SUPERVISIONADA JÁ)</span>
+              <span class="text-xs text-ink-muted" data-i18n="s03_t_role">Gestão de Rede &amp; Acesso</span>
+            </div>
+            <h3 class="font-editorial text-xl sm:text-2xl font-bold mb-3" data-i18n="s03_t_title">“Esperar perfeição laboratorial condena a fila real à desassistência crônica.”</h3>
+            <p class="text-base text-ink-secondary leading-relaxed mb-4" data-i18n="s03_t_body">Onde faltam médicos generalistas e sobram horas de espera burocrática, um assistente generativo restrito à organização de queixa, sinais de alarme protocolares e estruturação de anamnese devolve tempo clínico precioso. O risco real na ponta pública não é só o erro algorítmico; é o paciente que abandona a unidade sem classificação adequada.</p>
+          </div>
+          <div class="p-3.5 rounded-xl surface-elevated font-meta text-xs">
+            <p class="font-semibold text-ink-primary mb-1" data-i18n="s03_t_nonneg_label">Cláusula inegociável desta leitura:</p>
+            <p class="text-ink-secondary" data-i18n="s03_t_nonneg_text">O modelo jamais fecha diagnóstico nem dá alta; atua exclusivamente como organizador prévio auditável antes da assinatura médica.</p>
+          </div>
+        </div>
+
+        <!-- Coluna II: ANTÍTESE -->
+        <div class="rounded-2xl border border-subtle surface-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4 font-meta">
+              <span class="text-xs font-mono-tech font-bold uppercase px-2.5 py-1 rounded border border-strong text-ink-primary" data-i18n="s03_a_badge">LEITURA II · ANTÍTESE (MORATÓRIA ATÉ PROVA DE DESFECHO)</span>
+              <span class="text-xs text-ink-muted" data-i18n="s03_a_role">Segurança Clínica &amp; Capex Público</span>
+            </div>
+            <h3 class="font-editorial text-xl sm:text-2xl font-bold mb-3" data-i18n="s03_a_title">“Automatizar anamnese mal financiada apenas industrializa o viés de ancoragem.”</h3>
+            <p class="text-base text-ink-secondary leading-relaxed mb-4" data-i18n="s03_a_body">Quando um profissional sobrecarregado recebe um resumo fluente gerado por modelo probabilístico, ele tende a ancorar na hipótese pré-mastigada e deixar escapar apresentações atípicas. Pior: drena-se orçamento público escasso para licenças recorrentes de nuvem estrangeira antes de resolver conectividade básica, carreira e leito.</p>
+          </div>
+          <div class="p-3.5 rounded-xl surface-elevated font-meta text-xs">
+            <p class="font-semibold text-ink-primary mb-1" data-i18n="s03_a_nonneg_label">Cláusula inegociável desta leitura:</p>
+            <p class="text-ink-secondary" data-i18n="s03_a_nonneg_text">Sem ensaio clínico pragmático na população local e soberania sobre os dados do SUS, capex algorítmico é transferência prematura de renda.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seletor Local de Juízo do Leitor (Privacidade Integral: LocalStorage apenas) -->
+      <div class="rounded-2xl border border-subtle surface-elevated p-5 font-meta">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-semibold text-accent" data-i18n="s03_poll_kicker">REGISTRO DE JUÍZO DO LEITOR · ZERO TELEMETRIA EXTERNA</p>
+            <p class="text-sm font-medium text-ink-primary mt-0.5" data-i18n="s03_poll_q">Após pesar as duas leituras, onde se inclina seu juízo prudencial hoje?</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="recordReaderJudgment('tese')" id="judge-tese" class="judge-btn btn-outline-editorial px-3.5 py-2 rounded-lg text-xs font-medium" data-i18n="s03_opt_1">Pesa mais a Tese (Acesso supervisionado)</button>
+            <button type="button" onclick="recordReaderJudgment('equilibrio')" id="judge-equilibrio" class="judge-btn btn-outline-editorial px-3.5 py-2 rounded-lg text-xs font-medium" data-i18n="s03_opt_2">Piloto restrito com ensaio local prévio</button>
+            <button type="button" onclick="recordReaderJudgment('antitese')" id="judge-antitese" class="judge-btn btn-outline-editorial px-3.5 py-2 rounded-lg text-xs font-medium" data-i18n="s03_opt_3">Pesa mais a Antítese (Moratória de capex)</button>
+          </div>
+        </div>
+        <p id="judge-feedback" class="hidden mt-3 pt-3 border-t border-hairline text-xs text-ink-secondary font-mono-tech"></p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SETOR [04] · FRENTES VIA HUB & AULA EM REVISÃO ("DEUS SIVE NATURA")
+         ====================================================================== -->
+    <section id="sector-04" data-sector="04" class="editorial-sector pt-4">
+      <div class="rule-double-top mb-6"></div>
+      <div class="mb-6">
+        <span class="font-meta text-xs uppercase tracking-[0.18em] font-semibold text-accent block mb-1" data-i18n="s04_kicker">04 · ECOSSISTEMA VIA HUB &amp; CADERNO EM REVISÃO</span>
+        <h2 class="font-editorial text-2xl sm:text-4xl font-bold" data-i18n="s04_title">A edição conectada às ferramentas, dossiês e aulas da Sala VIA</h2>
+      </div>
+
+      <!-- Destaque Expansível: Aula em Revisão "Deus sive Natura" -->
+      <div class="rounded-2xl border border-subtle surface-card p-6 mb-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="font-meta text-[11px] font-mono-tech uppercase px-2.5 py-1 rounded surface-accent-soft text-accent font-semibold" data-i18n="s04_aula_badge">CADERNO DE AULA · EM REVISÃO DE TEXTO E FONTES</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold mt-2" data-i18n="s04_aula_title">Deus sive Natura — Uma só substância. Infinitos atributos.</h3>
+            <p class="text-ink-secondary text-base mt-1 max-w-3xl" data-i18n="s04_aula_desc">Leitura guiada da Parte I da Ética de Spinoza aplicada à superação do dualismo mente-corpo na escuta clínica contemporânea.</p>
+          </div>
+          <button type="button" onclick="toggleLessonPreview()" class="btn-outline-editorial px-4 py-2.5 rounded-xl font-meta text-xs font-semibold shrink-0" id="lesson-toggle-btn" data-i18n="s04_aula_btn">Expandir prévia do rascunho ↓</button>
+        </div>
+
+        <div id="lesson-preview-panel" class="hidden mt-5 pt-5 border-t border-subtle grid grid-cols-1 md:grid-cols-3 gap-4 font-meta text-xs text-ink-secondary">
+          <div class="p-4 rounded-xl surface-elevated">
+            <p class="font-mono-tech text-accent font-bold mb-1" data-i18n="s04_l1_t">EIXO I · IMANÊNCIA</p>
+            <p data-i18n="s04_l1_d">Não há dois reinos separados — um psíquico imaterial e um biológico mecânico. Pensamento e extensão exprimem a mesma realidade sob dois atributos distintos.</p>
+          </div>
+          <div class="p-4 rounded-xl surface-elevated">
+            <p class="font-mono-tech text-accent font-bold mb-1" data-i18n="s04_l2_t">EIXO II · CONSEQUÊNCIA CLÍNICA</p>
+            <p data-i18n="s04_l2_d">Desfaz-se o falso dilema entre “é emocional” ou “é orgânico”: toda alteração afetiva tem correlato corporal e toda intervenção clínica reorganiza potência de agir.</p>
+          </div>
+          <div class="p-4 rounded-xl surface-elevated">
+            <p class="font-mono-tech text-accent font-bold mb-1" data-i18n="s04_l3_t">STATUS NOS BASTIDORES</p>
+            <p data-i18n="s04_l3_d">Conferência das proposições latinas (Ethica I, Prop. 14–16 e II, Prop. 7) em andamento antes da liberação integral no VIA Hub.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid das 8 Frentes Reais da Sala VIA & VIA Hub -->
+      <div id="hub-fronts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ======================================================================
+         SETOR [05] · MÉTODO, FONTES & CORREÇÕES À VISTA
+         ====================================================================== -->
+    <section id="sector-05" data-sector="05" class="editorial-sector pt-4">
+      <div class="rule-double-top mb-6"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Pacto Editorial -->
+        <div class="lg:col-span-5 p-6 rounded-2xl border border-strong surface-card">
+          <span class="font-meta text-xs uppercase tracking-[0.18em] font-semibold text-accent block mb-2" data-i18n="s05_kicker">05 · PACTO DE RETIFICAÇÃO PÚBLICA</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold leading-snug mb-3" data-i18n="s05_title">“Quem corta onde cabe não se furta a ser corrigido.”</h2>
+          <p class="text-base text-ink-secondary leading-relaxed mb-5" data-i18n="s05_desc">Erro escondido corrói autoridade; erro rastreável educa o método. Na Revista Eletrônica VIA, toda afirmação factual aponta para a fonte primária e toda correção procedente permanece gravada à vista com texto anterior e posterior.</p>
+          <button type="button" onclick="openCorrectionModal()" class="btn-accent w-full py-3 px-4 rounded-xl font-meta text-xs font-semibold tracking-wide" data-i18n="s05_btn_report">Apontar erro factual ou de fonte (Protocolo Human Gate) →</button>
+        </div>
+
+        <!-- Registro Histórico Datado com Diff Visual Real -->
+        <div class="lg:col-span-7 rounded-2xl border border-subtle surface-elevated p-5 sm:p-6 font-meta">
+          <div class="flex items-center justify-between border-b border-subtle pb-3 mb-4">
+            <h3 class="text-xs uppercase tracking-widest font-semibold text-ink-primary" data-i18n="s05_log_title">REGISTRO AUDITÁVEL DE REVISÕES &amp; ERRATAS DESTA EDIÇÃO</h3>
+            </div>
+
+          <div class="space-y-4 text-xs">
+            <!-- Item 1: Diff arquitetural real -->
+            <div class="p-4 rounded-xl surface-card border border-hairline">
+              <div class="flex flex-wrap justify-between gap-2 mb-2 font-mono-tech text-[11px] text-ink-muted">
+                <span data-i18n="err_1_date">2026-12-26 · RETIFICAÇÃO TÉCNICA DE ARQUITETURA</span>
+                <span class="text-accent font-semibold">STATUS: APLICADO</span>
+              </div>
+              <p class="text-ink-primary font-medium mb-2" data-i18n="err_1_context">Precisão sobre papéis de API na camada de voz e pesquisa da Revista:</p>
+              <div class="space-y-1.5 font-mono-tech text-[11px] leading-relaxed">
+                <p><span class="diff-del" data-i18n="err_1_before">- Uso direto da API Perplexity como motor de síntese de voz (TTS) no navegador.</span></p>
+                <p><span class="diff-add" data-i18n="err_1_after">+ API Perplexity (Sonar) circunscrita à pesquisa citada no backstage; neste protótipo a voz é a Web Speech do navegador, sem áudio Alex/Kokoro pré-gerado incluído.</span></p>
+              </div>
+            </div>
+
+            <!-- Item 2: Conferência de fonte textual -->
+            <div class="p-4 rounded-xl surface-card border border-hairline">
+              <div class="flex flex-wrap justify-between gap-2 mb-2 font-mono-tech text-[11px] text-ink-muted">
+                <span data-i18n="err_2_date">2026-12-12 · CONFERÊNCIA FILOLÓGICA E CITAÇÃO</span>
+                <span class="text-accent font-semibold">STATUS: VERIFICADO</span>
+              </div>
+              <p class="text-ink-primary font-medium mb-2" data-i18n="err_2_context">Padronização das referências de Neemias e Spinoza no Ensaio de Capa:</p>
+              <div class="space-y-1.5 font-mono-tech text-[11px] leading-relaxed">
+                <p><span class="diff-del" data-i18n="err_2_before">- Citação livre de Neemias 6:3 sem indicação da tradução utilizada.</span></p>
+                <p><span class="diff-add" data-i18n="err_2_after">+ Texto conferido palavra por palavra pela tradução João Ferreira de Almeida (ed. 1911, domínio público) e escólio de Ética IV, Prop. 47 demarcado.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SETOR [06] · POSICIONAMENTO CONTUNDENTE: SPEAKER KIT (PALCO) & CLÍNICA
+         ====================================================================== -->
+    <section id="sector-06" data-sector="06" class="editorial-sector pt-4">
+      <div class="rule-double-top mb-6"></div>
+      <div class="mb-7">
+        <span class="font-meta text-xs uppercase tracking-[0.18em] font-semibold text-accent block mb-1" data-i18n="s06_kicker">06 · CONVITE PÚBLICO · PALCO, DEBATE &amp; PRÁTICA CLÍNICA</span>
+        <h2 class="font-editorial text-2xl sm:text-4xl font-bold" data-i18n="s06_title">Quando a discussão pede rigor de cátedra, clareza clínica e zero verniz corporativo</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <!-- FRENTE A (7 cols): PALCO, AULAS MAGNAS & DEBATE PÚBLICO (SPEAKER KIT INTERATIVO) -->
+        <div class="lg:col-span-7 rounded-2xl border-2 border-strong surface-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-subtle font-meta">
+              <span class="text-xs font-mono-tech font-bold uppercase tracking-wider text-accent" data-i18n="spk_badge">SPEAKER KIT OFICIAL · PALESTRAS &amp; AULAS MAGNAS</span>
+              <span class="text-xs text-ink-muted" data-i18n="spk_langs">Disponível em PT · ES · EN</span>
+            </div>
+
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold mb-2" data-i18n="spk_title">Leve Dr Lucas HR Almeida ao palco da sua instituição</h3>
+            <p class="text-ink-secondary text-base mb-5" data-i18n="spk_desc">Exposições desenhadas para fazer plateias técnicas, acadêmicas e decisores pararem para ouvir com atenção — unindo medicina generalista (FMRP-USP), higiene cognitiva e governança sóbria de tecnologia.</p>
+
+            <!-- Seletor Interativo de Formato de Evento -->
+            <div class="mb-5 font-meta">
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-ink-muted mb-2" data-i18n="spk_fmt_label">Selecione o formato do seu evento para ver o recorte recomendado:</p>
+              <div class="flex flex-wrap gap-1.5" role="group" aria-label="Formato de palestra">
+                <button type="button" onclick="selectSpeakerFormat('congress')" data-spk-fmt="congress" class="spk-fmt-btn px-3 py-1.5 rounded-lg border border-subtle text-xs pill-active" data-i18n="spk_fmt_1">Congresso Médico</button>
+                <button type="button" onclick="selectSpeakerFormat('university')" data-spk-fmt="university" class="spk-fmt-btn px-3 py-1.5 rounded-lg border border-subtle text-xs text-ink-secondary" data-i18n="spk_fmt_2">Universidade / Aula Magna</button>
+                <button type="button" onclick="selectSpeakerFormat('hospital')" data-spk-fmt="hospital" class="spk-fmt-btn px-3 py-1.5 rounded-lg border border-subtle text-xs text-ink-secondary" data-i18n="spk_fmt_3">Hospital / Conselho Gestor</button>
+                <button type="button" onclick="selectSpeakerFormat('debate')" data-spk-fmt="debate" class="spk-fmt-btn px-3 py-1.5 rounded-lg border border-subtle text-xs text-ink-secondary" data-i18n="spk_fmt_4">Debate Público</button>
+              </div>
+              <div id="spk-format-recommendation" class="mt-2.5 p-3 rounded-xl surface-accent-soft text-xs text-ink-primary font-medium"></div>
+            </div>
+
+            <!-- As 3 Palestras-Âncora -->
+            <div class="space-y-3 mb-6 font-meta">
+              <div class="p-3.5 rounded-xl border border-subtle surface-elevated">
+                <p class="text-xs font-mono-tech font-bold text-accent" data-i18n="talk_1_t">TEMA 01 · LEI SECA ALGORÍTMICA E HIGIENE DA ATENÇÃO</p>
+                <p class="text-xs text-ink-secondary mt-1" data-i18n="talk_1_d">O custo clínico e decisório da hiperestimulação digital contínua e protocolos concretos para devolver foco profundo a equipes médicas, estudantes e lideranças.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-subtle surface-elevated">
+                <p class="text-xs font-mono-tech font-bold text-accent" data-i18n="talk_2_t">TEMA 02 · O TÍTULO E O CAPEX: SOBRIEDADE TECNOLÓGICA NA SAÚDE</p>
+                <p class="text-xs text-ink-secondary mt-1" data-i18n="talk_2_d">Como separar infraestrutura clínica útil de esbanjamento em IA: critérios de evidência, soberania de dados e onde a complexidade precisa pagar aluguel.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-subtle surface-elevated">
+                <p class="text-xs font-mono-tech font-bold text-accent" data-i18n="talk_3_t">TEMA 03 · OS MUROS, AS PORTAS E O JUÍZO CLÍNICO SOB INCERTEZA</p>
+                <p class="text-xs text-ink-secondary mt-1" data-i18n="talk_3_d">Governança humana (Human Gate), responsabilidade indelegável na tomada de decisão médica e construção de confiança institucional por transparência e errata aberta.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ações do Speaker Kit: Copiar Mini-Bio Oficial + CTA Convite -->
+          <div class="pt-4 border-t border-subtle flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 font-meta">
+            <button type="button" onclick="copyOfficialBio()" id="copy-bio-btn" class="btn-outline-editorial px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2">
+              <span id="copy-bio-label" data-i18n="spk_copy_bio">Copiar Mini-Bio Oficial (PT/ES/EN)</span>
+            </button>
+            <button type="button" onclick="openInviteModal('stage')" class="btn-accent px-5 py-3 rounded-xl text-xs font-semibold tracking-wide text-center" data-i18n="spk_cta_btn">Convidar para Palestra ou Debate →</button>
+          </div>
+        </div>
+
+        <!-- FRENTE B (5 cols): CUIDADO CLÍNICO, CONSULTORIA & NEXO -->
+        <div class="lg:col-span-5 rounded-2xl border border-subtle surface-elevated p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <span class="font-meta text-xs font-mono-tech font-bold uppercase tracking-wider text-accent block pb-4 mb-5 border-b border-subtle" data-i18n="clin_badge">CLÍNICA GENERALISTA · CONSULTORIA &amp; FERRAMENTAS ABERTAS</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold mb-3" data-i18n="clin_title">Escuta clínica sem pressa e decisão centrada em evidência</h3>
+            <p class="text-ink-secondary text-base leading-relaxed mb-5" data-i18n="clin_desc">A mesma régua que governa esta revista orienta o consultório e a consultoria institucional: anamnese inteira, raciocínio generalista longitudinal, comunicação franca sobre incertezas e respeito à autonomia de quem procura cuidado.</p>
+
+            <ul class="space-y-3 font-meta text-xs text-ink-secondary mb-6">
+              <li class="p-3.5 rounded-xl surface-card border border-hairline">
+                <strong class="text-ink-primary block mb-0.5" data-i18n="clin_item1_t">Atendimento Médico Generalista</strong>
+                <span data-i18n="clin_item1_d">Visão integral da pessoa adulta, revisão criteriosa de condutas e coordenação longitudinal do cuidado.</span>
+              </li>
+              <li class="p-3.5 rounded-xl surface-card border border-hairline">
+                <strong class="text-ink-primary block mb-0.5" data-i18n="clin_item2_t">Consultoria Institucional &amp; Governança em Saúde</strong>
+                <span data-i18n="clin_item2_d">Avaliação sóbria de fluxos clínicos, triagem de evidências e desenho de portões humanos para ferramentas digitais.</span>
+              </li>
+              <li class="p-3.5 rounded-xl surface-card border border-hairline">
+                <strong class="text-ink-primary block mb-0.5" data-i18n="clin_item3_t">VIA Saúde, EVAM &amp; Canal Nexo</strong>
+                <span data-i18n="clin_item3_d">Acesso aberto aos instrumentos educativos e ponto único de contato triado da Sala VIA.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-subtle space-y-2.5 font-meta">
+            <button type="button" onclick="openInviteModal('clinic')" class="w-full btn-accent py-3 px-4 rounded-xl text-xs font-semibold tracking-wide" data-i18n="clin_cta_btn">Iniciar Conversa via Nexo / Agendar →</button>
+            <a href="https://iniciativa-via.com" target="_blank" rel="noopener noreferrer" class="block w-full text-center btn-outline-editorial py-2.5 px-4 rounded-xl text-xs font-medium" data-i18n="clin_back_sala">Visitar Sala VIA (iniciativa-via.com) ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ EDITORIAL CANÔNICO -->
+  <footer class="border-t border-subtle surface-elevated mt-12 font-meta text-xs text-ink-secondary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <p class="font-editorial text-base font-bold text-ink-primary" data-i18n="footer_brand">REVISTA ELETRÔNICA VIA · INICIATIVA VIA</p>
+        <p class="mt-1" data-i18n="masthead_author">Dr Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA</p>
+        <p class="text-[11px] text-ink-muted mt-1" data-i18n="footer_note">Caráter informativo, crítico e educativo; a leitura não substitui consulta médica individualizada. Nada toca sozinho.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs">
+        <a href="https://iniciativa-via.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent underline">Sala VIA</a>
+        <a href="https://iniciativa-via.com/via-hub" target="_blank" rel="noopener noreferrer" class="hover:text-accent underline">VIA Hub</a>
+        <a href="https://iniciativa-via.com/via-hub/revista/" target="_blank" rel="noopener noreferrer" class="hover:text-accent underline" data-i18n="footer_archive">Acervo da Revista</a>
+        <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-accent underline" data-i18n="footer_top">Voltar ao topo ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: SUBMISSÃO DE ERRATA / RETIFICAÇÃO (PROTOCOLO HUMAN GATE)
+       ======================================================================== -->
+  <div id="correction-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-meta" role="dialog" aria-modal="true" aria-labelledby="corr-modal-title">
+    <div class="w-full max-w-lg rounded-2xl border border-subtle surface-card p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-subtle">
+        <div>
+          <span class="text-[11px] font-mono-tech uppercase text-accent font-bold">HUMAN GATE · PROTOCOLO DE RETIFICAÇÃO</span>
+          <h3 id="corr-modal-title" class="font-editorial text-xl font-bold mt-0.5" data-i18n="modal_corr_title">Apontar erro factual ou de fonte primária</h3>
+        </div>
+        <button type="button" onclick="closeCorrectionModal()" class="text-ink-muted hover:text-ink-primary text-lg px-2" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="correction-form" onsubmit="submitCorrectionForm(event)" class="mt-4 space-y-3.5 text-xs">
+        <div>
+          <label for="corr-sector" class="block font-semibold mb-1 text-ink-primary" data-i18n="modal_corr_sector">Setor ou trecho da edição</label>
+          <select id="corr-sector" class="w-full rounded-lg border border-subtle surface-elevated px-3 py-2 text-ink-primary">
+            <option value="01">[01] Ensaio de Capa — Os muros e a tarefa</option>
+            <option value="02">[02] Triagem de Imprensa — O Corte</option>
+            <option value="03">[03] Mesa Tese &amp; Antítese</option>
+            <option value="04">[04] Frentes VIA Hub &amp; Aula</option>
+          </select>
+        </div>
+        <div>
+          <label for="corr-claim" class="block font-semibold mb-1 text-ink-primary" data-i18n="modal_corr_claim">O que precisa ser retificado?</label>
+          <textarea id="corr-claim" required rows="3" class="w-full rounded-lg border border-subtle surface-elevated px-3 py-2 text-ink-primary" placeholder="Descreva a imprecisão factual, metodológica ou de citação..."></textarea>
+        </div>
+        <div>
+          <label for="corr-source" class="block font-semibold mb-1 text-ink-primary" data-i18n="modal_corr_source">Fonte primária verificável (DOI, documento oficial, edição/página)</label>
+          <input id="corr-source" type="text" required class="w-full rounded-lg border border-subtle surface-elevated px-3 py-2 text-ink-primary" placeholder="Ex.: DOI 10.1016/... ou referência bibliográfica primária" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeCorrectionModal()" class="btn-outline-editorial px-4 py-2 rounded-lg font-medium" data-i18n="modal_cancel">Cancelar</button>
+          <button type="submit" class="btn-accent px-4 py-2 rounded-lg font-semibold" data-i18n="modal_corr_submit">Gerar texto da retificação</button>
+        </div>
+      </form>
+      <div id="correction-receipt" class="hidden mt-4 p-4 rounded-xl surface-accent-soft text-xs space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: CONVITE PARA PALESTRA / CONVERSA VIA NEXO (SEM EXPOR DADOS SENSÍVEIS)
+       ======================================================================== -->
+  <div id="invite-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-meta" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+    <div class="w-full max-w-lg rounded-2xl border border-subtle surface-card p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-subtle">
+        <div>
+          <span id="invite-modal-kicker" class="text-[11px] font-mono-tech uppercase text-accent font-bold">SALA VIA · PONTO DE CONTATO TRIADO</span>
+          <h3 id="invite-modal-title" class="font-editorial text-xl font-bold mt-0.5">Solicitação Formal de Convite</h3>
+        </div>
+        <button type="button" onclick="closeInviteModal()" class="text-ink-muted hover:text-ink-primary text-lg px-2" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="invite-form" onsubmit="submitInviteForm(event)" class="mt-4 space-y-3.5 text-xs">
+        <div>
+          <label for="inv-org" class="block font-semibold mb-1 text-ink-primary" data-i18n="inv_org_label">Nome / Instituição ou Evento</label>
+          <input id="inv-org" type="text" required class="w-full rounded-lg border border-subtle surface-elevated px-3 py-2 text-ink-primary" placeholder="Universidade, Congresso, Hospital ou Contato Individual" />
+        </div>
+        <div>
+          <label for="inv-topic" class="block font-semibold mb-1 text-ink-primary" data-i18n="inv_topic_label">Frente pretendida</label>
+          <select id="inv-topic" class="w-full rounded-lg border border-subtle surface-elevated px-3 py-2 text-ink-primary">
+            <option value="talk1">Palestra 01 · Lei Seca Algorítmica e Higiene da Atenção</option>
+            <option value="talk2">Palestra 02 · O Título e o Capex: Sobriedade Tecnológica na Saúde</option>
+            <option value="talk3">Palestra 03 · Os Muros, as Portas e o Juízo Clínico sob Incerteza</option>
+            <option value="clinic">Atendimento Clínico Generalista / Consultoria Institucional</option>
+          </select>
+        </div>
+        <div>
+          <label for="inv-notes" class="block font-semibold mb-1 text-ink-primary" data-i18n="inv_notes_label">Contexto, data estimada e cidade/formato</label>
+          <textarea id="inv-notes" required rows="3" class="w-full rounded-lg border border-subtle surface-elevated px-3 py-2 text-ink-primary" placeholder="Ex.: Aula magna presencial ou remota, público estimado, janela de datas..."></textarea>
+        </div>
+        <div class="pt-2 flex flex-wrap justify-between items-center gap-2">
+          <a href="https://iniciativa-via.com" target="_blank" rel="noopener noreferrer" class="text-accent underline text-[11px]" data-i18n="inv_direct_link">Abrir canal Nexo em iniciativa-via.com ↗</a>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeInviteModal()" class="btn-outline-editorial px-4 py-2 rounded-lg font-medium" data-i18n="modal_cancel">Fechar</button>
+            <button type="submit" class="btn-accent px-4 py-2 rounded-lg font-semibold" data-i18n="inv_submit_btn">Gerar texto do convite</button>
+          </div>
+        </div>
+      </form>
+      <div id="invite-receipt" class="hidden mt-4 p-4 rounded-xl surface-accent-soft text-xs space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Área invisível auxiliar para cópia compatível com iFrame (document.execCommand) -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+
+  <!-- ========================================================================
+       JAVASCRIPT PURO: I18N COMPLETO (PT/ES/EN), TEMAS, SETORES, TTS E MODAIS
+       ======================================================================== -->
+  <script>
+    // Estado global da aplicação editorial
+    const state = {
+      lang: 'pt',
+      theme: 'papel',
+      viewMode: 'full',       // 'full' (edição inteira) ou 'focus' (um setor por vez)
+      activeSector: '00',
+      triageFilter: 'all',
+      speakerFormat: 'congress',
+      ttsPlaying: false,
+      ttsPaused: false,
+      ttsRate: 1,
+      ttsTimer: null,
+      ttsElapsed: 0
+    };
+
+    // Dicionário Editorial Completo e Idiomático (Português, Espanhol em destaque completo e Inglês)
+    const I18N = {
+      pt: {
+        bc_sala: "Sala VIA",
+        bc_hub: "VIA Hub",
+        bc_issue: "Revista Eletrônica VIA · Edição Canônica nº 002",
+        theme_papel: "Papel",
+        theme_grafite: "Grafite",
+        theme_hub: "Hub",
+        meta_volume: "ANO I · EDIÇÃO CANÔNICA Nº 002 · DEZEMBRO 2026",
+        meta_readtime: "Leitura estimada: 14 min · Revisão independente",
+        meta_motto_badge: "MÉTODO: COMPLEXIDADE PAGA ALUGUEL",
+        masthead_kicker: "INICIATIVA VIA · PUBLICAÇÃO DE CLÍNICA, CRÍTICA TÉCNICA & CULTURA",
+        masthead_title: "REVISTA ELETRÔNICA VIA",
+        masthead_subtitle: "Da evidência à interface · Fontes declaradas, correções à vista, humano no portão",
+        masthead_author: "Dr Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador e Responsável Editorial da Iniciativa VIA",
+        nav_00: "Visão da Edição",
+        nav_01: "Ensaio de Capa",
+        nav_02: "Triagem de Imprensa",
+        nav_03: "Tese & Antítese",
+        nav_04: "Frentes & Aula Hub",
+        nav_05: "Método & Correções",
+        nav_06: "Palco & Clínica",
+        view_mode_label: "Modo:",
+        view_mode_mobile: "Visualização da revista:",
+        view_mode_full: "Edição Completa",
+        view_mode_focus: "Foco por Setor",
+        tts_label: "Ouvir Edição · Nada toca sozinho",
+        tts_idle: "PARADO",
+        tts_playing: "LENDO EM VOZ",
+        tts_paused: "PAUSADO",
+        tts_fallback: "MODO LEITURA GUIADA",
+        tts_track_essay: "01 · Ensaio de Capa — Os muros e a tarefa",
+        tts_track_triage: "02 · Triagem de Imprensa — O Corte da Semana",
+        tts_track_debate: "03 · Tese & Antítese — IA na Triagem Clínica",
+        tts_arch_btn: "Arquitetura de Voz & Pesquisa",
+        arch_step1_title: "1. BACKSTAGE · PESQUISA CITADA",
+        arch_step1_desc: "A triagem de manchetes é assistida no bastidor por busca fundamentada em citações (API Perplexity Sonar), cruzando imprensa com o artigo ou balanço primário.",
+        arch_step2_title: "2. HUMAN GATE · PORTÃO EDITORIAL",
+        arch_step2_desc: "Nenhuma síntese automatizada vai ao ar crua. O responsável editorial confere a fonte primária, assina o corte com carimbo de data e registra revisões.",
+        arch_step3_title: "3. BUILD ESTÁTICO · ZERO CHAVE NO CLIENTE",
+        arch_step3_desc: "Neste protótipo, a leitura é feita pela Web Speech do seu navegador (voz do aparelho) — não é a voz Alex/Kokoro nem áudio pré-gerado. Áudio pré-gerado só entra se e quando for incluído no build, declarado aqui.",
+        s00_kicker: "00 · VISÃO DA EDIÇÃO & CARTA DO EDITOR",
+        s00_meta: "8 FRENTES ATIVAS · ÍNDICE NAVEGÁVEL",
+        s00_lead_tag: "TESE CENTRAL DA SEMANA",
+        s00_lead_title: "Antes do entusiasmo e do pânico tecnológico, há a inspeção noturna dos escombros e o trecho diante de cada porta.",
+        s00_lead_desc: "Nesta edição canônica, articulamos a anatomia dos afetos de Spinoza e a engenharia cívica de Neemias com três cortes diretos no noticiário de saúde, uma mesa médica sem falsa conciliação sobre IA no SUS e nosso protocolo aberto de errata pública.",
+        s00_btn_essay: "Ler Ensaio de Capa →",
+        s00_btn_triage: "Ir para O Corte na Imprensa",
+        s00_btn_stage: "Speaker Kit & Palestras",
+        s00_toc_title: "SUMÁRIO DESTA EDIÇÃO",
+        toc_01_t: "Os muros e a tarefa",
+        toc_01_d: "Spinoza, Neemias e a arquitetura de soberania da VIA",
+        toc_02_t: "Triagem de Imprensa — O Corte",
+        toc_02_d: "3 manchetes confrontadas com o dado primário e a régua clínica",
+        toc_03_t: "Tese & Antítese (Worker Imprensa)",
+        toc_03_d: "IA generativa na porta de entrada do SUS: duas leituras médicas",
+        toc_04_t: "Frentes VIA Hub & Aula Deus sive Natura",
+        toc_04_d: "Lei Seca Algorítmica, Capex, MBRP-8 e caderno formativo",
+        toc_05_t: "Método & Correções à Vista",
+        toc_05_d: "Histórico auditável com diff aberto e submissão de retificação",
+        s01_kicker: "01 · ENSAIO DE CAPA · DEMARCAÇÃO: ENSAIO AUTORAL (NÃO MATÉRIA FACTUAL)",
+        s01_dates: "Publicado: Dez 2026 · Fontes conferidas: Ética III/IV & Almeida 1911",
+        s01_title: "Os muros e a tarefa",
+        s01_subtitle: "A anatomia da esperança e do medo em Spinoza, a reconstrução sob vigilância em Neemias e o desenho institucional de uma obra que recusa descer ao vale de Ono.",
+        s01_fig_cap: "Fig. 1 — Tradução estrutural entre o relato de reconstrução (Neemias 1–8) e a arquitetura operacional da Iniciativa VIA.",
+        s01_idx_title: "ROTEIRO DO ENSAIO",
+        s01_idx_1: "I. Esperança e medo como servidão ao desfecho",
+        s01_idx_2: "II. A anamnese noturna e o trecho defronte da casa",
+        s01_idx_3: "III. Recusar o vale de Ono na era do hype",
+        s01_idx_4: "IV. Seis correspondências na arquitetura VIA",
+        s01_listen_btn: "Ouvir síntese falada",
+        s01_p1: "Na Parte III da Ética, Baruch de Spinoza demonstra um parentesco incômodo para quem vive de promessas: não há esperança sem medo, nem medo sem esperança. Ambos os afetos nascem da mesma imaginação instável presa a um desfecho futuro ou passado do qual ainda duvidamos. Quando o debate público sobre medicina e tecnologia oscila entre o messianismo de fornecedores e o catastrofismo paralisante, não estamos diante de dois campos opostos — estamos diante da mesma flutuação passiva da mente.",
+        s01_p2: "Deslocar a atenção do desfecho incontrolável para a tarefa delimitada ao alcance das mãos não é resignação; é a passagem da passividade ao governo racional da obra. É nesse ponto exato que a leitura clínica encontra a crônica cívica de Neemias por volta de 445 a.C.",
+        s01_quote: "“Faço uma grande obra, de modo que não poderei descer: porque cessaria esta obra, emquanto eu a deixasse, e fosse ter comvosco?”",
+        s01_quote_ref: "— Neemias 6:3 (João Ferreira de Almeida, Revista e Corrigida, ed. 1911)",
+        s01_h2_2: "A inspeção silenciosa antes da convocação",
+        s01_p3: "Antes de anunciar qualquer plano, Neemias sai à noite com poucos homens e examina pessoalmente os muros fendidos e as portas consumidas pelo fogo. Na clínica generalista, chamamos esse gesto de anamnese rigorosa: ninguém prescreve nem anuncia reforma antes de medir a extensão real do dano. Só depois da inspeção vem a divisão operacional — cada família repara o trecho situado defronte da própria casa, segundo capacidade instalada, com uma das mãos na obra e a outra segurando a arma.",
+        s01_h2_3: "Os quatro convites para o vale de Ono",
+        s01_p4: "Quatro vezes chegam mensageiros convidando o construtor a largar a muralha para parlamentar no vale de Ono. Hoje, o vale de Ono veste crachá de tendência: é o convite diário para abandonar o prontuário bem feito, o estudo primário e a infraestrutura sóbria em troca da última vitrine algorítmica anunciada antes de medição independente.",
+        s01_h2_4: "Tradução para a arquitetura da Iniciativa VIA",
+        map_1_t: "01 · O MURO → SOBERANIA",
+        map_1_d: "Versionamento próprio fora do cativeiro de fornecedores, sem apagar rastro histórico.",
+        map_2_t: "02 · AS PORTAS → HUMAN GATE",
+        map_2_d: "Toda decisão crítica exige responsável humano identificado e registro temporal.",
+        map_3_t: "03 · DEFRONTE DA CASA → ESCOPO",
+        map_3_d: "Delegação proporcional à capacidade instalada: complexidade paga aluguel.",
+        map_4_t: "04 · A OUTRA MÃO → ERRATA ABERTA",
+        map_4_d: "Vigilância metodológica sobre a própria obra, revisão cega e retificação publicada.",
+        note_box_title: "FONTES PRIMÁRIAS VERIFICADAS",
+        note_1_t: "Nota [A] · Spinoza, Ética III & IV",
+        note_1_d: "Definições dos Afetos XII, XIII e XIV (Parte III) e Proposição 47 com Escólio (Parte IV): os afetos de esperança e medo não são bons em si mesmos e indicam falta de conhecimento pleno, devendo ceder lugar à condução pela razão.",
+        note_2_t: "Nota [B] · Neemias 1–8 (Almeida 1911)",
+        note_2_d: "Inspeção noturna dos muros (Ne 2:12–15), repartição por famílias e ofícios (Ne 3), vigilância armada na obra (Ne 4:17), recusa ao vale de Ono (Ne 6:1–4) e leitura pública por Esdras na Porta das Águas (Ne 8:1–8).",
+        s02_kicker: "02 · TRIAGEM DE IMPRENSA — O CORTE",
+        s02_title: "Onde a manchete infla e o que o dado primário sustenta",
+        s02_desc: "Sem corporativismo e sem deslumbramento: confrontamos a chamada da mídia tradicional com o estudo ou balanço de origem e aplicamos a Escala Móvel de Evidência do VIA Hub.",
+        tf_all: "Todas (3)",
+        tf_capex: "IA & Capex em Saúde",
+        tf_attention: "Higiene da Atenção",
+        tf_clinical: "Evidência Clínica",
+        s03_kicker: "03 · MESA DE CONTRASTE · WORKER IMPRENSA",
+        s03_title: "Dois médicos, duas leituras opostas da mesma pauta. Quem decide é você.",
+        s03_desc: "Pauta da semana: Adoção acelerada de modelos generativos na pré-triagem de Atenção Primária e pronto-atendimento no SUS. Nenhuma coluna cede para fabricar consenso artificial.",
+        s03_t_badge: "LEITURA I · TESE (IMPLANTAÇÃO SUPERVISIONADA JÁ)",
+        s03_t_role: "Gestão de Rede & Acesso",
+        s03_t_title: "“Esperar perfeição laboratorial condena a fila real à desassistência crônica.”",
+        s03_t_body: "Onde faltam médicos generalistas e sobram horas de espera burocrática, um assistente generativo restrito à organização de queixa, sinais de alarme protocolares e estruturação de anamnese devolve tempo clínico precioso. O risco real na ponta pública não é só o erro algorítmico; é o paciente que abandona a unidade sem classificação adequada.",
+        s03_t_nonneg_label: "Cláusula inegociável desta leitura:",
+        s03_t_nonneg_text: "O modelo jamais fecha diagnóstico nem dá alta; atua exclusivamente como organizador prévio auditável antes da assinatura médica.",
+        s03_a_badge: "LEITURA II · ANTÍTESE (MORATÓRIA ATÉ PROVA DE DESFECHO)",
+        s03_a_role: "Segurança Clínica & Capex Público",
+        s03_a_title: "“Automatizar anamnese mal financiada apenas industrializa o viés de ancoragem.”",
+        s03_a_body: "Quando um profissional sobrecarregado recebe um resumo fluente gerado por modelo probabilístico, ele tende a ancorar na hipótese pré-mastigada e deixar escapar apresentações atípicas. Pior: drena-se orçamento público escasso para licenças recorrentes de nuvem estrangeira antes de resolver conectividade básica, carreira e leito.",
+        s03_a_nonneg_label: "Cláusula inegociável desta leitura:",
+        s03_a_nonneg_text: "Sem ensaio clínico pragmático na população local e soberania sobre os dados do SUS, capex algorítmico é transferência prematura de renda.",
+        s03_poll_kicker: "REGISTRO DE JUÍZO DO LEITOR · ZERO TELEMETRIA EXTERNA",
+        s03_poll_q: "Após pesar as duas leituras, onde se inclina seu juízo prudencial hoje?",
+        s03_opt_1: "Pesa mais a Tese (Acesso supervisionado)",
+        s03_opt_2: "Piloto restrito com ensaio local prévio",
+        s03_opt_3: "Pesa mais a Antítese (Moratória de capex)",
+        s04_kicker: "04 · ECOSSISTEMA VIA HUB & CADERNO EM REVISÃO",
+        s04_title: "A edição conectada às ferramentas, dossiês e aulas da Sala VIA",
+        s04_aula_badge: "CADERNO DE AULA · EM REVISÃO DE TEXTO E FONTES",
+        s04_aula_title: "Deus sive Natura — Uma só substância. Infinitos atributos.",
+        s04_aula_desc: "Leitura guiada da Parte I da Ética de Spinoza aplicada à superação do dualismo mente-corpo na escuta clínica contemporânea.",
+        s04_aula_btn: "Expandir prévia do rascunho ↓",
+        s04_aula_btn_close: "Recolher prévia do rascunho ↑",
+        s04_l1_t: "EIXO I · IMANÊNCIA",
+        s04_l1_d: "Não há dois reinos separados — um psíquico imaterial e um biológico mecânico. Pensamento e extensão exprimem a mesma realidade sob dois atributos distintos.",
+        s04_l2_t: "EIXO II · CONSEQUÊNCIA CLÍNICA",
+        s04_l2_d: "Desfaz-se o falso dilema entre “é emocional” ou “é orgânico”: toda alteração afetiva tem correlato corporal e toda intervenção clínica reorganiza potência de agir.",
+        s04_l3_t: "STATUS NOS BASTIDORES",
+        s04_l3_d: "Conferência das proposições latinas (Ethica I, Prop. 14–16 e II, Prop. 7) em andamento antes da liberação integral no VIA Hub.",
+        s05_kicker: "05 · PACTO DE RETIFICAÇÃO PÚBLICA",
+        s05_title: "“Quem corta onde cabe não se furta a ser corrigido.”",
+        s05_desc: "Erro escondido corrói autoridade; erro rastreável educa o método. Na Revista Eletrônica VIA, toda afirmação factual aponta para a fonte primária e toda correção procedente permanece gravada à vista com texto anterior e posterior.",
+        s05_btn_report: "Apontar erro factual ou de fonte (Protocolo Human Gate) →",
+        s05_log_title: "REGISTRO AUDITÁVEL DE REVISÕES & ERRATAS DESTA EDIÇÃO",
+        err_1_date: "2026-12-26 · RETIFICAÇÃO TÉCNICA DE ARQUITETURA",
+        err_1_context: "Precisão sobre papéis de API na camada de voz e pesquisa da Revista:",
+        err_1_before: "- Uso direto da API Perplexity como motor de síntese de voz (TTS) no navegador.",
+        err_1_after: "+ API Perplexity (Sonar) circunscrita à pesquisa citada no backstage; neste protótipo a voz é a Web Speech do navegador, sem áudio Alex/Kokoro pré-gerado incluído.",
+        err_2_date: "2026-12-12 · CONFERÊNCIA FILOLÓGICA E CITAÇÃO",
+        err_2_context: "Padronização das referências de Neemias e Spinoza no Ensaio de Capa:",
+        err_2_before: "- Citação livre de Neemias 6:3 sem indicação da tradução utilizada.",
+        err_2_after: "+ Texto conferido palavra por palavra pela tradução João Ferreira de Almeida (ed. 1911, domínio público) e escólio de Ética IV, Prop. 47 demarcado.",
+        s06_kicker: "06 · CONVITE PÚBLICO · PALCO, DEBATE & PRÁTICA CLÍNICA",
+        s06_title: "Quando a discussão pede rigor de cátedra, clareza clínica e zero verniz corporativo",
+        spk_badge: "SPEAKER KIT OFICIAL · PALESTRAS & AULAS MAGNAS",
+        spk_langs: "Disponível em PT · ES · EN",
+        spk_title: "Leve Dr Lucas HR Almeida ao palco da sua instituição",
+        spk_desc: "Exposições desenhadas para fazer plateias técnicas, acadêmicas e decisores pararem para ouvir com atenção — unindo medicina generalista (FMRP-USP), higiene cognitiva e governança sóbria de tecnologia.",
+        spk_fmt_label: "Selecione o formato do seu evento para ver o recorte recomendado:",
+        spk_fmt_1: "Congresso Médico",
+        spk_fmt_2: "Universidade / Aula Magna",
+        spk_fmt_3: "Hospital / Conselho Gestor",
+        spk_fmt_4: "Debate Público",
+        talk_1_t: "TEMA 01 · LEI SECA ALGORÍTMICA E HIGIENE DA ATENÇÃO",
+        talk_1_d: "O custo clínico e decisório da hiperestimulação digital contínua e protocolos concretos para devolver foco profundo a equipes médicas, estudantes e lideranças.",
+        talk_2_t: "TEMA 02 · O TÍTULO E O CAPEX: SOBRIEDADE TECNOLÓGICA NA SAÚDE",
+        talk_2_d: "Como separar infraestrutura clínica útil de esbanjamento em IA: critérios de evidência, soberania de dados e onde a complexidade precisa pagar aluguel.",
+        talk_3_t: "TEMA 03 · OS MUROS, AS PORTAS E O JUÍZO CLÍNICO SOB INCERTEZA",
+        talk_3_d: "Governança humana (Human Gate), responsabilidade indelegável na tomada de decisão médica e construção de confiança institucional por transparência e errata aberta.",
+        spk_copy_bio: "Copiar Mini-Bio Oficial (PT)",
+        spk_copied: "Mini-Bio copiada para a área de transferência ✓",
+        spk_cta_btn: "Convidar para Palestra ou Debate →",
+        clin_badge: "CLÍNICA GENERALISTA · CONSULTORIA & FERRAMENTAS ABERTAS",
+        clin_title: "Escuta clínica sem pressa e decisão centrada em evidência",
+        clin_desc: "A mesma régua que governa esta revista orienta o consultório e a consultoria institucional: anamnese inteira, raciocínio generalista longitudinal, comunicação franca sobre incertezas e respeito à autonomia de quem procura cuidado.",
+        clin_item1_t: "Atendimento Médico Generalista",
+        clin_item1_d: "Visão integral da pessoa adulta, revisão criteriosa de condutas e coordenação longitudinal do cuidado.",
+        clin_item2_t: "Consultoria Institucional & Governança em Saúde",
+        clin_item2_d: "Avaliação sóbria de fluxos clínicos, triagem de evidências e desenho de portões humanos para ferramentas digitais.",
+        clin_item3_t: "VIA Saúde, EVAM & Canal Nexo",
+        clin_item3_d: "Acesso aberto aos instrumentos educativos e ponto único de contato triado da Sala VIA.",
+        clin_cta_btn: "Iniciar Conversa via Nexo / Agendar →",
+        clin_back_sala: "Visitar Sala VIA (iniciativa-via.com) ↗",
+        footer_brand: "REVISTA ELETRÔNICA VIA · INICIATIVA VIA",
+        footer_note: "Caráter informativo, crítico e educativo; a leitura não substitui consulta médica individualizada. Nada toca sozinho.",
+        footer_archive: "Acervo da Revista",
+        footer_top: "Voltar ao topo ↑",
+        modal_corr_title: "Apontar erro factual ou de fonte primária",
+        modal_corr_sector: "Setor ou trecho da edição",
+        modal_corr_claim: "O que precisa ser retificado?",
+        modal_corr_source: "Fonte primária verificável (DOI, documento oficial, edição/página)",
+        modal_cancel: "Cancelar",
+        modal_corr_submit: "Gerar texto da retificação",
+        inv_org_label: "Nome / Instituição ou Evento",
+        inv_topic_label: "Frente pretendida",
+        inv_notes_label: "Contexto, data estimada e cidade/formato",
+        inv_direct_link: "Abrir canal Nexo em iniciativa-via.com ↗",
+        inv_submit_btn: "Gerar texto do convite"
+      },
+
+      es: {
+        bc_sala: "Sala VIA",
+        bc_hub: "VIA Hub",
+        bc_issue: "Revista Electrónica VIA · Edición Canónica n.º 002",
+        theme_papel: "Papel",
+        theme_grafite: "Grafito",
+        theme_hub: "Hub",
+        meta_volume: "AÑO I · EDICIÓN CANÓNICA N.º 002 · DICIEMBRE 2026",
+        meta_readtime: "Lectura estimada: 14 min · Revisión independiente",
+        meta_motto_badge: "MÉTODO: LA COMPLEJIDAD PAGA ALQUILER",
+        masthead_kicker: "INICIATIVA VIA · PUBLICACIÓN DE CLÍNICA, CRÍTICA TÉCNICA Y CULTURA",
+        masthead_title: "REVISTA ELECTRÓNICA VIA",
+        masthead_subtitle: "De la evidencia a la interfaz · Fuentes declaradas, fe de erratas a la vista, humano en el portón",
+        masthead_author: "Dr Lucas HR Almeida · Médico Generalista (FMRP-USP) · Fundador y Responsable Editorial de Iniciativa VIA",
+        nav_00: "Visión de la Edición",
+        nav_01: "Ensayo de Portada",
+        nav_02: "Cribado de Prensa",
+        nav_03: "Tesis y Antítesis",
+        nav_04: "Frentes y Aula Hub",
+        nav_05: "Método y Erratas",
+        nav_06: "Tribuna y Clínica",
+        view_mode_label: "Modo:",
+        view_mode_mobile: "Visualización de la revista:",
+        view_mode_full: "Edición Completa",
+        view_mode_focus: "Foco por Sección",
+        tts_label: "Escuchar Edición · Nada suena solo",
+        tts_idle: "DETENIDO",
+        tts_playing: "EN LECTURA",
+        tts_paused: "EN PAUSA",
+        tts_fallback: "LECTURA GUIADA ACTIVA",
+        tts_track_essay: "01 · Ensayo de Portada — Los muros y la tarea",
+        tts_track_triage: "02 · Cribado de Prensa — El Corte de la Semana",
+        tts_track_debate: "03 · Tesis y Antítesis — IA en el Triaje Clínico",
+        tts_arch_btn: "Arquitectura de Voz e Investigación",
+        arch_step1_title: "1. BASTIDOR · BÚSQUEDA CON CITAS",
+        arch_step1_desc: "El cribado de titulares se apoya en búsqueda fundamentada con citas verificables (API Perplexity Sonar), contrastando la prensa con el estudio o balance primario.",
+        arch_step2_title: "2. HUMAN GATE · PORTÓN EDITORIAL",
+        arch_step2_desc: "Ninguna síntesis automatizada se publica sin filtro. El responsable editorial verifica la fuente primaria, firma el corte con fecha y documenta revisiones.",
+        arch_step3_title: "3. BUILD ESTÁTICO · CERO CREDENCIALES EN CLIENTE",
+        arch_step3_desc: "En este prototipo, la lectura la hace la Web Speech de su navegador (voz del dispositivo) — no es la voz Alex/Kokoro ni audio pregenerado. El audio pregenerado solo entrará si se incluye en el build, declarado aquí.",
+        s00_kicker: "00 · VISIÓN DE LA EDICIÓN Y CARTA EDITORIAL",
+        s00_meta: "8 FRENTES ACTIVAS · ÍNDICE NAVEGABLE",
+        s00_lead_tag: "TESIS CENTRAL DE LA SEMANA",
+        s00_lead_title: "Antes del entusiasmo y del pánico tecnológico, está la inspección nocturna de los escombros y el tramo frente a cada puerta.",
+        s00_lead_desc: "En esta edición canónica articulamos la anatomía de los afectos en Spinoza y la ingeniería cívica de Nehemías con tres cortes directos sobre la prensa sanitaria, una mesa médica sin falso consenso sobre IA pública y nuestro protocolo abierto de rectificación.",
+        s00_btn_essay: "Leer Ensayo de Portada →",
+        s00_btn_triage: "Ir al Corte de Prensa",
+        s00_btn_stage: "Speaker Kit y Conferencias",
+        s00_toc_title: "SUMARIO DE ESTA EDICIÓN",
+        toc_01_t: "Los muros y la tarea",
+        toc_01_d: "Spinoza, Nehemías y la arquitectura de soberanía de VIA",
+        toc_02_t: "Cribado de Prensa — El Corte",
+        toc_02_d: "3 titulares confrontados con el dato primario y la regla clínica",
+        toc_03_t: "Tesis y Antítesis (Worker Prensa)",
+        toc_03_d: "IA generativa en atención primaria pública: dos lecturas médicas",
+        toc_04_t: "Frentes VIA Hub y Aula Deus sive Natura",
+        toc_04_d: "Ley Seca Algorítmica, Capex, MBRP-8 y cuaderno formativo",
+        toc_05_t: "Método y Fe de Erratas a la Vista",
+        toc_05_d: "Historial auditable con diff abierto y envío de rectificaciones",
+        s01_kicker: "01 · ENSAYO DE PORTADA · DEMARCACIÓN: ENSAYO DE AUTOR (NO NOTA FACTUAL)",
+        s01_dates: "Publicado: Dic 2026 · Fuentes cotejadas: Ética III/IV y Almeida 1911",
+        s01_title: "Los muros y la tarea",
+        s01_subtitle: "La anatomía de la esperanza y el miedo en Spinoza, la reconstrucción bajo vigilancia en Nehemías y el diseño institucional de una obra que rehúsa bajar al valle de Ono.",
+        s01_fig_cap: "Fig. 1 — Traducción estructural entre el relato de reconstrucción (Nehemías 1–8) y la arquitectura operativa de Iniciativa VIA.",
+        s01_idx_title: "GUÍA DEL ENSAYO",
+        s01_idx_1: "I. Esperanza y miedo como servidumbre al desenlace",
+        s01_idx_2: "II. La anamnesis nocturna y el tramo frente a cada casa",
+        s01_idx_3: "III. Rehusar el valle de Ono en la era del hype",
+        s01_idx_4: "IV. Seis correspondencias en la arquitectura VIA",
+        s01_listen_btn: "Escuchar síntesis hablada",
+        s01_p1: "En la Parte III de la Ética, Baruch de Spinoza demuestra un parentesco incómodo para quienes viven de promesas: no hay esperanza sin miedo, ni miedo sin esperanza. Ambos afectos nacen de la misma imaginación inestable atada a un desenlace futuro o pasado del cual aún dudamos. Cuando el debate público sobre medicina y tecnología oscila entre el mesianismo comercial y el catastrofismo paralizante, no estamos ante dos bandos opuestos, sino ante la misma fluctuación pasiva de la mente.",
+        s01_p2: "Desplazar la atención desde el desenlace incontrolable hacia la tarea delimitada al alcance de las manos no es resignación; es el paso de la pasividad al gobierno racional de la obra. En ese punto exacto la mirada clínica encuentra la crónica cívica de Nehemías hacia el 445 a. C.",
+        s01_quote: "«Yo hago una grande obra, y no puedo ir; porque cesaría la obra, dejándola yo para ir á vosotros.»",
+        s01_quote_ref: "— Nehemías 6:3 (Reina-Valera 1909)",
+        s01_h2_2: "La inspección silenciosa antes de la convocatoria",
+        s01_p3: "Antes de anunciar cualquier plan, Nehemías sale de noche con pocos hombres y examina personalmente los muros hendidos y las puertas consumidas por el fuego. En la clínica generalista llamamos a ese gesto anamnesis rigurosa: nadie prescribe ni anuncia reformas antes de medir la extensión real del daño. Solo tras la inspección llega el reparto operativo: cada familia repara el tramo situado frente a su propia casa, según su capacidad instalada, con una mano en la obra y la otra sosteniendo el arma.",
+        s01_h2_3: "Las cuatro invitaciones al valle de Ono",
+        s01_p4: "Cuatro veces llegan mensajeros invitando al constructor a abandonar la muralla para parlamentar en el valle de Ono. Hoy el valle de Ono lleva credencial de tendencia: es la invitación diaria a abandonar la historia clínica bien hecha, el estudio primario y la infraestructura sobria a cambio del último escaparate algorítmico anunciado antes de toda medición independiente.",
+        s01_h2_4: "Traducción a la arquitectura de Iniciativa VIA",
+        map_1_t: "01 · EL MURO → SOBERANÍA",
+        map_1_d: "Control de versiones propio fuera del cautiverio de proveedores, sin borrar la memoria histórica.",
+        map_2_t: "02 · LAS PUERTAS → HUMAN GATE",
+        map_2_d: "Toda decisión crítica exige responsable humano identificado y sello temporal.",
+        map_3_t: "03 · FRENTE A CASA → ALCANCE",
+        map_3_d: "Delegación proporcional a la capacidad instalada: la complejidad paga alquiler.",
+        map_4_t: "04 · LA OTRA MANO → ERRATA ABIERTA",
+        map_4_d: "Vigilancia metodológica sobre la propia obra, revisión ciega y rectificación publicada.",
+        note_box_title: "FUENTES PRIMARIAS VERIFICADAS",
+        note_1_t: "Nota [A] · Spinoza, Ética III y IV",
+        note_1_d: "Definiciones de los Afectos XII, XIII y XIV (Parte III) y Proposición 47 con Escolio (Parte IV): los afectos de esperanza y miedo indican falta de conocimiento pleno y deben ceder ante la conducción racional.",
+        note_2_t: "Nota [B] · Nehemías 1–8",
+        note_2_d: "Inspección nocturna de los muros (Neh 2:12–15), reparto por tramos (Neh 3), vigilancia activa en la obra (Neh 4:17), rechazo al valle de Ono (Neh 6:1–4) y lectura pública en la Puerta de las Aguas (Neh 8:1–8).",
+        s02_kicker: "02 · CRIBADO DE PRENSA — EL CORTE",
+        s02_title: "Dónde infla el titular y qué sostiene realmente el dato primario",
+        s02_desc: "Sin corporativismo ni deslumbramiento: confrontamos el titular de los medios tradicionales con el estudio o balance original y aplicamos la Escala Móvil de Evidencia del VIA Hub.",
+        tf_all: "Todas (3)",
+        tf_capex: "IA y Capex en Salud",
+        tf_attention: "Higiene de la Atención",
+        tf_clinical: "Evidencia Clínica",
+        s03_kicker: "03 · MESA DE CONTRASTE · WORKER PRENSA",
+        s03_title: "Dos médicos, dos lecturas opuestas de la misma noticia. Quien decide es usted.",
+        s03_desc: "Pauta de la semana: Adopción acelerada de modelos generativos en el pre-triaje de Atención Primaria y urgencias públicas. Ninguna columna cede para fabricar consenso artificial.",
+        s03_t_badge: "LECTURA I · TESIS (IMPLANTACIÓN SUPERVISADA YA)",
+        s03_t_role: "Gestión de Red y Acceso",
+        s03_t_title: "«Esperar la perfección de laboratorio condena a la fila real a la desasistencia crónica.»",
+        s03_t_body: "Donde escasean médicos generalistas y sobran horas de espera burocrática, un asistente generativo limitado a ordenar el motivo de consulta, banderas rojas protocolizadas y estructura de anamnesis devuelve tiempo clínico valioso. El riesgo real en la red pública también es el paciente que se marcha sin clasificación oportuna.",
+        s03_t_nonneg_label: "Cláusula innegociable de esta lectura:",
+        s03_t_nonneg_text: "El modelo jamás cierra diagnósticos ni otorga altas; opera solo como estructurador previo auditable antes de la firma médica.",
+        s03_a_badge: "LECTURA II · ANTÍTESIS (MORATORIA HASTA PRUEBA DE DESENLACE)",
+        s03_a_role: "Seguridad Clínica y Capex Público",
+        s03_a_title: "«Automatizar una anamnesis subfinanciada solo industrializa el sesgo de anclaje.»",
+        s03_a_body: "Cuando un médico sobrecargado recibe un resumen elocuente generado por un modelo probabilístico, tiende a anclarse en la hipótesis premasticada y pasar por alto cuadros atípicos. Peor aún: se drena presupuesto público escaso hacia licencias recurrentes de nube externa antes de asegurar conectividad, plantilla y camas.",
+        s03_a_nonneg_label: "Cláusula innegociable de esta lectura:",
+        s03_a_nonneg_text: "Sin ensayo clínico pragmático en población local y soberanía sobre los datos sanitarios, el capex algorítmico es transferencia prematura de renta.",
+        s03_poll_kicker: "REGISTRO DE JUICIO DEL LECTOR · CERO TELEMETRÍA EXTERNA",
+        s03_poll_q: "Tras sopesar ambas lecturas, ¿hacia dónde se inclina hoy su juicio prudencial?",
+        s03_opt_1: "Pesa más la Tesis (Acceso supervisado)",
+        s03_opt_2: "Piloto restringido con ensayo local previo",
+        s03_opt_3: "Pesa más la Antítesis (Moratoria de capex)",
+        s04_kicker: "04 · ECOSISTEMA VIA HUB Y CUADERNO EN REVISIÓN",
+        s04_title: "La edición conectada con las herramientas, dosieres y aulas de Sala VIA",
+        s04_aula_badge: "CUADERNO DE AULA · EN REVISIÓN DE TEXTO Y FUENTES",
+        s04_aula_title: "Deus sive Natura — Una sola sustancia. Infinitos atributos.",
+        s04_aula_desc: "Lectura guiada de la Parte I de la Ética de Spinoza aplicada a superar el dualismo mente-cuerpo en la escucha clínica contemporánea.",
+        s04_aula_btn: "Desplegar vista previa del borrador ↓",
+        s04_aula_btn_close: "Contraer vista previa del borrador ↑",
+        s04_l1_t: "EJE I · INMANENCIA",
+        s04_l1_d: "No existen dos reinos escindidos —uno psíquico inmaterial y otro biológico mecánico—. Pensamiento y extensión expresan la misma realidad bajo dos atributos.",
+        s04_l2_t: "EJE II · CONSECUENCIA CLÍNICA",
+        s04_l2_d: "Se disuelve el falso dilema entre «es emocional» o «es orgánico»: todo afecto tiene correlato corporal y toda intervención clínica reorganiza la potencia de obrar.",
+        s04_l3_t: "ESTADO EN BASTIDORES",
+        s04_l3_d: "Cotejo de las proposiciones latinas (Ethica I, Prop. 14–16 y II, Prop. 7) en curso antes de su publicación íntegra en VIA Hub.",
+        s05_kicker: "05 · PACTO DE RECTIFICACIÓN PÚBLICA",
+        s05_title: "«Quien corta donde corresponde no rehúye ser corregido.»",
+        s05_desc: "El error oculto erosiona la autoridad; el error trazable educa el método. En la Revista Electrónica VIA toda afirmación fáctica señala su fuente primaria y toda corrección procedente queda registrada a la vista con el texto anterior y el corregido.",
+        s05_btn_report: "Señalar error fáctico o de fuente (Protocolo Human Gate) →",
+        s05_log_title: "REGISTRO AUDITABLE DE REVISIONES Y FE DE ERRATAS",
+        err_1_date: "2026-12-26 · RECTIFICACIÓN TÉCNICA DE ARQUITECTURA",
+        err_1_context: "Precisión sobre las funciones de API en la capa de voz e investigación:",
+        err_1_before: "- Uso directo de la API Perplexity como motor de síntesis de voz (TTS) en el navegador.",
+        err_1_after: "+ API Perplexity (Sonar) delimitada a búsqueda citada en bastidores; en este prototipo la voz es la Web Speech del navegador, sin audio Alex/Kokoro pregenerado incluido.",
+        err_2_date: "2026-12-12 · COTEJO FILOLÓGICO Y CITAS",
+        err_2_context: "Estandarización de referencias de Nehemías y Spinoza en el Ensayo de Portada:",
+        err_2_before: "- Cita libre de Nehemías 6:3 sin indicación explícita de la edición cotejada.",
+        err_2_after: "+ Texto cotejado palabra por palabra con la traducción clásica de 1911 (dominio público) y escolio de Ética IV, Prop. 47 demarcado.",
+        s06_kicker: "06 · CONVOCATORIA PÚBLICA · TRIBUNA, DEBATE Y PRÁCTICA CLÍNICA",
+        s06_title: "Cuando la discusión exige rigor académico, claridad clínica y cero barniz corporativo",
+        spk_badge: "SPEAKER KIT OFICIAL · CONFERENCIAS Y CLASES MAGISTRALES",
+        spk_langs: "Disponible en PT · ES · EN",
+        spk_title: "Invite al Dr Lucas HR Almeida al escenario de su institución",
+        spk_desc: "Conferencias concebidas para que audiencias médicas, universitarias y consejos directivos se detengan a escuchar con atención — integrando medicina generalista (FMRP-USP), higiene cognitiva y gobernanza sobria de la tecnología.",
+        spk_fmt_label: "Seleccione el formato de su encuentro para ver el enfoque recomendado:",
+        spk_fmt_1: "Congreso Médico",
+        spk_fmt_2: "Universidad / Clase Magistral",
+        spk_fmt_3: "Hospital / Consejo Directivo",
+        spk_fmt_4: "Debate Público",
+        talk_1_t: "TEMA 01 · LEY SECA ALGORÍTMICA E HIGIENE DE LA ATENCIÓN",
+        talk_1_d: "El costo clínico y cognitivo de la hiperestimulación digital continua y protocolos concretos para devolver atención profunda a equipos sanitarios, estudiantes y directivos.",
+        talk_2_t: "TEMA 02 · EL TÍTULO Y EL CAPEX: SOBRIEDAD TECNOLÓGICA EN SALUD",
+        talk_2_d: "Cómo distinguir infraestructura clínica útil del derroche en IA: criterios de evidencia, soberanía informacional y dónde la complejidad debe pagar alquiler.",
+        talk_3_t: "TEMA 03 · LOS MUROS, LAS PUERTAS Y EL JUICIO CLÍNICO BAJO INCERTIDUMBRE",
+        talk_3_d: "Gobernanza humana (Human Gate), responsabilidad indelegable en la decisión médica y construcción de confianza institucional mediante transparencia y fe de erratas abierta.",
+        spk_copy_bio: "Copiar Mini-Biografía Oficial (ES)",
+        spk_copied: "Mini-Biografía copiada al portapapeles ✓",
+        spk_cta_btn: "Invitar a Conferencia o Debate →",
+        clin_badge: "CLÍNICA GENERALISTA · CONSULTORÍA Y HERRAMIENTAS ABIERTAS",
+        clin_title: "Escucha clínica sin prisa y decisión centrada en la evidencia",
+        clin_desc: "La misma regla que gobierna esta revista orienta la consulta médica y la asesoría institucional: anamnesis completa, razonamiento generalista longitudinal, franqueza ante la incertidumbre y respeto por la autonomía del paciente.",
+        clin_item1_t: "Atención Médica Generalista",
+        clin_item1_d: "Mirada integral de la persona adulta, revisión crítica de tratamientos y coordinación longitudinal del cuidado.",
+        clin_item2_t: "Consultoría Institucional y Gobernanza en Salud",
+        clin_item2_d: "Evaluación sobria de flujos clínicos, cribado de evidencia y diseño de portones humanos para herramientas digitales.",
+        clin_item3_t: "VIA Salud, EVAM y Canal Nexo",
+        clin_item3_d: "Acceso abierto a instrumentos educativos y punto único de contacto de Sala VIA.",
+        clin_cta_btn: "Iniciar Conversación vía Nexo / Agendar →",
+        clin_back_sala: "Visitar Sala VIA (iniciativa-via.com) ↗",
+        footer_brand: "REVISTA ELECTRÓNICA VIA · INICIATIVA VIA",
+        footer_note: "Carácter informativo, crítico y educativo; la lectura no sustituye la consulta médica individualizada. Nada suena solo.",
+        footer_archive: "Archivo de la Revista",
+        footer_top: "Volver arriba ↑",
+        modal_corr_title: "Señalar error fáctico o de fuente primaria",
+        modal_corr_sector: "Sección o pasaje de la edición",
+        modal_corr_claim: "¿Qué afirmación requiere rectificación?",
+        modal_corr_source: "Fuente primaria verificable (DOI, documento oficial, edición/página)",
+        modal_cancel: "Cancelar",
+        modal_corr_submit: "Generar texto de la rectificación",
+        inv_org_label: "Nombre / Institución o Evento",
+        inv_topic_label: "Frente solicitada",
+        inv_notes_label: "Contexto, fecha estimada y ciudad/modalidad",
+        inv_direct_link: "Abrir canal Nexo en iniciativa-via.com ↗",
+        inv_submit_btn: "Generar texto de la invitación"
+      },
+
+      en: {
+        bc_sala: "Sala VIA",
+        bc_hub: "VIA Hub",
+        bc_issue: "VIA Electronic Journal · Canonical Issue No. 002",
+        theme_papel: "Paper",
+        theme_grafite: "Graphite",
+        theme_hub: "Hub",
+        meta_volume: "YEAR I · CANONICAL ISSUE NO. 002 · DECEMBER 2026",
+        meta_readtime: "Estimated read: 14 min · Independent review",
+        meta_motto_badge: "METHOD: COMPLEXITY PAYS RENT",
+        masthead_kicker: "VIA INITIATIVE · CLINICAL PRACTICE, TECHNICAL CRITIQUE & CULTURE",
+        masthead_title: "VIA ELECTRONIC JOURNAL",
+        masthead_subtitle: "From evidence to interface · Declared sources, public errata, human at the gate",
+        masthead_author: "Dr Lucas HR Almeida · Generalist Physician (FMRP-USP) · Founder & Editorial Lead of Iniciativa VIA",
+        nav_00: "Issue Overview",
+        nav_01: "Cover Essay",
+        nav_02: "Press Triage",
+        nav_03: "Thesis & Antithesis",
+        nav_04: "Hub Fronts & Lecture",
+        nav_05: "Method & Errata",
+        nav_06: "Keynotes & Clinic",
+        view_mode_label: "View:",
+        view_mode_mobile: "Journal view:",
+        view_mode_full: "Full Issue",
+        view_mode_focus: "Sector Focus",
+        tts_label: "Listen to Issue · Nothing plays unprompted",
+        tts_idle: "STOPPED",
+        tts_playing: "SPEAKING",
+        tts_paused: "PAUSED",
+        tts_fallback: "GUIDED READ ACTIVE",
+        tts_track_essay: "01 · Cover Essay — The walls and the task",
+        tts_track_triage: "02 · Press Triage — This Week's Cut",
+        tts_track_debate: "03 · Thesis & Antithesis — AI in Clinical Triage",
+        tts_arch_btn: "Voice & Research Architecture",
+        arch_step1_title: "1. BACKSTAGE · CITED RESEARCH",
+        arch_step1_desc: "Headline triage is assisted backstage by citation-grounded search (Perplexity Sonar API), cross-checking mainstream coverage against primary trials or filings.",
+        arch_step2_title: "2. HUMAN GATE · EDITORIAL SIGN-OFF",
+        arch_step2_desc: "No automated synthesis ships raw. The editorial lead inspects the primary source, signs the cut with a timestamp, and logs revisions.",
+        arch_step3_title: "3. STATIC BUILD · ZERO CLIENT KEYS",
+        arch_step3_desc: "In this prototype, reading is done by your browser’s Web Speech (device voice) — not the Alex/Kokoro voice and not pre-rendered audio. Pre-rendered audio only enters if and when it is included in the build, declared here.",
+        s00_kicker: "00 · ISSUE OVERVIEW & EDITOR'S NOTE",
+        s00_meta: "8 ACTIVE FRONTS · NAVIGABLE INDEX",
+        s00_lead_tag: "CORE THESIS OF THE WEEK",
+        s00_lead_title: "Before technological hype and panic comes the quiet night inspection of the rubble and the stretch in front of each door.",
+        s00_lead_desc: "In this canonical issue, we connect Spinoza's anatomy of hope and fear and Nehemiah's civic reconstruction with three sharp cuts on health coverage, an unvarnished medical debate on public-sector AI, and our open errata ledger.",
+        s00_btn_essay: "Read Cover Essay →",
+        s00_btn_triage: "Jump to Press Triage",
+        s00_btn_stage: "Speaker Kit & Keynotes",
+        s00_toc_title: "IN THIS ISSUE",
+        toc_01_t: "The walls and the task",
+        toc_01_d: "Spinoza, Nehemiah, and VIA's informational sovereignty architecture",
+        toc_02_t: "Press Triage — The Cut",
+        toc_02_d: "3 mainstream headlines weighed against primary data and clinical judgment",
+        toc_03_t: "Thesis & Antithesis (Press Worker)",
+        toc_03_d: "Generative AI at the public primary-care front door: two medical readings",
+        toc_04_t: "VIA Hub Fronts & Deus sive Natura Lecture",
+        toc_04_d: "Algorithmic Prohibition, Capex, MBRP-8, and open lecture notes",
+        toc_05_t: "Method & Public Errata",
+        toc_05_d: "Auditable revision history with visual diffs and correction submission",
+        s01_kicker: "01 · COVER ESSAY · DEMARCATION: AUTHORIAL ESSAY (NOT NEWS REPORTAGE)",
+        s01_dates: "Published: Dec 2026 · Sources verified: Ethics III/IV & 1911 Almeida",
+        s01_title: "The walls and the task",
+        s01_subtitle: "Spinoza's anatomy of hope and fear, Nehemiah's guarded reconstruction, and the institutional design of work that refuses to come down to the plain of Ono.",
+        s01_fig_cap: "Fig. 1 — Structural mapping between the reconstruction chronicle (Nehemiah 1–8) and Iniciativa VIA's operational architecture.",
+        s01_idx_title: "ESSAY OUTLINE",
+        s01_idx_1: "I. Hope and fear as bondage to uncertain outcomes",
+        s01_idx_2: "II. Nighttime anamnesis and the wall before one's house",
+        s01_idx_3: "III. Refusing the plain of Ono in an age of hype",
+        s01_idx_4: "IV. Six structural mappings in VIA's architecture",
+        s01_listen_btn: "Listen to spoken synthesis",
+        s01_p1: "In Part III of the Ethics, Baruch de Spinoza demonstrates an inconvenient kinship for anyone trading in promises: there is no hope without fear, nor fear without hope. Both affects arise from the same unstable imagination tethered to a future or past outcome still in doubt. When public debate on medicine and technology swings between vendor messianism and paralyzing catastrophism, we are not witnessing two opposing camps — we are watching the same passive fluctuation of the mind.",
+        s01_p2: "Shifting attention from uncontrollable outcomes to the bounded task within reach is not resignation; it is the transition from passivity to rational governance of the work. At that exact juncture, clinical judgment meets Nehemiah's civic chronicle around 445 BCE.",
+        s01_quote: "“I am doing a great work, so that I cannot come down: why should the work cease, whilst I leave it, and come down to you?”",
+        s01_quote_ref: "— Nehemiah 6:3 (King James Version)",
+        s01_h2_2: "Silent inspection before public summons",
+        s01_p3: "Before announcing any plan, Nehemiah rides out at night with a few men to inspect the breached walls and fire-gutted gates firsthand. In generalist medicine we call that rigorous anamnesis: nobody prescribes or proclaims reform before measuring the true extent of damage. Only after inspection comes operational division — each household repairs the stretch directly in front of its own house, matched to installed capacity, one hand on the trowel and the other holding a weapon.",
+        s01_h2_3: "Four invitations to the plain of Ono",
+        s01_p4: "Four times messengers arrive urging the builder to leave the wall and parley on the plain of Ono. Today, the plain of Ono wears an innovation badge: it is the daily invitation to abandon careful charting, primary literature, and sober infrastructure for the latest algorithmic showcase announced ahead of independent measurement.",
+        s01_h2_4: "Translation into Iniciativa VIA's architecture",
+        map_1_t: "01 · THE WALL → SOVEREIGNTY",
+        map_1_d: "Version-controlled memory outside vendor lock-in, never erasing historical records.",
+        map_2_t: "02 · THE GATES → HUMAN GATE",
+        map_2_d: "Every consequential decision requires an accountable human and timestamped sign-off.",
+        map_3_t: "03 · BEFORE ONE'S HOUSE → SCOPE",
+        map_3_d: "Delegation matched to installed capacity: complexity must pay rent.",
+        map_4_t: "04 · THE OTHER HAND → OPEN ERRATA",
+        map_4_d: "Methodological vigilance over our own work, blind review, and published corrections.",
+        note_box_title: "VERIFIED PRIMARY SOURCES",
+        note_1_t: "Note [A] · Spinoza, Ethics III & IV",
+        note_1_d: "Definitions of the Affects XII–XIV (Part III) and Proposition 47 with Scholium (Part IV): affects of hope and fear indicate incomplete knowledge and yield to guidance by reason.",
+        note_2_t: "Note [B] · Nehemiah 1–8",
+        note_2_d: "Night inspection of the walls (Neh 2:12–15), household allocation (Neh 3), guarded building (Neh 4:17), refusal of Ono (Neh 6:1–4), and public reading at the Water Gate (Neh 8:1–8).",
+        s02_kicker: "02 · PRESS TRIAGE — THE CUT",
+        s02_title: "Where mainstream headlines inflate — and what primary data actually supports",
+        s02_desc: "No guild protectionism and no vendor awe: we place mainstream headlines next to primary studies or filings and apply VIA Hub's Sliding Evidence Scale.",
+        tf_all: "All (3)",
+        tf_capex: "Health AI & Capex",
+        tf_attention: "Attention Hygiene",
+        tf_clinical: "Clinical Evidence",
+        s03_kicker: "03 · CONTRAST TABLE · PRESS WORKER",
+        s03_title: "Two physicians, two opposing readings of the same story. You decide.",
+        s03_desc: "This week's docket: Rapid deployment of generative models in public Primary Care and emergency pre-triage. Neither column yields to manufacture artificial consensus.",
+        s03_t_badge: "READING I · THESIS (SUPERVISED DEPLOYMENT NOW)",
+        s03_t_role: "Network Access & Operations",
+        s03_t_title: "“Waiting for laboratory perfection condemns real waiting rooms to chronic neglect.”",
+        s03_t_body: "Where generalist physicians are scarce and bureaucratic queues stretch for hours, a generative assistant restricted to structuring chief complaints, protocol red flags, and intake history gives back scarce clinical time. Real-world risk includes patients walking out unseen.",
+        s03_t_nonneg_label: "Non-negotiable clause of this reading:",
+        s03_t_nonneg_text: "The model never closes a diagnosis or discharges a patient; it acts strictly as an auditable intake organizer prior to physician sign-off.",
+        s03_a_badge: "READING II · ANTITHESIS (MORATORIUM UNTIL OUTCOME PROOF)",
+        s03_a_role: "Clinical Safety & Public Capex",
+        s03_a_title: "“Automating underfunded intake merely industrializes anchoring bias.”",
+        s03_a_body: "When an overworked clinician receives a fluent probabilistic summary, cognitive anchoring on pre-packaged hypotheses rises while atypical presentations slip through. Worse: scarce public health funds drain into recurring foreign cloud licenses before basic staffing, connectivity, and beds are solved.",
+        s03_a_nonneg_label: "Non-negotiable clause of this reading:",
+        s03_a_nonneg_text: "Without pragmatic local clinical trials and public data sovereignty, algorithmic capex is premature rent extraction.",
+        s03_poll_kicker: "READER JUDGMENT LOG · ZERO EXTERNAL TELEMETRY",
+        s03_poll_q: "After weighing both arguments, where does your prudential judgment lean today?",
+        s03_opt_1: "Thesis weighs heavier (Supervised access)",
+        s03_opt_2: "Restricted pilot with prior local trial",
+        s03_opt_3: "Antithesis weighs heavier (Capex moratorium)",
+        s04_kicker: "04 · VIA HUB ECOSYSTEM & LECTURE IN REVIEW",
+        s04_title: "Connecting this issue to Sala VIA's open tools, dossiers, and lectures",
+        s04_aula_badge: "LECTURE NOTEBOOK · TEXT & SOURCES UNDER REVIEW",
+        s04_aula_title: "Deus sive Natura — One substance. Infinite attributes.",
+        s04_aula_desc: "A guided reading of Spinoza's Ethics Part I applied to overcoming mind-body dualism in contemporary clinical listening.",
+        s04_aula_btn: "Expand draft preview ↓",
+        s04_aula_btn_close: "Collapse draft preview ↑",
+        s04_l1_t: "AXIS I · IMMANENCE",
+        s04_l1_d: "There are not two severed realms — one immaterial psyche and one mechanical body. Thought and extension express one reality under two distinct attributes.",
+        s04_l2_t: "AXIS II · CLINICAL CONSEQUENCE",
+        s04_l2_d: "Dissolves the false binary of 'merely emotional' versus 'organic': every affective shift has bodily expression and every clinical act reorganizes agency.",
+        s04_l3_t: "BACKSTAGE STATUS",
+        s04_l3_d: "Verification of Latin propositions (Ethica I, Prop. 14–16 and II, Prop. 7) underway prior to full release on VIA Hub.",
+        s05_kicker: "05 · PUBLIC RECTIFICATION PACT",
+        s05_title: "“Those who cut where warranted never shy away from being corrected.”",
+        s05_desc: "Hidden error erodes authority; traceable error sharpens method. In the VIA Electronic Journal, every factual claim points to its primary source and every valid correction stays publicly logged with before-and-after diffs.",
+        s05_btn_report: "Report factual or source error (Human Gate Protocol) →",
+        s05_log_title: "AUDITABLE REVISION & ERRATA LEDGER FOR THIS ISSUE",
+        err_1_date: "2026-12-26 · TECHNICAL ARCHITECTURE CLARIFICATION",
+        err_1_context: "Clarifying API responsibilities across voice synthesis and cited search:",
+        err_1_before: "- Direct client-side use of Perplexity API as a browser Text-to-Speech (TTS) engine.",
+        err_1_after: "+ Perplexity API (Sonar) scoped to backstage cited research; in this prototype the voice is the browser’s Web Speech, with no pre-rendered Alex/Kokoro audio included.",
+        err_2_date: "2026-12-12 · PHILOLOGICAL & CITATION CHECK",
+        err_2_context: "Standardizing Nehemiah and Spinoza citations in the Cover Essay:",
+        err_2_before: "- Paraphrased Nehemiah 6:3 quote without explicit edition attribution.",
+        err_2_after: "+ Verbatim collation against the public-domain 1911 Almeida translation and explicit demarcation of Ethics IV, Prop. 47 Scholium.",
+        s06_kicker: "06 · PUBLIC INVITATION · KEYNOTES, DEBATE & CLINICAL PRACTICE",
+        s06_title: "When the room requires academic rigor, clinical clarity, and zero corporate varnish",
+        spk_badge: "OFFICIAL SPEAKER KIT · KEYNOTES & GRAND ROUNDS",
+        spk_langs: "Delivered in PT · ES · EN",
+        spk_title: "Bring Dr Lucas HR Almeida to your institution's stage",
+        spk_desc: "Talks structured to make medical audiences, university faculties, and executive boards stop and listen closely — uniting generalist medicine (FMRP-USP), cognitive hygiene, and sober technology governance.",
+        spk_fmt_label: "Select your event setting to view the recommended framing:",
+        spk_fmt_1: "Medical Congress",
+        spk_fmt_2: "University / Grand Rounds",
+        spk_fmt_3: "Hospital / Executive Board",
+        spk_fmt_4: "Public Debate",
+        talk_1_t: "KEYNOTE 01 · ALGORITHMIC PROHIBITION & ATTENTION HYGIENE",
+        talk_1_d: "The clinical and cognitive toll of continuous digital hyperstimulation, with concrete protocols to restore deep focus to clinical teams, students, and leaders.",
+        talk_2_t: "KEYNOTE 02 · CREDENTIALS & CAPEX: TECHNOLOGICAL SOBRIETY IN HEALTHCARE",
+        talk_2_d: "Separating useful clinical infrastructure from AI overspending: evidence thresholds, data sovereignty, and making complexity pay rent.",
+        talk_3_t: "KEYNOTE 03 · WALLS, GATES, AND CLINICAL JUDGMENT UNDER UNCERTAINTY",
+        talk_3_d: "Human Gate governance, non-delegable medical accountability, and building institutional trust through transparency and public errata.",
+        spk_copy_bio: "Copy Official Short Bio (EN)",
+        spk_copied: "Official Short Bio copied to clipboard ✓",
+        spk_cta_btn: "Invite for Keynote or Debate →",
+        clin_badge: "GENERALIST PRACTICE · ADVISORY & OPEN TOOLS",
+        clin_title: "Unhurried clinical listening and evidence-centered care",
+        clin_desc: "The same standard governing this journal guides clinical consultations and institutional advisory: thorough anamnesis, longitudinal generalist reasoning,candor about uncertainty, and respect for patient autonomy.",
+        clin_item1_t: "Generalist Medical Care",
+        clin_item1_d: "Whole-person adult medicine, careful review of ongoing regimens, and longitudinal care coordination.",
+        clin_item2_t: "Institutional Advisory & Health Governance",
+        clin_item2_d: "Sober evaluation of clinical workflows, evidence triage, and Human Gate design for digital health tools.",
+        clin_item3_t: "VIA Saúde, EVAM & Nexo Channel",
+        clin_item3_d: "Open access to educational instruments and Sala VIA's triaged contact gateway.",
+        clin_cta_btn: "Start Conversation via Nexo / Schedule →",
+        clin_back_sala: "Visit Sala VIA (iniciativa-via.com) ↗",
+        footer_brand: "VIA ELECTRONIC JOURNAL · INICIATIVA VIA",
+        footer_note: "Informational, critical, and educational content; reading does not replace individualized medical consultation. Nothing plays unprompted.",
+        footer_archive: "Journal Archive",
+        footer_top: "Back to top ↑",
+        modal_corr_title: "Report factual or primary-source error",
+        modal_corr_sector: "Issue section or passage",
+        modal_corr_claim: "What requires correction?",
+        modal_corr_source: "Verifiable primary source (DOI, official filing, edition/page)",
+        modal_cancel: "Cancel",
+        modal_corr_submit: "Generate correction text",
+        inv_org_label: "Name / Institution or Event",
+        inv_topic_label: "Requested front",
+        inv_notes_label: "Context, target dates, and city/format",
+        inv_direct_link: "Open Nexo gateway at iniciativa-via.com ↗",
+        inv_submit_btn: "Generate invitation text"
+      }
+    };
+
+    // Dados estruturados do Setor 02: Triagem de Imprensa (3 cards, 4 camadas cada, nos 3 idiomas)
+    const TRIAGE_DATA = [
+      {
+        id: "t1",
+        category: "capex",
+        badgeColor: "var(--badge-restrict)",
+        pt: {
+          catLabel: "IA & CAPEX EM SAÚDE",
+          mediaLabel: "1. NA MÍDIA TRADICIONAL",
+          mediaText: "“Hospitais que adotaram copilotos de IA reduziram em 70% o burnout médico em apenas três meses.”",
+          sourceLabel: "2. NA FONTE PRIMÁRIA",
+          sourceText: "Piloto observacional não randomizado (n=68 voluntários entusiastas, sem grupo controle ativo), medindo autopercepção de tempo de digitação em 6 semanas; custo anual recorrente de licenciamento omitido do release.",
+          cutLabel: "3. O CORTE VIA",
+          cutText: "Alívio de digitação é bem-vindo, mas chamar redução de cliques em voluntários selecionados de 'cura de burnout' confunde ergonomia de teclado com desfecho ocupacional — e vende contrato milionário de capex sem medir erro de omissão nos resumos.",
+          scaleLabel: "4. RÉGUA DE JUÍZO CLÍNICO",
+          scaleValue: "USO RESTRITO COM SUPERVISÃO HUMANA"
+        },
+        es: {
+          catLabel: "IA Y CAPEX EN SALUD",
+          mediaLabel: "1. EN LA PRENSA TRADICIONAL",
+          mediaText: "«Hospitales que adoptaron copilotos de IA redujeron un 70 % el burnout médico en solo tres meses.»",
+          sourceLabel: "2. EN LA FUENTE PRIMARIA",
+          sourceText: "Piloto observacional no aleatorizado (n=68 voluntarios entusiastas, sin grupo control activo), midiendo autopercepción de tipeo durante 6 semanas; el costo anual recurrente de licencias fue omitido del comunicado.",
+          cutLabel: "3. EL CORTE VIA",
+          cutText: "Aliviar el tipeo es útil, pero llamar 'cura del burnout' a menos clics en voluntarios seleccionados confunde ergonomía de teclado con desenlace clínico — y empuja contratos millonarios sin auditar omisiones críticas en la historia.",
+          scaleLabel: "4. REGLA DE JUICIO CLÍNICO",
+          scaleValue: "USO RESTRINGIDO CON SUPERVISIÓN HUMANA"
+        },
+        en: {
+          catLabel: "HEALTH AI & CAPEX",
+          mediaLabel: "1. IN MAINSTREAM MEDIA",
+          mediaText: "“Hospitals deploying AI copilots slashed physician burnout by 70% in just three months.”",
+          sourceLabel: "2. IN THE PRIMARY SOURCE",
+          sourceText: "Unrandomized observational pilot (n=68 opt-in early adopters, no active control arm), tracking self-reported typing ease over 6 weeks; recurring enterprise license fees omitted from the press release.",
+          cutLabel: "3. THE VIA CUT",
+          cutText: "Reducing clerical keystrokes helps, but branding self-selected typing comfort as a '70% burnout cure' conflates keyboard ergonomics with occupational outcomes — pushing heavy capex before auditing summary omissions.",
+          scaleLabel: "4. CLINICAL JUDGMENT SCALE",
+          scaleValue: "RESTRICTED USE UNDER HUMAN GATE"
+        }
+      },
+      {
+        id: "t2",
+        category: "attention",
+        badgeColor: "var(--badge-practice)",
+        pt: {
+          catLabel: "HIGIENE DA ATENÇÃO",
+          mediaLabel: "1. NA MÍDIA TRADICIONAL",
+          mediaText: "“Micro-pausas com vídeos curtos entre tarefas ajudam o cérebro a descansar e retomar a produtividade.”",
+          sourceLabel: "2. NA FONTE PRIMÁRIA",
+          sourceText: "Experimentos de alternância rápida de contexto mostram elevação de resíduo atencional e fadiga subjetiva quando o intervalo envolve feeds algorítmicos de recompensa variável em comparação a pausa silenciosa sem tela.",
+          cutLabel: "3. O CORTE VIA",
+          cutText: "Trocar uma planilha ou prontuário por noventa segundos de roleta algorítmica não descansa o córtex pré-frontal: sequestra a memória de trabalho. Pausa real exige corte sensorial deliberado — base da Lei Seca Algorítmica.",
+          scaleLabel: "4. RÉGUA DE JUÍZO CLÍNICO",
+          scaleValue: "MUDANÇA PRÁTICA IMEDIATA (HIGIENE DE FOCO)"
+        },
+        es: {
+          catLabel: "HIGIENE DE LA ATENCIÓN",
+          mediaLabel: "1. EN LA PRENSA TRADICIONAL",
+          mediaText: "«Las micropausas con videos cortos entre tareas ayudan al cerebro a descansar y recuperar productividad.»",
+          sourceLabel: "2. EN LA FUENTE PRIMARIA",
+          sourceText: "Los estudios de cambio rápido de tarea muestran mayor residuo atencional y fatiga subjetiva cuando el descanso utiliza feeds algorítmicos de recompensa variable frente a una pausa sin pantalla.",
+          cutLabel: "3. EL CORTE VIA",
+          cutText: "Cambiar la historia clínica por noventa segundos de ruleta algorítmica no descansa la corteza prefrontal: secuestra la memoria de trabajo. El descanso real exige silencio sensorial deliberado — base de la Ley Seca Algorítmica.",
+          scaleLabel: "4. REGLA DE JUICIO CLÍNICO",
+          scaleValue: "CAMBIO PRÁCTICO INMEDIATO (HIGIENE COGNITIVA)"
+        },
+        en: {
+          catLabel: "ATTENTION HYGIENE",
+          mediaLabel: "1. IN MAINSTREAM MEDIA",
+          mediaText: "“Short-form video micro-breaks between tasks help the brain recharge and boost productivity.”",
+          sourceLabel: "2. IN THE PRIMARY SOURCE",
+          sourceText: "Task-switching experiments show heightened attention residue and subjective fatigue when breaks use variable-reward algorithmic feeds compared with quiet off-screen pauses.",
+          cutLabel: "3. THE VIA CUT",
+          cutText: "Trading a patient chart for ninety seconds of algorithmic slot-machine scrolling does not rest prefrontal networks — it hijacks working memory. True recovery requires deliberate sensory stillness.",
+          scaleLabel: "4. CLINICAL JUDGMENT SCALE",
+          scaleValue: "ACTIONABLE PRACTICE CHANGE NOW"
+        }
+      },
+      {
+        id: "t3",
+        category: "clinical",
+        badgeColor: "var(--badge-wait)",
+        pt: {
+          catLabel: "EVIDÊNCIA CLÍNICA",
+          mediaLabel: "1. NA MÍDIA TRADICIONAL",
+          mediaText: "“Novo painel sanguíneo multi-ômico prevê envelhecimento acelerado dez anos antes dos sintomas.”",
+          sourceLabel: "2. NA FONTE PRIMÁRIA",
+          sourceText: "Associação transversal com desfecho substituto (relógio epigenético) sem validação prospectiva de redução de mortalidade ou morbidade após intervenção guiada pelo teste; alto risco de sobrediagnóstico.",
+          cutLabel: "3. O CORTE VIA",
+          cutText: "Marcador substituto elegante não é benefício clínico comprovado. Sem demonstrar que agir sobre o painel muda vida real além do básico bem feito (sono, força muscular, pressão, glicemia e cessação de tabagismo), vende-se ansiedade cara.",
+          scaleLabel: "4. RÉGUA DE JUÍZO CLÍNICO",
+          scaleValue: "AGUARDAR EVIDÊNCIA DE DESFECHO DURO"
+        },
+        es: {
+          catLabel: "EVIDENCIA CLÍNICA",
+          mediaLabel: "1. EN LA PRENSA TRADICIONAL",
+          mediaText: "«Nuevo panel sanguíneo multiómico predice el envejecimiento acelerado diez años antes de los síntomas.»",
+          sourceLabel: "2. EN LA FUENTE PRIMARIA",
+          sourceText: "Asociación transversal con marcador subrogado (reloj epigenético) sin validación prospectiva de reducción de mortalidad o morbilidad guiada por el test; elevado riesgo de sobrediagnóstico.",
+          cutLabel: "3. EL CORTE VIA",
+          cutText: "Un biomarcador subrogado elegante no equivale a beneficio clínico demostrado. Sin probar que intervenir sobre el panel mejora desenlaces reales más allá de lo fundamental bien hecho, solo comercializa ansiedad costosa.",
+          scaleLabel: "4. REGLA DE JUICIO CLÍNICO",
+          scaleValue: "AGUARDAR EVIDENCIA DE DESENLACE DURO"
+        },
+        en: {
+          catLabel: "CLINICAL EVIDENCE",
+          mediaLabel: "1. IN MAINSTREAM MEDIA",
+          mediaText: "“New multi-omic blood panel predicts accelerated aging ten years before symptoms appear.”",
+          sourceLabel: "2. IN THE PRIMARY SOURCE",
+          sourceText: "Cross-sectional correlation against surrogate epigenetic clocks without prospective trials showing reduced mortality or morbidity from test-guided care; substantial overdiagnosis risk.",
+          cutLabel: "3. THE VIA CUT",
+          cutText: "A sophisticated surrogate marker is not proven patient benefit. Until test-guided action outperforms disciplined fundamentals (sleep, blood pressure, metabolic health, strength), it markets expensive anxiety.",
+          scaleLabel: "4. CLINICAL JUDGMENT SCALE",
+          scaleValue: "AWAIT HARD-OUTCOME TRIAL EVIDENCE"
+        }
+      }
+    ];
+
+    // Dados do Setor 04: As 8 Frentes Reais conectadas à Sala VIA & VIA Hub
+    const HUB_FRONTS = [
+      {
+        code: "HUB · 01",
+        url: "https://iniciativa-via.com/textos/lei-seca-algoritmica.html",
+        pt: { t: "Lei Seca Algorítmica", d: "Protocolo prático de sobriedade digital, proteção da atenção profunda e retomada de agência cognitiva." },
+        es: { t: "Ley Seca Algorítmica", d: "Protocolo práctico de sobriedad digital, resguardo de la atención profunda y agencia cognitiva." },
+        en: { t: "Algorithmic Prohibition", d: "Practical protocol for digital sobriety, deep-focus protection, and cognitive agency." }
+      },
+      {
+        code: "SALA VIA · 02",
+        url: "https://iniciativa-via.com/capex-ia-o-esbanjamento/",
+        pt: { t: "O Título e o Capex.", d: "Crítica estrutural à corrida de gastos de capital em IA desconectada de desfecho humano mensurável." },
+        es: { t: "El Título y el Capex.", d: "Crítica estructural a la fiebre de gasto de capital en IA desconectada de desenlaces humanos medibles." },
+        en: { t: "Credentials & Capex.", d: "Structural critique of AI capital expenditure divorced from measurable human outcomes." }
+      },
+      {
+        code: "EDIÇÃO CÍVICA · 03",
+        url: "https://iniciativa-via.com/via-hub/revista/especial-2026-10-04.html",
+        pt: { t: "Parar. (Edição Especial nº 001)", d: "Caderno inaugural de interrupção deliberada: quando frear antecede qualquer diagnóstico honesto." },
+        es: { t: "Parar. (Edición Especial n.º 001)", d: "Cuaderno inaugural de interrupción deliberada: cuando frenar precede a todo diagnóstico honesto." },
+        en: { t: "Stop. (Special Issue No. 001)", d: "Inaugural civic issue on deliberate interruption: why pausing precedes honest diagnosis." }
+      },
+      {
+        code: "REGULAÇÃO · 04",
+        url: "https://iniciativa-via.com/via-hub/regulacao-federal-ia/",
+        pt: { t: "Regulação Federal de IA no SUS", d: "Acompanhamento técnico de marcos normativos, responsabilidade médica e proteção de dados públicos." },
+        es: { t: "Regulación Pública de IA Sanitaria", d: "Seguimiento técnico de marcos normativos, responsabilidad clínica y resguardo de datos públicos." },
+        en: { t: "Public-Health AI Regulation", d: "Technical tracking of federal frameworks, clinical liability, and public health data safeguards." }
+      },
+      {
+        code: "ARQUITETURA · 05",
+        url: "https://iniciativa-via.com/via-hub/soberania-informacional/",
+        pt: { t: "Soberania Informacional", d: "Memória versionada em texto aberto, independência de fornecedor e portões auditáveis." },
+        es: { t: "Soberanía Informacional", d: "Memoria versionada en texto abierto, independencia de proveedores y portones auditables." },
+        en: { t: "Informational Sovereignty", d: "Open-text versioned memory, vendor independence, and auditable human gates." }
+      },
+      {
+        code: "MÉTODO · 06",
+        url: "https://iniciativa-via.com/via-hub/escala-movel-evidencia/",
+        pt: { t: "Escala Móvel de Evidência", d: "Régua proporcional ao risco para decidir quando aguardar, restringir ou incorporar condutas." },
+        es: { t: "Escala Móvil de Evidencia", d: "Regla proporcional al riesgo para decidir cuándo aguardar, restringir o incorporar conductas." },
+        en: { t: "Sliding Evidence Scale", d: "Risk-proportioned ruler deciding when to await trials, restrict under supervision, or adopt." }
+      },
+      {
+        code: "VIA MENTE · 07",
+        url: "https://iniciativa-via.com/via-hub/via-mente-mbrp/",
+        pt: { t: "VIA MENTE — MBRP-8", d: "Percurso estruturado de oito semanas voltado à prevenção de recaídas, presença e autorregulação." },
+        es: { t: "VIA MENTE — MBRP-8", d: "Programa estructurado de ocho semanas orientado a prevención de recaídas y autorregulación." },
+        en: { t: "VIA MENTE — MBRP-8", d: "Eight-week structured pathway supporting relapse prevention, presence, and self-regulation." }
+      },
+      {
+        code: "CLÍNICA ABERTA · 08",
+        url: "https://iniciativa-via.com/via-hub/saude/",
+        pt: { t: "VIA Saúde & EVAM", d: "Instrumentos abertos de apoio à consulta, preparação do paciente e educação em saúde." },
+        es: { t: "VIA Salud y EVAM", d: "Instrumentos abiertos de apoyo a la consulta, preparación del paciente y educación sanitaria." },
+        en: { t: "VIA Saúde & EVAM", d: "Open patient-preparation and health-literacy tools built for unhurried consultations." }
+      }
+    ];
+
+    // Textos de síntese para leitura por voz (TTS) nos 3 idiomas
+    const TTS_SCRIPTS = {
+      pt: {
+        langCode: "pt-BR",
+        essay: "Revista Eletrônica VIA, Edição Canônica número dois. Ensaio de capa: Os muros e a tarefa, por Doutor Lucas H R Almeida. Em Spinoza, esperança e medo nascem da mesma servidão ao desfecho incerto. Em Neemias, a resposta começa pela inspeção silenciosa dos escombros, segue pela obra defronte de cada casa com responsabilidade identificada e recusa quatro vezes descer ao vale de Ono. Na arquitetura da Iniciativa VIA, o muro é soberania informacional, as portas são o Human Gate e a praça é a transparência pública com errata à vista.",
+        triage: "Setor dois: Triagem de Imprensa, O Corte. Primeiro corte: pilotos não randomizados de digitação médica não provam redução de setenta por cento de burnout e exigem cautela antes de contratos altos de capex. Segundo corte: micro-pausas em feeds de vídeos curtos aumentam resíduo atencional; pausa real exige silêncio de tela. Terceiro corte: painéis multi-ômicos de envelhecimento baseados em marcadores substitutos ainda aguardam prova de desfecho clínico duro.",
+        debate: "Setor três: Mesa Tese e Antítese. Na Tese, defende-se o uso supervisionado de modelos generativos apenas para organizar anamnese onde a fila pública gera desassistência, jamais fechando diagnóstico. Na Antítese, alerta-se para o viés de ancoragem em médicos sobrecarregados e a drenagem precoce de orçamento do SUS antes de ensaios locais e soberania de dados. Quem decide é o leitor."
+      },
+      es: {
+        langCode: "es-ES",
+        essay: "Revista Electrónica VIA, Edición Canónica número dos. Ensayo de portada: Los muros y la tarea, por el Doctor Lucas H R Almeida. En Spinoza, la esperanza y el miedo nacen de la misma servidumbre ante el desenlace incierto. En Nehemías, la respuesta comienza con la inspección nocturna de los escombros, continúa con el trabajo frente a cada puerta y rechaza cuatro veces bajar al valle de Ono. En Iniciativa VIA, el muro es soberanía informacional, las puertas son el portón humano y la plaza es fe de erratas a la vista.",
+        triage: "Sección dos: Cribado de Prensa, El Corte. Primer corte: pilotos observacionales de tipeo no prueban curar el burnout médico y exigen prudencia presupuestaria. Segundo corte: las micropausas con videos cortos elevan el residuo atencional; el descanso real requiere pausa sin pantalla. Tercer corte: los paneles multiómicos de envejecimiento basados en marcadores subrogados aún aguardan evidencia de desenlace clínico real.",
+        debate: "Sección tres: Mesa de Tesis y Antítesis. La Tesis defiende el apoyo generativo estrictamente supervisado para ordenar el motivo de consulta en filas públicas saturadas, sin diagnosticar jamás. La Antítesis advierte sobre el sesgo de anclaje clínico y el gasto prematuro en licencias externas sin ensayos locales ni soberanía de datos. El juicio queda en manos del lector."
+      },
+      en: {
+        langCode: "en-US",
+        essay: "VIA Electronic Journal, Canonical Issue number two. Cover Essay: The walls and the task, by Doctor Lucas H R Almeida. In Spinoza, hope and fear spring from the same bondage to uncertain outcomes. In Nehemiah, reconstruction begins with silent nighttime inspection of the rubble, proceeds stretch by stretch before each household, and four times refuses to come down to the plain of Ono. Within Iniciativa VIA, the wall is informational sovereignty, the gates are the Human Gate, and the public square is open errata.",
+        triage: "Section two: Press Triage, The Cut. First cut: unrandomized typing pilots do not prove a seventy percent burnout cure and warrant strict scrutiny before heavy capex. Second cut: short-video micro-breaks heighten attention residue; genuine recovery requires off-screen stillness. Third cut: multi-omic aging panels built on surrogate clocks still await hard clinical outcome trials.",
+        debate: "Section three: Thesis and Antithesis. The Thesis argues for strictly supervised intake structuring in underserved public queues without ever closing diagnoses. The Antithesis warns against clinical anchoring bias and premature public cloud spending ahead of local trials and data sovereignty. The final judgment belongs to the reader."
+      }
+    };
+
+    // Recomendações do Speaker Kit por formato de evento + Mini-Bio Oficial (sem números sensíveis)
+    const SPEAKER_FORMATS = {
+      congress: {
+        pt: "Recomendação para Congresso Médico: Keynote de 30–45 min combinando 'O Título e o Capex' + 'Escala Móvel de Evidência', com 15 min finais abertos a perguntas francas da plenária.",
+        es: "Recomendación para Congreso Médico: Conferencia de 30–45 min articulando 'El Título y el Capex' + 'Escala Móvil de Evidencia', con 15 min abiertos a preguntas directas del auditorio.",
+        en: "Recommended for Medical Congresses: 30–45 min keynote pairing 'Credentials & Capex' with the 'Sliding Evidence Scale', followed by 15 min of candid floor Q&A."
+      },
+      university: {
+        pt: "Recomendação para Universidade / Aula Magna: Exposição formativa de 50 min ('Os Muros, as Portas e o Juízo Clínico' + 'Lei Seca Algorítmica') voltada a estudantes de medicina, residentes e docentes.",
+        es: "Recomendación para Universidad / Clase Magistral: Exposición de 50 min ('Los Muros, las Puertas y el Juicio Clínico' + 'Ley Seca Algorítmica') dirigida a estudiantes, residentes y claustro docente.",
+        en: "Recommended for Universities / Grand Rounds: 50 min lecture ('Walls, Gates & Clinical Judgment' + 'Algorithmic Prohibition') tailored to medical students, residents, and faculty."
+      },
+      hospital: {
+        pt: "Recomendação para Hospital / Conselho Gestor: Sessão executiva de 45 min focada em governança Human Gate, risco de viés de ancoragem e critérios sóbrios antes de contratar IA clínica.",
+        es: "Recomendación para Hospital / Consejo Directivo: Sesión ejecutiva de 45 min centrada en gobernanza Human Gate, sesgo de anclaje y criterios sobrios antes de adquirir IA clínica.",
+        en: "Recommended for Hospitals / Executive Boards: 45 min executive briefing on Human Gate governance, anchoring-bias mitigation, and sober procurement thresholds for clinical AI."
+      },
+      debate: {
+        pt: "Recomendação para Debate Público / Imprensa: Mesa de contraste com posição clara sobre higiene da atenção, autonomia intelectual e crítica ao hype tecnológico na saúde.",
+        es: "Recomendación para Debate Público / Prensa: Mesa de contraste con postura clara sobre higiene de la atención, autonomía intelectual y crítica al hype tecnológico sanitario.",
+        en: "Recommended for Public Debate / Media Forums: High-contrast panel addressing attention hygiene, intellectual autonomy, and technological sobriety in healthcare."
+      }
+    };
+
+    const OFFICIAL_BIO = {
+      pt: "Dr Lucas HR Almeida é Médico Generalista formado pela Faculdade de Medicina de Ribeirão Preto da Universidade de São Paulo (FMRP-USP), fundador e responsável editorial da Iniciativa VIA e da Revista Eletrônica VIA (iniciativa-via.com). Atua na interseção entre clínica generalista centrada em evidências, higiene da atenção (Lei Seca Algorítmica) e governança sóbria de tecnologia e inteligência artificial em saúde.",
+      es: "El Dr Lucas HR Almeida es Médico Generalista graduado por la Facultad de Medicina de Ribeirão Preto de la Universidad de São Paulo (FMRP-USP), fundador y responsable editorial de Iniciativa VIA y de la Revista Electrónica VIA (iniciativa-via.com). Trabaja en la intersección entre clínica generalista basada en evidencia, higiene de la atención (Ley Seca Algorítmica) y gobernanza sobria de tecnología e inteligencia artificial en salud.",
+      en: "Dr Lucas HR Almeida is a Generalist Physician trained at the Ribeirão Preto Medical School of the University of São Paulo (FMRP-USP), and Founder & Editorial Lead of Iniciativa VIA and the VIA Electronic Journal (iniciativa-via.com). His work bridges evidence-centered generalist medicine, attention hygiene (Algorithmic Prohibition), and sober human-gated governance of healthcare artificial intelligence."
+    };
+
+    /* ========================================================================
+       FUNÇÕES DE RENDERIZAÇÃO DINÂMICA E TRADUÇÃO
+       ======================================================================== */
+    function renderTriageCards() {
+      const grid = document.getElementById('triage-cards-grid');
+      const items = TRIAGE_DATA.filter(item => state.triageFilter === 'all' || item.category === state.triageFilter);
+
+      grid.innerHTML = items.map(item => {
+        const t = item[state.lang];
+        return `
+          <article class="rounded-2xl border border-subtle surface-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between border-b border-hairline pb-2.5 font-meta">
+                <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider text-accent">${t.catLabel}</span>
+                <span class="text-[11px] font-mono-tech text-ink-muted">VIA-CUT</span>
+              </div>
+
+              <!-- Camada 1: Mídia Tradicional -->
+              <div class="p-3 rounded-xl surface-elevated">
+                <p class="font-meta text-[10px] font-mono-tech uppercase tracking-wider text-ink-muted mb-1">${t.mediaLabel}</p>
+                <p class="font-editorial italic text-base text-ink-primary">${t.mediaText}</p>
+              </div>
+
+              <!-- Camada 2: Fonte Primária -->
+              <div>
+                <p class="font-meta text-[10px] font-mono-tech uppercase tracking-wider text-ink-muted mb-1">${t.sourceLabel}</p>
+                <p class="font-meta text-xs text-ink-secondary leading-relaxed">${t.sourceText}</p>
+              </div>
+
+              <!-- Camada 3: O Corte VIA -->
+              <div class="pl-3.5 border-l-2" style="border-color: var(--accent);">
+                <p class="font-meta text-[10px] font-mono-tech uppercase tracking-wider text-accent font-bold mb-1">${t.cutLabel}</p>
+                <p class="text-sm text-ink-primary leading-relaxed">${t.cutText}</p>
+              </div>
+            </div>
+
+            <!-- Camada 4: Régua de Juízo Clínico -->
+            <div class="mt-5 pt-3 border-t border-hairline font-meta">
+              <p class="text-[10px] font-mono-tech uppercase tracking-wider text-ink-muted mb-1.5">${t.scaleLabel}</p>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-mono-tech font-semibold surface-elevated" style="color: ${item.badgeColor};">
+                <span class="w-2 h-2 rounded-full" style="background-color: ${item.badgeColor};"></span>
+                <span>${t.scaleValue}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderHubFronts() {
+      const grid = document.getElementById('hub-fronts-grid');
+      grid.innerHTML = HUB_FRONTS.map(front => {
+        const f = front[state.lang];
+        return `
+          <a href="${front.url}" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-subtle surface-card p-4 flex flex-col justify-between hover:border-current transition">
+            <div>
+              <div class="flex items-center justify-between font-mono-tech text-[10px] text-accent mb-2">
+                <span>${front.code}</span>
+                <span class="opacity-60 group-hover:opacity-100 transition">↗</span>
+              </div>
+              <h4 class="font-editorial text-lg font-bold text-ink-primary group-hover:text-accent transition mb-1.5">${f.t}</h4>
+              <p class="font-meta text-xs text-ink-secondary leading-relaxed">${f.d}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function updateSpeakerFormatBox() {
+      const box = document.getElementById('spk-format-recommendation');
+      box.textContent = SPEAKER_FORMATS[state.speakerFormat][state.lang];
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      // Respeita "Nada toca sozinho": se trocar de idioma durante fala, interrompe o áudio com segurança
+      if (state.ttsPlaying || state.ttsPaused) {
+        stopTTS();
+      }
+
+      state.lang = lang;
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : (lang === 'es' ? 'es' : 'en');
+
+      // Atualiza botões de idioma
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('pill-active');
+        btn.classList.add('text-ink-secondary');
+      });
+      const activeBtn = document.getElementById(`lang-${lang}`);
+      if (activeBtn) {
+        activeBtn.classList.add('pill-active');
+        activeBtn.classList.remove('text-ink-secondary');
+      }
+
+      // Traduz todos os nós com data-i18n
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Atualiza indicador de idioma no player TTS
+      const voiceIndicator = document.getElementById('tts-lang-indicator');
+      voiceIndicator.textContent = `VOZ: ${TTS_SCRIPTS[lang].langCode.toUpperCase()}`;
+
+      // Re-renderiza blocos estruturados
+      renderTriageCards();
+      renderHubFronts();
+      updateSpeakerFormatBox();
+      restoreReaderJudgmentUI();
+    }
+
+    /* ========================================================================
+       SELETOR DE TEMA (PAPEL | GRAFITE | HUB)
+       ======================================================================== */
+    function setTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.remove('pill-active');
+        btn.classList.add('text-ink-secondary');
+      });
+      const active = document.getElementById(`theme-${theme}`);
+      if (active) {
+        active.classList.add('pill-active');
+        active.classList.remove('text-ink-secondary');
+      }
+    }
+
+    /* ========================================================================
+       NAVEGAÇÃO POR SETORES EDITORIAIS & MODO FOCO VS EDIÇÃO COMPLETA
+       ======================================================================== */
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const fullBtns = [document.getElementById('mode-full-btn'), document.getElementById('mode-full-btn-m')];
+      const focusBtns = [document.getElementById('mode-focus-btn'), document.getElementById('mode-focus-btn-m')];
+
+      fullBtns.forEach(b => {
+        if (!b) return;
+        b.classList.toggle('pill-active', mode === 'full');
+        b.classList.toggle('text-ink-secondary', mode !== 'full');
+      });
+      focusBtns.forEach(b => {
+        if (!b) return;
+        b.classList.toggle('pill-active', mode === 'focus');
+        b.classList.toggle('text-ink-secondary', mode !== 'focus');
+      });
+
+      applySectorVisibility();
+    }
+
+    function applySectorVisibility() {
+      document.querySelectorAll('.editorial-sector').forEach(sec => {
+        const code = sec.getAttribute('data-sector');
+        if (state.viewMode === 'full') {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.toggle('hidden', code !== state.activeSector);
+        }
+      });
+    }
+
+    function setActiveNavHighlight(sectorCode) {
+      state.activeSector = sectorCode;
+      document.querySelectorAll('[data-sector-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-sector-nav') === sectorCode);
+      });
+    }
+
+    function navigateSector(sectorCode) {
+      setActiveNavHighlight(sectorCode);
+      if (state.viewMode === 'focus') {
+        applySectorVisibility();
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      } else {
+        const target = document.getElementById(`sector-${sectorCode}`);
+        if (target) {
+          const yOffset = -74;
+          const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    /* ========================================================================
+       FILTROS DE TRIAGEM, PRÉVIA DE AULA, SPEAKER KIT & JUÍZO LOCAL
+       ======================================================================== */
+    function filterTriage(category) {
+      state.triageFilter = category;
+      document.querySelectorAll('.triage-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-triage-btn') === category;
+        btn.classList.toggle('pill-active', active);
+        btn.classList.toggle('text-ink-secondary', !active);
+      });
+      renderTriageCards();
+    }
+
+    function toggleLessonPreview() {
+      const panel = document.getElementById('lesson-preview-panel');
+      const btn = document.getElementById('lesson-toggle-btn');
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      btn.textContent = isHidden ? I18N[state.lang].s04_aula_btn_close : I18N[state.lang].s04_aula_btn;
+    }
+
+    function selectSpeakerFormat(fmt) {
+      state.speakerFormat = fmt;
+      document.querySelectorAll('.spk-fmt-btn').forEach(btn => {
+        const active = btn.getAttribute('data-spk-fmt') === fmt;
+        btn.classList.toggle('pill-active', active);
+        btn.classList.toggle('text-ink-secondary', !active);
+      });
+      updateSpeakerFormatBox();
+    }
+
+    function copyOfficialBio() {
+      const helper = document.getElementById('clipboard-helper');
+      helper.value = OFFICIAL_BIO[state.lang];
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Silencioso caso bloqueado
+      }
+      const label = document.getElementById('copy-bio-label');
+      label.textContent = I18N[state.lang].spk_copied;
+      setTimeout(() => {
+        label.textContent = I18N[state.lang].spk_copy_bio;
+      }, 2600);
+    }
+
+    function recordReaderJudgment(choice) {
+      try {
+        localStorage.setItem('via_issue002_judgment', choice);
+      } catch (e) {
+        // Fallback em memória caso cookies/storage estejam restritos no iFrame
+      }
+      state.readerJudgment = choice;
+      restoreReaderJudgmentUI();
+    }
+
+    function restoreReaderJudgmentUI() {
+      let saved = state.readerJudgment;
+      try {
+        saved = localStorage.getItem('via_issue002_judgment') || saved;
+      } catch (e) {}
+      document.querySelectorAll('.judge-btn').forEach(b => b.classList.remove('pill-active'));
+      const feedback = document.getElementById('judge-feedback');
+      if (!saved) {
+        feedback.classList.add('hidden');
+        return;
+      }
+      const activeBtn = document.getElementById(`judge-${saved}`);
+      if (activeBtn) activeBtn.classList.add('pill-active');
+
+      const messages = {
+        pt: "✓ Reflexão registrada apenas no seu navegador (sem envio a servidor externo). Bom juízo clínico começa pesando os dois riscos.",
+        es: "✓ Reflexión guardada únicamente en su navegador (sin envío a servidores externos). El buen juicio clínico empieza sopesando ambos riesgos.",
+        en: "✓ Judgment stored locally in your browser only (zero external server tracking). Sound clinical judgment starts by weighing both risks."
+      };
+      feedback.textContent = messages[state.lang];
+      feedback.classList.remove('hidden');
+    }
+
+    /* ========================================================================
+       PLAYER DE VOZ / WEB SPEECH API ("NADA TOCA SOZINHO" + FALLBACK ELEGANTE)
+       ======================================================================== */
+    function toggleArchPopover() {
+      document.getElementById('arch-popover').classList.toggle('hidden');
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTTSVisualState(statusKey, playingVisual) {
+      const container = document.getElementById('tts-container');
+      const badge = document.getElementById('tts-status-badge');
+      const playIcon = document.getElementById('tts-icon-play');
+      const pauseIcon = document.getElementById('tts-icon-pause');
+
+      badge.textContent = I18N[state.lang][statusKey];
+      container.classList.toggle('is-playing', playingVisual);
+      playIcon.classList.toggle('hidden', playingVisual);
+      pauseIcon.classList.toggle('hidden', !playingVisual);
+    }
+
+    function startProgressSimulation(estimatedSeconds) {
+      clearInterval(state.ttsTimer);
+      const fill = document.getElementById('tts-progress-fill');
+      const timeEl = document.getElementById('tts-time-indicator');
+
+      state.ttsTimer = setInterval(() => {
+        if (!state.ttsPlaying || state.ttsPaused) return;
+        state.ttsElapsed += 1;
+        const pct = Math.min(100, (state.ttsElapsed / estimatedSeconds) * 100);
+        fill.style.width = `${pct}%`;
+        timeEl.textContent = formatTime(state.ttsElapsed);
+        if (pct >= 100 && !('speechSynthesis' in window)) {
+          stopTTS();
+        }
+      }, 1000);
+    }
+
+    function toggleTTS() {
+      const track = document.getElementById('tts-track-select').value;
+      const scriptObj = TTS_SCRIPTS[state.lang];
+      const text = scriptObj[track];
+      const estimatedDuration = Math.max(12, Math.round((text.split(' ').length / 2.4) / state.ttsRate));
+
+      if ('speechSynthesis' in window) {
+        const synth = window.speechSynthesis;
+
+        if (state.ttsPlaying && !state.ttsPaused) {
+          synth.pause();
+          state.ttsPaused = true;
+          updateTTSVisualState('tts_paused', false);
+          return;
+        }
+
+        if (state.ttsPlaying && state.ttsPaused) {
+          synth.resume();
+          state.ttsPaused = false;
+          updateTTSVisualState('tts_playing', true);
+          return;
+        }
+
+        synth.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = scriptObj.langCode;
+        utter.rate = state.ttsRate;
+
+        // Tenta selecionar voz correspondente ao idioma ativo, se disponível
+        const voices = synth.getVoices();
+        const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(state.lang));
+        if (match) utter.voice = match;
+
+        utter.onend = () => {
+          stopTTS();
+        };
+        utter.onerror = () => {
+          // Contingência visual silenciosa se o ambiente bloquear áudio sintetizado
+          updateTTSVisualState('tts_fallback', true);
+        };
+
+        state.ttsPlaying = true;
+        state.ttsPaused = false;
+        state.ttsElapsed = 0;
+        updateTTSVisualState('tts_playing', true);
+        startProgressSimulation(estimatedDuration);
+        synth.speak(utter);
+      } else {
+        // Fallback visual elegante caso navegador não implemente speechSynthesis
+        if (state.ttsPlaying) {
+          stopTTS();
+        } else {
+          state.ttsPlaying = true;
+          state.ttsPaused = false;
+          state.ttsElapsed = 0;
+          updateTTSVisualState('tts_fallback', true);
+          startProgressSimulation(estimatedDuration);
+        }
+      }
+    }
+
+    function stopTTS() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      clearInterval(state.ttsTimer);
+      state.ttsPlaying = false;
+      state.ttsPaused = false;
+      state.ttsElapsed = 0;
+      document.getElementById('tts-progress-fill').style.width = '0%';
+      document.getElementById('tts-time-indicator').textContent = '00:00';
+      updateTTSVisualState('tts_idle', false);
+    }
+
+    function changeTTSTrack() {
+      if (state.ttsPlaying || state.ttsPaused) {
+        stopTTS();
+      }
+    }
+
+    function playSpecificTrack(trackKey) {
+      const sel = document.getElementById('tts-track-select');
+      sel.value = trackKey;
+      stopTTS();
+      toggleTTS();
+    }
+
+    function setTTSRate(rate) {
+      state.ttsRate = rate;
+      document.querySelectorAll('.tts-rate-btn').forEach(b => {
+        b.classList.remove('pill-active');
+        b.classList.add('text-ink-secondary');
+      });
+      const btn = document.getElementById(`rate-${rate}`);
+      if (btn) {
+        btn.classList.add('pill-active');
+        btn.classList.remove('text-ink-secondary');
+      }
+      if (state.ttsPlaying) {
+        stopTTS();
+        toggleTTS();
+      }
+    }
+
+    /* ========================================================================
+       MODAIS: PROTOCOLO HUMAN GATE DE ERRATA & CONVITE PALCO / CLÍNICA
+       ======================================================================== */
+    function openCorrectionModal() {
+      const modal = document.getElementById('correction-modal');
+      document.getElementById('correction-form').classList.remove('hidden');
+      document.getElementById('correction-receipt').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCorrectionModal() {
+      const modal = document.getElementById('correction-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Formulários geram texto apenas: nada é enviado nem guardado nesta página.
+    // O leitor copia o texto e envia ele mesmo pelo Nexo (WhatsApp Business),
+    // acessível pela Sala VIA. Campos digitados entram só via textContent/value.
+    function renderGeneratedTextReceipt(receipt, generatedText) {
+      const strings = {
+        pt: {
+          opening: 'Nada foi enviado nem guardado.',
+          instruction: 'Esta página só gerou o texto abaixo. Copie e envie você mesmo pelo Nexo (WhatsApp Business), acessível pela ',
+          linkLabel: 'Sala VIA (iniciativa-via.com) ↗',
+          copy: 'Copiar texto',
+          copied: 'Texto copiado ✓'
+        },
+        es: {
+          opening: 'Nada fue enviado ni guardado.',
+          instruction: 'Esta página solo generó el texto siguiente. Cópielo y envíelo usted mismo por Nexo (WhatsApp Business), accesible desde la ',
+          linkLabel: 'Sala VIA (iniciativa-via.com) ↗',
+          copy: 'Copiar texto',
+          copied: 'Texto copiado ✓'
+        },
+        en: {
+          opening: 'Nothing was sent or stored.',
+          instruction: 'This page only generated the text below. Copy it and send it yourself through Nexo (WhatsApp Business), reachable from ',
+          linkLabel: 'Sala VIA (iniciativa-via.com) ↗',
+          copy: 'Copy text',
+          copied: 'Text copied ✓'
+        }
+      }[state.lang];
+
+      receipt.replaceChildren();
+
+      const opening = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = strings.opening;
+      opening.appendChild(strong);
+      receipt.appendChild(opening);
+
+      const instruction = document.createElement('p');
+      instruction.appendChild(document.createTextNode(strings.instruction));
+      const link = document.createElement('a');
+      link.href = 'https://iniciativa-via.com';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'underline font-semibold';
+      link.textContent = strings.linkLabel;
+      instruction.appendChild(link);
+      instruction.appendChild(document.createTextNode('.'));
+      receipt.appendChild(instruction);
+
+      const area = document.createElement('textarea');
+      area.readOnly = true;
+      area.rows = 8;
+      area.className = 'w-full rounded-lg border border-subtle surface-card px-3 py-2 text-ink-primary';
+      area.value = generatedText;
+      receipt.appendChild(area);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn-accent px-4 py-2 rounded-lg font-semibold';
+      copyBtn.textContent = strings.copy;
+      copyBtn.addEventListener('click', () => {
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        try { document.execCommand('copy'); } catch (e) { /* seleção fica pronta para copiar manualmente */ }
+        copyBtn.textContent = strings.copied;
+        setTimeout(() => { copyBtn.textContent = strings.copy; }, 2600);
+      });
+      receipt.appendChild(copyBtn);
+
+      receipt.classList.remove('hidden');
+    }
+
+    function submitCorrectionForm(event) {
+      event.preventDefault();
+      const sectorSelect = document.getElementById('corr-sector');
+      const sectorLabel = sectorSelect.options[sectorSelect.selectedIndex].textContent.trim();
+      const claim = document.getElementById('corr-claim').value.trim();
+      const source = document.getElementById('corr-source').value.trim();
+      const receipt = document.getElementById('correction-receipt');
+
+      const headers = {
+        pt: 'Retificação — Revista Eletrônica VIA, Edição Canônica nº 002',
+        es: 'Rectificación — Revista Electrónica VIA, Edición Canónica n.º 002',
+        en: 'Correction — VIA Electronic Journal, Canonical Issue No. 002'
+      };
+      const labels = {
+        pt: ['Setor/trecho', 'O que precisa ser retificado', 'Fonte primária'],
+        es: ['Sección/pasaje', 'Qué debe rectificarse', 'Fuente primaria'],
+        en: ['Section/passage', 'What requires correction', 'Primary source']
+      }[state.lang];
+
+      const generatedText = [
+        headers[state.lang],
+        `${labels[0]}: ${sectorLabel}`,
+        `${labels[1]}: ${claim}`,
+        `${labels[2]}: ${source}`
+      ].join('\n');
+
+      document.getElementById('correction-form').classList.add('hidden');
+      renderGeneratedTextReceipt(receipt, generatedText);
+    }
+
+    function openInviteModal(mode) {
+      const modal = document.getElementById('invite-modal');
+      const topicSelect = document.getElementById('inv-topic');
+      const titleEl = document.getElementById('invite-modal-title');
+      document.getElementById('invite-form').classList.remove('hidden');
+      document.getElementById('invite-receipt').classList.add('hidden');
+
+      if (mode === 'clinic') {
+        topicSelect.value = 'clinic';
+        titleEl.textContent = state.lang === 'es'
+          ? 'Contacto Clínico Generalista y Consultoría (Nexo)'
+          : (state.lang === 'en' ? 'Generalist Clinical & Advisory Gateway (Nexo)' : 'Conversa Clínica Generalista & Consultoria (Nexo)');
+      } else {
+        topicSelect.value = 'talk1';
+        titleEl.textContent = state.lang === 'es'
+          ? 'Invitación Formal para Conferencia o Debate'
+          : (state.lang === 'en' ? 'Formal Keynote or Debate Invitation' : 'Convite Formal para Palestra, Aula Magna ou Debate');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInviteModal() {
+      const modal = document.getElementById('invite-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitInviteForm(event) {
+      event.preventDefault();
+      const org = document.getElementById('inv-org').value.trim();
+      const topicSelect = document.getElementById('inv-topic');
+      const topicLabel = topicSelect.options[topicSelect.selectedIndex].textContent.trim();
+      const notes = document.getElementById('inv-notes').value.trim();
+      const receipt = document.getElementById('invite-receipt');
+
+      const headers = {
+        pt: 'Convite/conversa — Revista Eletrônica VIA, Edição Canônica nº 002',
+        es: 'Invitación/conversación — Revista Electrónica VIA, Edición Canónica n.º 002',
+        en: 'Invitation/conversation — VIA Electronic Journal, Canonical Issue No. 002'
+      };
+      const labels = {
+        pt: ['Nome/instituição ou evento', 'Frente pretendida', 'Contexto, data estimada e cidade/formato'],
+        es: ['Nombre/institución o evento', 'Frente solicitado', 'Contexto, fecha estimada y ciudad/formato'],
+        en: ['Name/institution or event', 'Requested front', 'Context, target dates, and city/format']
+      }[state.lang];
+
+      const generatedText = [
+        headers[state.lang],
+        `${labels[0]}: ${org}`,
+        `${labels[1]}: ${topicLabel}`,
+        `${labels[2]}: ${notes}`
+      ].join('\n');
+
+      document.getElementById('invite-form').classList.add('hidden');
+      renderGeneratedTextReceipt(receipt, generatedText);
+    }
+
+    /* ========================================================================
+       BARRA DE PROGRESSO DE LEITURA & OBSERVADOR DE ROLAGEM DOS SETORES
+       ======================================================================== */
+    function handleScrollProgress() {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('reading-progress-bar').style.width = `${scrolled}%`;
+
+      if (state.viewMode === 'full') {
+        const sectors = ['00', '01', '02', '03', '04', '05', '06'];
+        let current = state.activeSector;
+        for (const code of sectors) {
+          const el = document.getElementById(`sector-${code}`);
+          if (el && el.getBoundingClientRect().top <= 150) {
+            current = code;
+          }
+        }
+        if (current !== state.activeSector) {
+          setActiveNavHighlight(current);
+        }
+      }
+    }
+
+    // Inicialização limpa ("Nada toca sozinho")
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('pt');
+      setTheme('papel');
+      window.addEventListener('scroll', handleScrollProgress, { passive: true });
+
+      // Fechar modais com tecla Escape
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCorrectionModal();
+          closeInviteModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
